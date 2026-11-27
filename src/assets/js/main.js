@@ -23,17 +23,21 @@
     const navToggle = document.querySelector("[data-nav-toggle]");
     const drawer = document.querySelector("[data-nav-drawer]");
     if (navToggle && drawer) {
-      navToggle.addEventListener("click", function () {
-        const open = drawer.getAttribute("data-open") === "true";
-        drawer.setAttribute("data-open", String(!open));
-        navToggle.setAttribute("aria-expanded", String(!open));
-        document.body.style.overflow = !open ? "hidden" : "";
-      });
+      const isOpen = function () { return drawer.getAttribute("data-open") === "true"; };
+      const setOpen = function (open) {
+        drawer.setAttribute("data-open", String(open));
+        navToggle.setAttribute("aria-expanded", String(open));
+        navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        document.body.style.overflow = open ? "hidden" : "";
+      };
+      navToggle.addEventListener("click", function () { setOpen(!isOpen()); });
       drawer.addEventListener("click", function (e) {
-        if (e.target.tagName === "A") {
-          drawer.setAttribute("data-open", "false");
-          navToggle.setAttribute("aria-expanded", "false");
-          document.body.style.overflow = "";
+        if (e.target.tagName === "A") setOpen(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen()) {
+          setOpen(false);
+          navToggle.focus();
         }
       });
     }

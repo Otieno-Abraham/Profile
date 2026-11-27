@@ -8,14 +8,16 @@
       </span>
     </a>
 
-    <ul class="nav-links" role="navigation" aria-label="Primary">
-      {% for item in site.nav %}
-        {% if not item.primary %}
-          <li><a href="{{ item.url }}" {% if pageKey == item.key %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
-        {% endif %}
-      {% endfor %}
-      <li><a href="/booking/" class="btn btn-primary u-minh-40px pt-0 u-padding-right-1rem pb-0 u-padding-left-1rem u-font-size-0-9rem">Book a call</a></li>
-    </ul>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        {% for item in site.nav %}
+          {% if not item.primary %}
+            <li><a href="{{ item.url }}" {% if pageKey == item.key %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          {% endif %}
+        {% endfor %}
+        <li><a href="/booking/" class="btn btn-primary">Book a call</a></li>
+      </ul>
+    </nav>
 
     <button class="nav-toggle u-display-inline-flex" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
