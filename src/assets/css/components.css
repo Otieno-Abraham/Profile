@@ -78,6 +78,13 @@
   color: var(--on-primary);
   border-bottom: none;
 }
+/* Sizing lives here, not in utility classes: .nav-links a outranks a
+   single-class utility, which left the pill with no side padding. */
+.nav-links a.btn {
+  min-height: 40px;
+  padding: 0 1rem;
+  font-size: 0.9rem;
+}
 
 @media (min-width: 900px) {
   .nav-links { display: flex; }
@@ -493,10 +500,13 @@
   letter-spacing: normal;
 }
 .card p { color: var(--ink-muted); font-size: var(--fs-body); }
+.card p.text-sm { font-size: var(--fs-small); }
+.card h3.card-title-compact a { display: inline-block; }
 .card-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: 24px;
   margin-top: var(--space-4);
   font-size: var(--fs-small);
   font-weight: var(--fw-semibold);
