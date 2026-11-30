@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -42,11 +42,13 @@ breadcrumbs:
 <p>Hand over something visible and finite: clean up next week's calendar, prep your three biggest meetings, draft a recurring report. Early, concrete wins build the trust that makes bigger delegation possible.</p>
 
 <h2>What makes remote onboarding different</h2>
-<p>Remote forces good habits in-office hides: everything must be documented, decisions logged, status written down. A strong remote EA treats that as the default, which is why remote support is often <em>better</em> organised than in-office. (See <a href="/remote-executive-assistant-africa/">remote EA, Africa</a> and <a href="/virtual-executive-assistant/">virtual EA</a>.)</p>
+<p>Remote forces good habits in-office hides: everything must be documented, decisions logged, status written down. A strong remote EA treats that as the default, which is why remote support is often <em>better</em> organized than in-office. (See <a href="/remote-executive-assistant-africa/">remote EA, Africa</a> and <a href="/virtual-executive-assistant/">virtual EA</a>.)</p>
 
 <h2>By the end of week one</h2>
-<p>You should already feel hours coming back and your inbox under control. If you don't, the onboarding, not the hire, is usually the problem. Want it done right from day one? <a href="/booking/">Book a free call</a>.</p>
+<p>You should already feel hours coming back and your inbox under control. If you don't, the onboarding, not the hire, is usually the problem. Want it done right from day one? <a href="/booking/">Request a free call</a>.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

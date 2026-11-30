@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -52,8 +52,10 @@ breadcrumbs:
   <li><strong>You need someone this quarter, not after a six-month executive search.</strong></li>
 </ul>
 
-<p>Most of my engagements start exactly here: a founder whose week is dominated by things a COO title wouldn't actually fix, because the problem isn't one function, it's coordination across all of them. If that's closer to your situation than "we need to hire a COO," see what a <a href="/fractional-chief-of-staff/">fractional chief of staff</a> engagement actually looks like, or read <a href="/blog/executive-assistant-vs-chief-of-staff-vs-operations-manager/">how this compares to an operations manager</a> as well. <a href="/booking/">Book a free 30-minute call</a> to talk through where your company actually is.</p>
+<p>Most of my engagements start exactly here: a founder whose week is dominated by things a COO title wouldn't actually fix, because the problem isn't one function, it's coordination across all of them. If that's closer to your situation than "we need to hire a COO," see what a <a href="/fractional-chief-of-staff/">fractional chief of staff</a> engagement actually looks like, or read <a href="/blog/executive-assistant-vs-chief-of-staff-vs-operations-manager/">how this compares to an operations manager</a> as well. <a href="/booking/">Request a free 30-minute call</a> to talk through where your company actually is.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

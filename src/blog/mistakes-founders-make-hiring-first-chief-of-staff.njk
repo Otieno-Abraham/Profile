@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -47,8 +47,10 @@ breadcrumbs:
 <h2>The fix underneath all five</h2>
 <p>Every one of these comes back to the same root cause: treating the hire as a title to fill instead of a system to install. Name the bottleneck, write the decision rights down, ask for the artifacts, and put a real checkpoint on the calendar. That's the whole fix, and it's less work than recovering from any one of the five mistakes above.</p>
 
-<p>If you're vetting candidates right now, <a href="/blog/hiring-a-virtual-chief-of-staff-what-to-look-for/">here's what to actually test for</a>. And if you'd rather skip the search and just scope it against your real week, <a href="/booking/">book a free 30-minute call</a>.</p>
+<p>If you're vetting candidates right now, <a href="/blog/hiring-a-virtual-chief-of-staff-what-to-look-for/">here's what to actually test for</a>. And if you'd rather skip the search and just scope it against your real week, <a href="/booking/">request a free 30-minute call</a>.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

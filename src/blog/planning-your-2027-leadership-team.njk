@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -46,8 +46,10 @@ breadcrumbs:
   <li><strong>Revisit the plan at the ninety-day mark</strong>, not just at next year-end, since what looked structural in December can look different by March.</li>
 </ul>
 
-<p>If 2027 planning has surfaced a coordination gap that doesn't cleanly map to a permanent title, that's usually the clearest sign a fractional chief of staff is worth a conversation before a full-time hire. See what a <a href="/fractional-chief-of-staff/">fractional chief of staff engagement</a> looks like, or read <a href="/blog/how-long-before-a-fractional-chief-of-staff-shows-results/">how long before it shows results</a> if timing is the open question. <a href="/booking/">Book a free 30-minute call</a> to think through where the real gaps are before the year turns over.</p>
+<p>If 2027 planning has surfaced a coordination gap that doesn't cleanly map to a permanent title, that's usually the clearest sign a fractional chief of staff is worth a conversation before a full-time hire. See what a <a href="/fractional-chief-of-staff/">fractional chief of staff engagement</a> looks like, or read <a href="/blog/how-long-before-a-fractional-chief-of-staff-shows-results/">how long before it shows results</a> if timing is the open question. <a href="/booking/">Request a free 30-minute call</a> to think through where the real gaps are before the year turns over.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

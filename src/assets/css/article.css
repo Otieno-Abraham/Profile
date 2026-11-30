@@ -112,3 +112,7 @@
   font-size: var(--fs-small);
   color: var(--ink-soft);
 }
+
+.related-posts { list-style: none; padding: 0; margin: var(--space-3) 0 0; }
+.related-posts li { margin: 0; border-top: 1px solid var(--line); }
+.related-posts a { display: block; padding: var(--space-3) 0; text-decoration: none; font-weight: var(--fw-semibold); }

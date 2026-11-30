@@ -1,0 +1,14 @@
+{% set related = collections.post | relatedPosts(page.url, eyebrow) %}
+{% if related.length %}
+<section class="section section-tight" aria-labelledby="related-heading">
+  <div class="container container-narrow">
+    <h2 id="related-heading" class="h4">Related reading</h2>
+    <ul class="related-posts">
+      {% for p in related %}
+        <li><a href="{{ p.url }}">{{ p.data.title }}</a></li>
+      {% endfor %}
+    </ul>
+    <p class="text-sm text-muted mt-4">Written by <a href="/about/">Abraham Otieno</a>. See <a href="/hire-me/">how we can work together</a>.</p>
+  </div>
+</section>
+{% endif %}

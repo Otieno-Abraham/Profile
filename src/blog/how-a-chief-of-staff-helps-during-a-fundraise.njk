@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -34,7 +34,7 @@ breadcrumbs:
 
 <h2>What a chief of staff owns during a raise</h2>
 <ul>
-  <li><strong>Data room</strong>: assembled, organised, access-controlled, and kept current as diligence questions come in.</li>
+  <li><strong>Data room</strong>: assembled, organized, access-controlled, and kept current as diligence questions come in.</li>
   <li><strong>Investor pipeline</strong>: CRM of every conversation, follow-ups scheduled, intros triaged.</li>
   <li><strong>Scheduling across time zones</strong>: back-to-back investor calls arranged without the founder touching a calendar.</li>
   <li><strong>Diligence coordination</strong>: pulling answers and documents from finance, legal, and the team so requests don't stall.</li>
@@ -45,8 +45,10 @@ breadcrumbs:
 <p>You don't need a full-time hire for a 8–12 week raise; you need senior operating capacity <em>now</em>, for the duration. That's exactly the <a href="/fractional-chief-of-staff/">fractional chief of staff</a> model: the operating system for a defined push, on monthly terms. I've coordinated JV and capital-partnership pipelines this way (20+ active partnerships tracked for a fintech's market entry).</p>
 
 <h2>The payoff</h2>
-<p>The founder spends the raise selling the vision, not chasing logistics, and the process looks buttoned-up to every investor who touches it. See <a href="/blog/what-does-fractional-chief-of-staff-do/">what a fractional CoS does</a> day to day, or <a href="/booking/">book a free call</a> to scope support for your raise.</p>
+<p>The founder spends the raise selling the vision, not chasing logistics, and the process looks buttoned-up to every investor who touches it. See <a href="/blog/what-does-fractional-chief-of-staff-do/">what a fractional CoS does</a> day to day, or <a href="/booking/">request a free call</a> to scope support for your raise.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

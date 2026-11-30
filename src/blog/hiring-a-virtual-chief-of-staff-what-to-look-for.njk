@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -51,8 +51,10 @@ breadcrumbs:
 <p>Most start fractional: 10–25 hours a week anchored on the leadership cadence plus one or two strategic initiatives, on monthly terms. Time-zone overlap matters: a Nairobi-based CoS (EAT, UTC+3) covers European hours fully and US East mornings. (See <a href="/virtual-chief-of-staff/">virtual chief of staff</a> and <a href="/fractional-chief-of-staff/">fractional chief of staff</a>.)</p>
 
 <h2>Before you start the search</h2>
-<p>Make sure it's actually a CoS you need: <a href="/blog/when-to-hire-a-chief-of-staff/">five signs you're ready</a>, and the <a href="/blog/chief-of-staff-vs-executive-assistant/">CoS vs EA distinction</a>. If you'd rather start this week than run a 90-day search, <a href="/booking/">book a free call</a>.</p>
+<p>Make sure it's actually a CoS you need: <a href="/blog/when-to-hire-a-chief-of-staff/">five signs you're ready</a>, and the <a href="/blog/chief-of-staff-vs-executive-assistant/">CoS vs EA distinction</a>. If you'd rather start this week than run a 90-day search, <a href="/booking/">request a free call</a>.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

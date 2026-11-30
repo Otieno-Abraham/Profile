@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -67,5 +67,7 @@ breadcrumbs:
 <p>Pull last week's calendar and tag every block: only-you work, delegatable coordination, or unowned drag. Most founders find 12–20 delegatable hours on the first pass. If you'd rather have the audit done for you (with a 30-day plan attached), that's exactly what the <a href="/booking/">free 30-minute consultation</a> covers. No pitch. You keep the punch list either way.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -50,7 +50,7 @@ breadcrumbs:
 
 <h2>How to interview a chief of staff</h2>
 
-<p>Ignore the CV narrative; test the three behaviours the job actually consists of:</p>
+<p>Ignore the CV narrative; test the three behaviors the job actually consists of:</p>
 
 <ol>
   <li><strong>The cadence test.</strong> "Walk me through a leadership meeting rhythm you ran. Show me an artifact: agenda template, decision log, action tracker." No artifact, no hire. This work leaves paper.</li>
@@ -69,8 +69,10 @@ breadcrumbs:
 
 <h2>The shortcut</h2>
 
-<p>If you'd rather start this week than run a 90-day search: <a href="/booking/">book a free 30-minute consultation</a>. We'll map where your company is leaking momentum and what a CoS engagement, fractional or full, would deliver in the first 30 days. If what you actually need is an EA or an ops manager, I'll tell you that on the call.</p>
+<p>If you'd rather start this week than run a 90-day search: <a href="/booking/">request a free 30-minute consultation</a>. We'll map where your company is leaking momentum and what a CoS engagement, fractional or full, would deliver in the first 30 days. If what you actually need is an EA or an ops manager, I'll tell you that on the call.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

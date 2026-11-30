@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -48,8 +48,10 @@ breadcrumbs:
   <li><strong>Less re-litigating</strong>, because a decision with a documented rationale is harder to casually reopen than one everyone half-remembers differently.</li>
 </ul>
 
-<p>A decision log is a small piece of the operational accountability systems I build into most engagements, alongside SLA tracking and a real reporting cadence. See the <a href="/hire-me/#operations">operational accountability service breakdown</a>, or read more on <a href="/blog/why-slow-decisions-kill-momentum/">why slow decisions kill momentum</a> in the first place. <a href="/booking/">Book a free 30-minute call</a> if your team is answering the same questions on repeat.</p>
+<p>A decision log is a small piece of the operational accountability systems I build into most engagements, alongside SLA tracking and a real reporting cadence. See the <a href="/hire-me/#operations">operational accountability service breakdown</a>, or read more on <a href="/blog/why-slow-decisions-kill-momentum/">why slow decisions kill momentum</a> in the first place. <a href="/booking/">Request a free 30-minute call</a> if your team is answering the same questions on repeat.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

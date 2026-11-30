@@ -1,14 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-KE" data-page="{{ pageKey or 'page' }}">
 <head>
-  {# Google tag (gtag.js): GA4 property "Abraham Otieno", stream abrahamotieno.com - Main Site #}
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3EB57LB34X"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-3EB57LB34X');
-  </script>
+  <script>document.documentElement.classList.add('js');</script>
 
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fd88fed0a2554c99a068f044a3dc14bc"}'></script>
@@ -17,26 +10,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#A84F24">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
-  {% if keywords %}<meta name="keywords" content="{{ keywords }}">{% endif %}
   <meta name="author" content="{{ site.name }}">
   <link rel="canonical" href="{{ site.baseUrl }}{{ page.url }}">
 
   {% if noindex %}<meta name="robots" content="noindex, follow">
   {% else %}<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">{% endif %}
-
-  {# Hreflang #}
-  <link rel="alternate" hreflang="en-ke" href="{{ site.baseUrl }}{{ page.url }}">
-  <link rel="alternate" hreflang="en" href="{{ site.baseUrl }}{{ page.url }}">
-  <link rel="alternate" hreflang="x-default" href="{{ site.baseUrl }}{{ page.url }}">
-
-  {# Geo #}
-  <meta name="geo.placename" content="{{ site.city }}, {{ site.country }}">
-  <meta name="geo.region" content="{{ site.region }}">
-  <meta name="geo.position" content="{{ site.geo.lat }};{{ site.geo.lng }}">
-  <meta name="ICBM" content="{{ site.geo.lat }}, {{ site.geo.lng }}">
 
   {# Open Graph: branded 1200x630 card is the default; pages may override via ogImage #}
   <meta property="og:title" content="{{ ogTitle or title }}">
@@ -69,7 +51,7 @@
   <link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 
   {# Stylesheets: linked directly (not via @import) so the browser fetches all seven
-     in parallel from the HTML parser instead of serially after parsing style.css.
+     in parallel from the HTML parser instead of serially via @import.
      utilities.css loads last so single-declaration utility classes (which replaced
      the site's former inline style= attributes) reliably win the cascade, the same
      way inline styles always did. #}
@@ -143,7 +125,7 @@
         "potentialAction": {
           "@type": "HireAction",
           "target": "{{ site.baseUrl }}/booking/",
-          "name": "Book a free consultation"
+          "name": "Request a free consultation"
         }
       },
       {
@@ -174,9 +156,9 @@
         },
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-          "opens": "08:00",
-          "closes": "18:00"
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
         },
         "founder": { "@id": "{{ site.baseUrl }}/#person" },
         "serviceType": [
@@ -200,32 +182,6 @@
             "position": {{ loop.index }},
             "name": "{{ crumb.name }}",
             "item": "{{ site.baseUrl }}{{ crumb.url }}"
-          }{% if not loop.last %},{% endif %}
-          {% endfor %}
-        ]
-      }{% endif %}{% if reviews %},
-      {
-        "@type": "Product",
-        "@id": "{{ site.baseUrl }}/#service-product",
-        "name": "Executive Assistant & Chief of Staff Services by Abraham Otieno",
-        "description": "Virtual EA, Chief of Staff, and operations support for founders worldwide.",
-        "brand": { "@id": "{{ site.baseUrl }}/#person" },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "5",
-          "bestRating": "5",
-          "reviewCount": "{{ (site.testimonials | rejectattr('ratingOnly') | list) | length }}",
-          "ratingCount": "7"
-        },
-        "review": [
-          {% set writtenReviews = site.testimonials | rejectattr('ratingOnly') | list %}
-          {% for r in writtenReviews %}
-          {
-            "@type": "Review",
-            "reviewRating": { "@type": "Rating", "ratingValue": "{{ r.rating }}", "bestRating": "5" },
-            "author": { "@type": "Person", "name": "{{ r.author }}"{% if r.company %}, "worksFor": { "@type": "Organization", "name": "{{ r.company }}" }{% endif %}{% if r.title %}, "jobTitle": "{{ r.title }}"{% endif %} },
-            "reviewBody": {{ r.quote | dump | safe }},
-            "datePublished": "{{ r.datePublished }}"
           }{% if not loop.last %},{% endif %}
           {% endfor %}
         ]

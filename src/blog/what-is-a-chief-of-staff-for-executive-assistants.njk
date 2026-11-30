@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -60,8 +60,10 @@ breadcrumbs:
 
 <p>If you're an EA reading this and wondering whether you have what it takes, the fact that you're asking the question is a decent sign. The EAs who never make the jump usually aren't wondering. They're comfortable in the execution lane, and that's a perfectly good place to build a career. The ones who make the jump are the ones who start acting like owners before the title says they can.</p>
 
-<p>I made this jump myself, from executive assistant to executive business partner to Chief of Staff. If you're navigating the same path and want to talk through where you are, <a href="/booking/">book a free 30-minute call</a>.</p>
+<p>I made this jump myself, from executive assistant to executive business partner to Chief of Staff. If you're navigating the same path and want to talk through where you are, <a href="/booking/">request a free 30-minute call</a>.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -48,8 +48,10 @@ breadcrumbs:
 <h2>The 90-day gut check, made concrete</h2>
 <p>Instead of "is this working," ask four specific questions: What came off my plate that I can name? Can I read the tracker without asking anyone to explain it? What closed end to end this quarter, not just started? Would I notice immediately if this stopped tomorrow? If the honest answer to that last one is no, that's the real signal, more than any of the softer ones above.</p>
 
-<p>If these signals aren't showing up and you're not sure whether the fix is scope or the fit itself, that's exactly the kind of thing worth a direct conversation rather than another quiet quarter. The artifacts a working engagement should already have are covered in <a href="/blog/what-does-fractional-chief-of-staff-do/">what a fractional chief of staff actually does</a>. Or <a href="/booking/">book a free 30-minute call</a> and we'll look at your actual numbers.</p>
+<p>If these signals aren't showing up and you're not sure whether the fix is scope or the fit itself, that's exactly the kind of thing worth a direct conversation rather than another quiet quarter. The artifacts a working engagement should already have are covered in <a href="/blog/what-does-fractional-chief-of-staff-do/">what a fractional chief of staff actually does</a>. Or <a href="/booking/">request a free 30-minute call</a> and we'll look at your actual numbers.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

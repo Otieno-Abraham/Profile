@@ -15,11 +15,11 @@
             <li><a href="{{ item.url }}" {% if pageKey == item.key %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
           {% endif %}
         {% endfor %}
-        <li><a href="/booking/" class="btn btn-primary">Book a call</a></li>
+        <li><a href="/booking/" class="btn btn-primary">Request a call</a></li>
       </ul>
     </nav>
 
-    <button class="nav-toggle u-display-inline-flex" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+    <button class="nav-toggle" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
       </svg>
@@ -34,10 +34,3 @@
     </ul>
   </nav>
 </header>
-
-<style>
-  /* Hide hamburger on desktop, show desktop nav links */
-  @media (min-width: 900px) {
-    .nav-toggle { display: none !important; }
-  }
-</style>

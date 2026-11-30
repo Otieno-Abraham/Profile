@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -48,8 +48,10 @@ breadcrumbs:
   <li><strong>You can commit to a short onboarding window</strong>, even part-time, rather than expecting full competence from day one.</li>
 </ul>
 
-<p>Most of the founders I work with start exactly here: a small, well-defined set of hours handed off first, with scope expanding once trust is established. See what a <a href="/ea-to-founders/">EA to founders and startup CEOs</a> engagement looks like, or read the <a href="/blog/how-to-delegate-to-an-executive-assistant/">practical guide to delegating effectively</a>. <a href="/booking/">Book a free 30-minute call</a> to figure out what's actually worth handing off first.</p>
+<p>Most of the founders I work with start exactly here: a small, well-defined set of hours handed off first, with scope expanding once trust is established. See what a <a href="/ea-to-founders/">EA to founders and startup CEOs</a> engagement looks like, or read the <a href="/blog/how-to-delegate-to-an-executive-assistant/">practical guide to delegating effectively</a>. <a href="/booking/">Request a free 30-minute call</a> to figure out what's actually worth handing off first.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

@@ -3,10 +3,10 @@ layout: base.njk
 permalink: /contact/
 pageKey: contact
 title: "Contact Abraham Otieno | EA & Chief of Staff, Nairobi"
-description: "Contact Abraham Otieno, executive assistant based in Nairobi, Kenya. Email, WhatsApp, LinkedIn, Upwork. Response within 24 hours."
+description: "Contact Abraham Otieno, executive assistant based in Nairobi, Kenya. Email, WhatsApp, LinkedIn, Upwork. Reply within 4 hours."
 keywords: "contact executive assistant Kenya, Abraham Otieno contact, virtual EA Nairobi contact"
 ogTitle: "Contact Abraham Otieno | Executive Assistant in Nairobi, Kenya"
-ogDescription: "Direct lines to a virtual EA serving founders worldwide. Response within 24 hours."
+ogDescription: "Direct lines to a virtual EA serving founders worldwide. Reply within 4 hours."
 breadcrumbs:
   - { name: "Home", url: "/" }
   - { name: "Contact", url: "/contact/" }
@@ -14,7 +14,7 @@ breadcrumbs:
 
 <section class="section hero pb-7">
   <div class="container">
-    <div class="hero-inner reveal">
+    <div class="hero-inner">
       <span class="eyebrow">Contact</span>
       <h1>Contact an Executive Assistant in <em>Nairobi, Kenya</em></h1>
       <p class="hero-sub">Direct lines to a virtual EA serving founders worldwide.</p>
@@ -25,12 +25,12 @@ breadcrumbs:
 <section class="section">
   <div class="container">
     <div class="grid grid-4 reveal mb-8">
-      <a href="#" data-user="{{ site.email.split('@')[0] }}" data-domain="{{ site.email.split('@')[1] }}" class="card no-underline text-inherit">
+      <a href="mailto:{{ site.email }}" class="card no-underline text-inherit">
         <span class="card-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
         </span>
         <h3>Email</h3>
-        <p class="text-sm" data-user="{{ site.email.split('@')[0] }}" data-domain="{{ site.email.split('@')[1] }}" data-fill-text>Email (enable JavaScript to view)</p>
+        <p class="text-sm">{{ site.email }}</p>
       </a>
 
       <a href="{{ site.whatsapp }}" rel="noopener" class="card no-underline text-inherit">
@@ -61,15 +61,15 @@ breadcrumbs:
     <div class="grid grid-2 items-start">
       <div class="reveal">
         <h2>Send a message</h2>
-        <p class="text-muted mt-3">For everything else, fill out the form. I respond within 24 hours, usually faster. For urgent matters, WhatsApp is the fastest channel.</p>
+        <p class="text-muted mt-3">For everything else, fill out the form. I reply within 4 hours, usually faster. For urgent matters, WhatsApp is the fastest channel.</p>
 
         <div class="mt-6 pt-5 pr-5 pb-5 pl-5 u-bg-var-surface u-border-1px-solid-var-line u-border-radius-var-radius-md">
-          <h4>Office hours</h4>
+          <h3 class="h4">Office hours</h3>
           <p class="text-sm text-muted mt-2">
-            Monday-Friday · 08:00-18:00 EAT (UTC+3)<br>
-            Async coverage extended to CET and US Eastern.
+            Available 24 hours, 7 days a week<br>
+            Live support across African, European and US time zones.
           </p>
-          <h4 class="mt-4">Based in</h4>
+          <h3 class="h4 mt-4">Based in</h3>
           <p class="text-sm text-muted mt-2">
             Nairobi, Kenya<br>
             Available for remote engagements worldwide
@@ -80,23 +80,28 @@ breadcrumbs:
       <form action="{{ site.formspreeUrl }}" method="POST" class="card reveal pt-6 pr-6 pb-6 pl-6">
         <div class="form-row">
           <label for="cname">Your name</label>
-          <input id="cname" name="name" type="text" autocomplete="name" required>
+          <input id="cname" name="name" type="text" autocomplete="name" maxlength="100" required>
         </div>
         <div class="form-row">
           <label for="cemail">Email</label>
-          <input id="cemail" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required>
+          <input id="cemail" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required>
         </div>
         <div class="form-row">
           <label for="ccompany">Company <span class="form-help">(optional)</span></label>
-          <input id="ccompany" name="company" type="text" autocomplete="organization">
+          <input id="ccompany" name="company" type="text" autocomplete="organization" maxlength="150">
         </div>
         <div class="form-row">
           <label for="cmessage">Message</label>
-          <textarea id="cmessage" name="message" rows="5" required></textarea>
+          <textarea id="cmessage" name="message" rows="5" maxlength="5000" required></textarea>
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="c_gotcha">Leave this field empty</label>
+          <input id="c_gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
         </div>
         <input type="hidden" name="_redirect" value="https://abrahamotieno.com/thank-you/">
         <input type="hidden" name="_subject" value="New contact-form message from abrahamotieno.com">
         <button type="submit" class="btn btn-primary btn-lg u-w-100 mt-4">Send message</button>
+        <p class="form-help mt-3">Your details are used only to reply to you. See the <a href="/privacy/">privacy notice</a>.</p>
       </form>
     </div>
   </div>

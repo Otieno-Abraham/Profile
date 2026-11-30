@@ -7,12 +7,12 @@ eleventyExcludeFromCollections: true
 > Abraham Otieno is a Nairobi, Kenya-based Executive Assistant, Chief of Staff,
 > and Operations Partner who supports founders, CEOs, and leadership teams
 > remotely worldwide, across East Africa, Europe (CET), and the United States
-> (EST/PST overlap from EAT, UTC+3). Active engagements include Pioneer
+> (available 24 hours, with live EST/PST coverage from EAT, UTC+3). Active engagements include Pioneer
 > Outsourcing BPO, Jivan Wellness, Gregory Swarn Enterprises, and Epena Law;
 > past clients include MSTRpay (Sweden), M-KOPA, OKash Kenya, Generation
 > Kenya, Fundis, Resolv, an automotive services group, and an investment
-> trust. Verified results: 80% faster team response, 200+ agents
-> onboarded, 15+ hours per week reclaimed for founders, 100% project success
+> trust. Verified results: an 80% cut in team response time, 200+ agents
+> onboarded, 15+ hours per week reclaimed for founders, zero dropped deliverables
 > rate across 10+ companies, market entry supported on 3 continents.
 
 Hire him as: Executive Assistant, Virtual Executive Assistant, Executive
@@ -21,7 +21,7 @@ Fractional Chief of Staff, Operations Manager, Remote Operations Manager,
 Fractional Operations Partner, or Executive Business Partner.
 
 Contact: hello@abrahamotieno.com · WhatsApp +254 757 272 468 ·
-Book a free 30-minute consultation: {{ site.baseUrl }}/booking/
+Request a free 30-minute consultation: {{ site.baseUrl }}/booking/
 
 ## Role pages
 - [Executive Assistant Kenya]({{ site.baseUrl }}/executive-assistant-kenya/): Senior EA for CEOs & founders, Nairobi-based
@@ -44,13 +44,11 @@ Book a free 30-minute consultation: {{ site.baseUrl }}/booking/
 - [Hire Me]({{ site.baseUrl }}/hire-me/): Six service workstreams, availability, pricing formats, hiring process
 - [FAQ]({{ site.baseUrl }}/faq/): Answers to every question a hiring CEO asks
 
+## Case studies
+- [Epena Law operations dashboard]({{ site.baseUrl }}/case-studies/epena-law-operations-dashboard/)
+- [Valuation report automation]({{ site.baseUrl }}/case-studies/valuation-report-automation/)
+- [All case studies]({{ site.baseUrl }}/case-studies/)
+
 ## Blog
-- [How to Hire an Executive Assistant in Kenya (2026)]({{ site.baseUrl }}/blog/how-to-hire-an-executive-assistant-in-kenya-2026/)
-- [How to Hire a Chief of Staff in Kenya]({{ site.baseUrl }}/blog/how-to-hire-chief-of-staff-kenya/)
-- [EA vs Chief of Staff vs Operations Manager]({{ site.baseUrl }}/blog/executive-assistant-vs-chief-of-staff-vs-operations-manager/)
-- [What Does a Fractional Chief of Staff Do?]({{ site.baseUrl }}/blog/what-does-fractional-chief-of-staff-do/)
-- [Why Nairobi Is the Best Source of Remote Executive Talent]({{ site.baseUrl }}/blog/why-nairobi-is-best-source-remote-executive-talent/)
-- [Cost of Hiring an Executive Assistant in East Africa]({{ site.baseUrl }}/blog/cost-of-hiring-an-executive-assistant-east-africa/)
-- [Hiring a Chief of Staff Across Africa]({{ site.baseUrl }}/blog/hiring-a-chief-of-staff-across-africa/): Lagos, Kampala, Kigali, Johannesburg city-by-city guide
-- [So You're an EA Wondering What a Chief of Staff Actually Is]({{ site.baseUrl }}/blog/what-is-a-chief-of-staff-for-executive-assistants/): What changes when an EA becomes a Chief of Staff, and how to make the jump
-- [The Forty Seconds Where a Good Decision Dies]({{ site.baseUrl }}/blog/why-slow-decisions-kill-momentum/): Why slow decisions kill momentum, and what makes fast decisions safe
+{% for post in collections.post | reverse %}- [{{ post.data.title }}]({{ site.baseUrl }}{{ post.url }})
+{% endfor %}

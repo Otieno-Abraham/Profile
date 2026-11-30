@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -53,8 +53,10 @@ breadcrumbs:
   <li><strong>An agreed data-retention and offboarding plan</strong> before the engagement starts</li>
 </ul>
 
-<p>This is how every engagement I run is structured, not because it's best practice in the abstract, but because the work genuinely requires that level of trust to be useful. You hold the keys the entire time. Read more in the <a href="/faq/">full FAQ</a>, or <a href="/booking/">book a free 30-minute call</a> and ask about this directly before anything else.</p>
+<p>This is how every engagement I run is structured, not because it's best practice in the abstract, but because the work genuinely requires that level of trust to be useful. You hold the keys the entire time. Read more in the <a href="/faq/">full FAQ</a>, or <a href="/booking/">request a free 30-minute call</a> and ask about this directly before anything else.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

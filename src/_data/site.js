@@ -45,10 +45,10 @@ module.exports = {
   // Headline metrics (do not invent, these stay accurate). `detail` is an
   // optional one-line caption rendered under the stat by partials/stats.njk.
   metrics: [
-    { value: "80%", label: "Faster team response", numeric: 80, detail: "Through structured tracking and SLA discipline" },
+    { value: "80%", label: "Cut in team response time", numeric: 80, detail: "Through structured tracking and SLA discipline" },
     { value: "200+", label: "Agents onboarded", numeric: 200, detail: "Across BPO and customer operations" },
     { value: "15+", label: "Hours/week reclaimed", numeric: 15, detail: "Time returned to founders and CEOs" },
-    { value: "100%", label: "Project success rate", numeric: 100, detail: "Across 10+ companies, zero dropped deliverables" },
+    { value: "0", label: "Dropped deliverables", numeric: 0, detail: "Across 10+ companies" },
     { value: "3", label: "Continents served", numeric: 3, detail: "Market entry supported in Africa, Europe & North America" },
   ],
 
@@ -201,7 +201,7 @@ module.exports = {
     { url: "/case-studies/", label: "Case Studies", key: "case-studies" },
     { url: "/blog/", label: "Blog", key: "blog" },
     { url: "/hire-me/", label: "Hire Me", key: "hire-me" },
-    { url: "/booking/", label: "Book a call", key: "booking", primary: true },
+    { url: "/booking/", label: "Request a call", key: "booking", primary: true },
   ],
 
   // Role landing pages: used by footer + internal-link hubs

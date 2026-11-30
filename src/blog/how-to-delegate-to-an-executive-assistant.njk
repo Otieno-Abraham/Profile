@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -49,8 +49,10 @@ breadcrumbs:
 </ul>
 
 <h2>The payoff</h2>
-<p>Done right, delegation returns 15+ hours a week: the exact system behind that number is in <a href="/blog/how-abraham-otieno-helps-ceos-reclaim-15-hours-weekly/">this breakdown</a>. If you'd like that installed for you, here's <a href="/executive-assistant-kenya/">how I work as an EA</a>, or <a href="/booking/">book a free call</a>.</p>
+<p>Done right, delegation returns 15+ hours a week: the exact system behind that number is in <a href="/blog/how-abraham-otieno-helps-ceos-reclaim-15-hours-weekly/">this breakdown</a>. If you'd like that installed for you, here's <a href="/executive-assistant-kenya/">how I work as an EA</a>, or <a href="/booking/">request a free call</a>.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

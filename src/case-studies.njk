@@ -7,7 +7,6 @@ description: "Executive assistant case studies: operations frameworks, market en
 keywords: "executive assistant case studies, virtual EA results, chief of staff case studies, executive support outcomes Kenya"
 ogTitle: "Executive Assistant Case Studies | Strategic Frameworks & Outcomes"
 ogDescription: "Real engagements: market entry, agent onboarding, executive frameworks, ecosystem ops."
-reviews: true
 breadcrumbs:
   - { name: "Home", url: "/" }
   - { name: "Case Studies", url: "/case-studies/" }
@@ -15,7 +14,7 @@ breadcrumbs:
 
 <section class="section hero pb-7">
   <div class="container">
-    <div class="hero-inner reveal">
+    <div class="hero-inner">
       <span class="eyebrow">Case Studies</span>
       <h1>Executive Assistant Case Studies: <em>Strategic Frameworks &amp; Outcomes</em></h1>
       <p class="hero-sub">Real engagements, real frameworks: each one linked to the full write-up.</p>
@@ -78,8 +77,8 @@ breadcrumbs:
       <article class="card reveal">
         <span class="eyebrow">CEO-Level Communication</span>
         <h3>Sohubox Strategies: EA to the CEO Written Exercise</h3>
-        <p>Written exercise demonstrating the operating cadence, communication patterns, and stakeholder mapping I'd bring to a CEO-level EA role. Shows tone calibration and organisational voice.</p>
-        <p class="text-muted text-sm mt-3"><strong>Key learning:</strong> Tone calibration matters as much as content. The same update lands differently depending on whether the organisation's voice is formal or conversational.</p>
+        <p>Written exercise demonstrating the operating cadence, communication patterns, and stakeholder mapping I'd bring to a CEO-level EA role. Shows tone calibration and organizational voice.</p>
+        <p class="text-muted text-sm mt-3"><strong>Key learning:</strong> Tone calibration matters as much as content. The same update lands differently depending on whether the organization's voice is formal or conversational.</p>
         <a class="card-link" href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/Otieno-Abraham/Profile/main/sohubox-case-study.pdf" target="_blank" rel="noopener">View case study PDF <span aria-hidden="true">→</span></a>
       </article>
 
@@ -95,27 +94,7 @@ breadcrumbs:
       <h2 id="cs-testimonials">Real Quotes from Real Engagements</h2>
     </div>
     <div class="grid grid-3">
-      {% for r in site.testimonials %}
-        <article class="testimonial reveal">
-          <div class="testimonial-stars" aria-label="{{ r.rating }} out of 5 stars">
-            {% for i in range(0, r.rating) %}<span aria-hidden="true">★</span>{% endfor %}
-          </div>
-          {% if r.ratingOnly %}
-            <p class="testimonial-rating-only">Left a 5-star rating.</p>
-          {% else %}
-            <blockquote class="testimonial-quote">{{ r.quote }}</blockquote>
-          {% endif %}
-          <div class="testimonial-author">
-            {% include "partials/testimonial-avatar.njk" %}
-            <div>
-              <div class="testimonial-name">{{ r.author }}</div>
-              <div class="testimonial-meta">
-                {% if r.title %}{{ r.title }}{% if r.company %}, {% endif %}{% endif %}{% if r.company %}{{ r.company }}{% elif r.source == "google" %}{% include "partials/google-badge.njk" %}{% endif %}
-              </div>
-            </div>
-          </div>
-        </article>
-      {% endfor %}
+      {% include "partials/testimonial-cards.njk" %}
     </div>
   </div>
 </section>
@@ -124,9 +103,9 @@ breadcrumbs:
   <div class="container text-center u-maxw-720px">
     <div class="reveal">
       <span class="eyebrow">Want similar results?</span>
-      <h2>Book a Free 30-Minute Consultation</h2>
+      <h2>Request a Free 30-Minute Consultation</h2>
       <p class="text-muted text-lg mt-4 u-margin-right-auto mb-6 u-margin-left-auto">We'll cover your operational pain points and the highest-leverage moves for the next 30 days.</p>
-      <a href="/booking/" class="btn btn-primary btn-lg">Book the call</a>
+      <a href="/booking/" class="btn btn-primary btn-lg">Request a call</a>
     </div>
   </div>
 </section>

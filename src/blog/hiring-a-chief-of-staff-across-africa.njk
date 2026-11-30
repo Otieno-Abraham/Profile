@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -53,8 +53,10 @@ breadcrumbs:
 
 <p>Wherever the company sits, the actual hiring decision comes down to the same question: does the CEO's week have an execution-rhythm problem (chief of staff) or a workload problem (executive assistant)? I wrote up the full breakdown, sourcing channels, and interview tests in <a href="/blog/how-to-hire-chief-of-staff-kenya/">How to Hire a Chief of Staff in Kenya</a>, and most of it travels directly to any of the cities above.</p>
 
-<p>If you're a founder in Lagos, Kampala, Kigali, Johannesburg, or anywhere else on the continent weighing a chief-of-staff hire, <a href="/booking/">book a free 30-minute call</a>. We'll map the timezone math for your specific stakeholders and whether fractional or full-time fits your stage.</p>
+<p>If you're a founder in Lagos, Kampala, Kigali, Johannesburg, or anywhere else on the continent weighing a chief-of-staff hire, <a href="/booking/">request a free 30-minute call</a>. We'll map the timezone math for your specific stakeholders and whether fractional or full-time fits your stage.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

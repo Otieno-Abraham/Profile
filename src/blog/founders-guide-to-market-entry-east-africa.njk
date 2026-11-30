@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -49,8 +49,10 @@ breadcrumbs:
   <li><strong>A named owner for the launch plan</strong> who reports status whether or not it's good news.</li>
 </ul>
 
-<p>I've supported market entries across three continents, most recently coordinating partner sourcing, due diligence, and launch planning for companies entering East Africa from outside it. This is one of six workstreams I run, usually combined with the stakeholder coordination that keeps a cross-border deal from stalling on silence. See <a href="/chief-of-staff-africa/">chief of staff support across Africa</a>, or read how this played out in a real engagement in the <a href="/case-studies/">case studies</a>. <a href="/booking/">Book a free 30-minute call</a> if you're weighing an entry into the region.</p>
+<p>I've supported market entries across three continents, most recently coordinating partner sourcing, due diligence, and launch planning for companies entering East Africa from outside it. This is one of six workstreams I run, usually combined with the stakeholder coordination that keeps a cross-border deal from stalling on silence. See <a href="/chief-of-staff-africa/">chief of staff support across Africa</a>, or read how this played out in a real engagement in the <a href="/case-studies/">case studies</a>. <a href="/booking/">Request a free 30-minute call</a> if you're weighing an entry into the region.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

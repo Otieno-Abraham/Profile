@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -85,8 +85,10 @@ breadcrumbs:
 
 <p>Don't hire a title; hire the fix for your specific bottleneck. If your week is the problem, that's an EA. If your company's execution is the problem, that's a Chief of Staff. If it's both and you're not ready for two salaries, that's one senior operator covering the blend.</p>
 
-<p>Not sure which you are? <a href="/booking/">Book a free 30-minute call</a>: we'll name your bottleneck in half an hour, and you'll leave with a clear answer either way.</p>
+<p>Not sure which you are? <a href="/booking/">Request a free 30-minute call</a>: we'll name your bottleneck in half an hour, and you'll leave with a clear answer either way.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}
