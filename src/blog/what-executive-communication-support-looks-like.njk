@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -48,8 +48,10 @@ breadcrumbs:
   <li><strong>It isn't a one-off project.</strong> The value is almost entirely in the cadence holding over months, not in any single update being well-written.</li>
 </ul>
 
-<p>This is one of six workstreams I run for founders, usually blended with board prep or stakeholder coordination rather than run alone. See the <a href="/hire-me/#services-list">full breakdown of services</a>, or if communication specifically is what's slipping, <a href="/executive-assistant-to-ceo/">the executive assistant to CEO role</a> covers this territory closely. <a href="/booking/">Book a free 30-minute call</a> to talk through what's actually drifting in yours.</p>
+<p>This is one of six workstreams I run for founders, usually blended with board prep or stakeholder coordination rather than run alone. See the <a href="/hire-me/#services-list">full breakdown of services</a>, or if communication specifically is what's slipping, <a href="/executive-assistant-to-ceo/">the executive assistant to CEO role</a> covers this territory closely. <a href="/booking/">Request a free 30-minute call</a> to talk through what's actually drifting in yours.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

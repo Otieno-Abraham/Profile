@@ -366,7 +366,7 @@
 .stat-detail {
   margin-left: 0; /* reset <dd> UA default indent, now that this is a dd not a p */
   font-size: var(--fs-micro);
-  color: var(--ink-soft);
+  color: var(--ink-muted);
   margin-top: var(--space-2);
   line-height: var(--lh-snug);
 }
@@ -381,7 +381,7 @@
   font-size: var(--fs-micro);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink-muted);
   text-align: center;
   margin-bottom: var(--space-4);
 }
@@ -694,14 +694,16 @@
 .fab-whatsapp svg { width: 28px; height: 28px; }
 
 /* ---------- Reveal animation ---------- */
-.reveal {
+/* Hidden start state only once main JS is known to run (html.js is set
+   inline in <head>), so no-JS visitors and crawlers still see everything. */
+.js .reveal {
   opacity: 0;
   transform: translateY(8px);
   transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
 }
-.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.js .reveal.is-visible { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 /* Balanced headline wrapping — avoids one-word orphan lines on
@@ -721,7 +723,7 @@ p {
   font-family: var(--font-label); font-size: var(--fs-micro); letter-spacing: 0.04em;
 }
 .breadcrumbs li { margin: 0; display: inline-flex; align-items: center; gap: var(--space-2); }
-.breadcrumbs a { color: var(--ink-muted); text-decoration: none; }
+.breadcrumbs a { color: var(--ink-muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 24px; }
 .breadcrumbs a:hover { color: var(--accent); }
 .breadcrumbs .sep { color: var(--ink-soft); }
 
@@ -793,6 +795,12 @@ p {
   color: rgba(233, 221, 210, 0.85);
   max-width: 600px;
   margin-bottom: var(--space-6);
+}
+.hero-cinematic-content .hero-descriptor {
+  color: var(--accent-on-dark);
+  font-size: var(--fs-body-lg);
+  font-weight: var(--fw-medium);
+  margin-bottom: var(--space-3);
 }
 .hero-cinematic-content .hero-meta { color: rgba(233, 221, 210, 0.7); }
 .hero-cinematic-content .hero-meta strong { color: #FFFFFF; }
@@ -993,4 +1001,12 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
-.breadcrumbs [aria-current="page"] { color: var(--ink-soft); }
+.breadcrumbs [aria-current="page"] { color: var(--ink-muted); }
+
+/* Formspree honeypot: off-screen for people, still filled in by bots. */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Must follow the base .nav-toggle rule above, or the menu icon shows on desktop. */
+@media (min-width: 900px) {
+  .nav-toggle { display: none; }
+}

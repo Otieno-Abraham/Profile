@@ -52,10 +52,10 @@
 .grid { display: grid; gap: var(--space-5); }
 .grid-2 { grid-template-columns: 1fr; }
 .grid-3 { grid-template-columns: 1fr; }
-.grid-4 { grid-template-columns: 1fr 1fr; }
+.grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 @media (min-width: 640px) {
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) {
   .grid-2 { grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
@@ -73,4 +73,9 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   align-items: center;
+}
+
+.card p { overflow-wrap: break-word; }
+@media (max-width: 479px) {
+  .grid-4 { grid-template-columns: minmax(0, 1fr); }
 }

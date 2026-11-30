@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -27,7 +27,7 @@ breadcrumbs:
 
 <article class="article-body">
 
-<p>Cross-functional projects rarely fail inside a single team. They fail at the seams, the handoff between engineering and marketing, the dependency one team didn't know another was waiting on, the decision that got made in a meeting half the stakeholders weren't in. A 100% project success rate across more than ten companies hasn't come from better individual contributors. It's come from making the seams someone's explicit job.</p>
+<p>Cross-functional projects rarely fail inside a single team. They fail at the seams, the handoff between engineering and marketing, the dependency one team didn't know another was waiting on, the decision that got made in a meeting half the stakeholders weren't in. Zero dropped deliverables across more than ten companies haven't come from better individual contributors. It's come from making the seams someone's explicit job.</p>
 
 <h2>A RACI isn't bureaucracy, it's where the seams get named</h2>
 <p>Most teams resist a formal RACI because it sounds like process for its own sake. In practice, the value isn't the document, it's the conversation that happens while building it: discovering that two people both think they own a decision, or that nobody actually owns one that matters. Thirty minutes spent clarifying who's Responsible, Accountable, Consulted, and Informed on each major piece saves weeks of the ambiguity that quietly kills momentum later.</p>
@@ -49,8 +49,10 @@ breadcrumbs:
   <li><strong>A decision log everyone can search</strong>, so settled questions stay settled.</li>
 </ul>
 
-<p>Project execution and stakeholder alignment is one of six workstreams I run, usually for a single cross-functional initiative with mixed authority and unclear ownership, the kind of project that stalls precisely because nobody outside it is empowered to chase the seams. See the <a href="/hire-me/#projects">full project execution service breakdown</a>, or if the scope is closer to ongoing operating cadence than a single project, <a href="/executive-business-partner/">executive business partner support</a> covers that ground. <a href="/booking/">Book a free 30-minute call</a> to talk through what's currently stuck.</p>
+<p>Project execution and stakeholder alignment is one of six workstreams I run, usually for a single cross-functional initiative with mixed authority and unclear ownership, the kind of project that stalls precisely because nobody outside it is empowered to chase the seams. See the <a href="/hire-me/#projects">full project execution service breakdown</a>, or if the scope is closer to ongoing operating cadence than a single project, <a href="/executive-business-partner/">executive business partner support</a> covers that ground. <a href="/booking/">Request a free 30-minute call</a> to talk through what's currently stuck.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

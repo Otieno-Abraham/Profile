@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -116,26 +116,10 @@ breadcrumbs:
 
 <div class="article-cta">
   <h3>Trying to figure out which role you actually need?</h3>
-  <p class="mb-3">Free 30-minute call. We'll work through the bottleneck question and figure out whether a senior EA, a Chief of Staff, or a hybrid fits your situation. <a href="/booking/">Book a slot →</a></p>
+  <p class="mb-3">Free 30-minute call. We'll work through the bottleneck question and figure out whether a senior EA, a Chief of Staff, or a hybrid fits your situation. <a href="/booking/">Request a call →</a></p>
   <p class="text-sm text-muted">Related: <a href="/executive-assistant-to-ceo/">Executive Assistant to CEO</a> · <a href="/virtual-executive-assistant/">Virtual Executive Assistant</a> · <a href="/hire-me/#services-list">Services</a></p>
 </div>
 
 </article>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": {{ title | dump | safe }},
-  "description": {{ description | dump | safe }},
-  "datePublished": "{{ page.date | isoDate }}",
-  "dateModified": "{{ page.date | isoDate }}",
-  "author": { "@type": "Person", "name": "Abraham Otieno", "url": "{{ site.baseUrl }}" },
-  "publisher": { "@type": "Organization", "name": "Abraham Otieno", "logo": { "@type": "ImageObject", "url": "{{ site.baseUrl }}/abraham-hero.jpg" } },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ site.baseUrl }}{{ page.url }}" },
-  "image": "{{ site.baseUrl }}/assets/img/og-blog-2.jpg",
-  "articleSection": "Hiring",
-  "wordCount": 1450,
-  "keywords": "EA vs CoS, virtual executive assistant vs chief of staff, when to hire chief of staff"
-}
-</script>
+{% include "partials/related-posts.njk" %}

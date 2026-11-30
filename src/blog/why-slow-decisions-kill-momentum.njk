@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -56,8 +56,10 @@ breadcrumbs:
 
 <p><em>Verification note: the McKinsey figure is from their survey on decision-making, which found fast decision-makers were 1.98 times more likely to also report high-quality decisions, and that roughly 20 percent of organizations surveyed said they excel at decision-making overall.</em></p>
 
-<p>If decisions in your business are getting made in the room and dying outside it, <a href="/booking/">book a free 30-minute call</a> and we'll look at what's actually stuck.</p>
+<p>If decisions in your business are getting made in the room and dying outside it, <a href="/booking/">request a free 30-minute call</a> and we'll look at what's actually stuck.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

@@ -18,9 +18,9 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span>
       <span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
       <span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
@@ -48,7 +48,7 @@ breadcrumbs:
 
 <p>If you're a founder in Stockholm, San Francisco, or London considering an EA hire, Kenya probably wasn't the first geography you thought of. It should be. Three structural reasons:</p>
 
-<p><strong>Time zone.</strong> EAT (UTC+3) is the only major business time zone that overlaps meaningfully with both Europe and US East in a single working day. London is 3 hours behind. New York is 7 hours behind. San Francisco is 10. The result: a Nairobi morning runs European business hours; a Nairobi afternoon overlaps US East. For founders with Atlantic-spanning teams, this is rare and underrated.</p>
+<p><strong>Time zone.</strong> EAT (UTC+3) overlaps European business hours fully. London is 2 to 3 hours behind, New York 7 to 8, San Francisco 10 to 11, depending on daylight saving. The result: a Nairobi morning runs European business hours, and an EA who extends their day can support US East live. For founders with Atlantic-spanning teams, this is rare and underrated.</p>
 
 <p><strong>Talent depth.</strong> Nairobi has been the back-office hub for global firms for over fifteen years. Microsoft, Visa, Mastercard, Deloitte, M-KOPA: major operations are run from here. The senior operator pool is deep, internationally trained, and English-fluent at native business level.</p>
 
@@ -107,7 +107,7 @@ breadcrumbs:
 <p>Resumes and reference checks tell you nothing about how someone handles ambiguity. Run a paid working-session interview. Two hours, paid at the candidate's hourly rate. Three things to test:</p>
 
 <ol>
-  <li><strong>Triage judgment.</strong> Hand them a fake inbox of 30 emails (real-feeling: investor follow-up, vendor invoice, board chair scheduling, panicked employee, conference invitation, your spouse's reminder). Ask them to triage in 20 minutes and explain reasoning. You're testing prioritisation logic, not speed.</li>
+  <li><strong>Triage judgment.</strong> Hand them a fake inbox of 30 emails (real-feeling: investor follow-up, vendor invoice, board chair scheduling, panicked employee, conference invitation, your spouse's reminder). Ask them to triage in 20 minutes and explain reasoning. You're testing prioritization logic, not speed.</li>
   <li><strong>Drafting voice.</strong> Ask them to draft a 200-word board-meeting recap from your bullet-point notes. You're testing whether they can hold your voice without 14 review cycles. If they nail tone in one shot, you have a senior operator. If you have to re-write everything, they're junior regardless of years.</li>
   <li><strong>Operational thinking.</strong> Describe a real operational problem you have (e.g., "stand-up meetings have become 90 minutes and nobody knows what was decided"). Ask how they'd fix it in 30 days. You're testing whether they think in systems, not tasks.</li>
 </ol>
@@ -124,7 +124,7 @@ breadcrumbs:
   <li><strong>Decision-rights memo.</strong> Not a contract: a one-page internal document that says what your EA can decide on your behalf without escalation. Update it as trust grows. This is the document most founders skip and most relationships founder on.</li>
 </ol>
 
-<p>For Kenya-based contractors specifically: full-time exclusive engagements may need to be structured as employment under Kenyan labour law. If you're hiring full-time, talk to a Kenyan employment lawyer or use an Employer-of-Record service (Deel, Remote, Multiplier). For part-time or project-based: independent contractor agreements are standard.</p>
+<p>For Kenya-based contractors specifically: full-time exclusive engagements may need to be structured as employment under Kenyan labor law. If you're hiring full-time, talk to a Kenyan employment lawyer or use an Employer-of-Record service (Deel, Remote, Multiplier). For part-time or project-based: independent contractor agreements are standard.</p>
 
 <h2 id="mistakes">The mistakes founders keep making</h2>
 
@@ -134,7 +134,7 @@ breadcrumbs:
 
 <p><strong>Mistake 3: No 30-day trial.</strong> EA fit is mostly judgment fit. Run a paid 30-day engagement before signing a long-term agreement. The test is whether you sleep better at the end of it.</p>
 
-<p><strong>Mistake 4: Hiring an agency when you need a person.</strong> If your need is senior, embedded, judgment-heavy: you need a person, not a vendor. Agencies optimise for distributable hours; you need accountable hours.</p>
+<p><strong>Mistake 4: Hiring an agency when you need a person.</strong> If your need is senior, embedded, judgment-heavy: you need a person, not a vendor. Agencies optimize for distributable hours; you need accountable hours.</p>
 
 <p><strong>Mistake 5: Not investing in onboarding.</strong> A senior EA who's onboarded properly is delivering value in week one. A senior EA dropped in without context takes 60–90 days. Plan an actual onboarding cycle.</p>
 
@@ -142,26 +142,10 @@ breadcrumbs:
 
 <div class="article-cta">
   <h3>Hiring an executive assistant in Kenya?</h3>
-  <p class="mb-3">If you'd rather skip the search, I take on a small number of senior EA engagements at a time. <a href="/booking/">Book a free 30-minute consultation</a>: we'll cover your specific situation and whether the fit is right.</p>
+  <p class="mb-3">If you'd rather skip the search, I take on a small number of senior EA engagements at a time. <a href="/booking/">Request a free 30-minute consultation</a>: we'll cover your specific situation and whether the fit is right.</p>
   <p class="text-sm text-muted">Related: <a href="/executive-assistant-kenya/">Executive Assistant in Kenya</a> · <a href="/executive-assistant-to-ceo/">Executive Assistant to CEO</a> · <a href="/hire-me/#services-list">Services</a></p>
 </div>
 
 </article>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": {{ title | dump | safe }},
-  "description": {{ description | dump | safe }},
-  "datePublished": "{{ page.date | isoDate }}",
-  "dateModified": "{{ page.date | isoDate }}",
-  "author": { "@type": "Person", "name": "Abraham Otieno", "url": "{{ site.baseUrl }}" },
-  "publisher": { "@type": "Organization", "name": "Abraham Otieno", "logo": { "@type": "ImageObject", "url": "{{ site.baseUrl }}/abraham-hero.jpg" } },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ site.baseUrl }}{{ page.url }}" },
-  "image": "{{ site.baseUrl }}/assets/img/og-blog-1.jpg",
-  "articleSection": "Hiring",
-  "wordCount": 1700,
-  "keywords": "executive assistant Kenya, EA hiring guide, virtual EA Kenya"
-}
-</script>
+{% include "partials/related-posts.njk" %}

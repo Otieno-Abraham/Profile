@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -31,7 +31,7 @@ breadcrumbs:
 
 <h2>1. The time zone is a genuine global anomaly</h2>
 
-<p>East Africa Time (UTC+3) is the only major business time zone with a full working-day overlap with Europe <em>and</em> a meaningful live window with the US East Coast. London is three hours behind Nairobi, Stockholm and Berlin two, New York seven, San Francisco ten. In practice: a Nairobi operator runs your European morning live, hands off to US East mid-afternoon, and pre-stages the US West Coast's next day overnight.</p>
+<p>East Africa Time (UTC+3) gives a full working-day overlap with Europe. London is two to three hours behind Nairobi, Stockholm and Berlin one to two, New York seven to eight, San Francisco ten to eleven, depending on daylight saving. In practice: a Nairobi operator runs your European morning live, supports US East with an extended day, and pre-stages the US West Coast's next day overnight.</p>
 
 <p>Compare the standard alternatives. The Philippines (UTC+8) is twelve to sixteen hours off the US: pure night-shift work. Latin America aligns with the US but loses Europe entirely. Eastern Europe matches EAT's Europe overlap but at twice the price point. For Atlantic-spanning companies there is no better longitude on the map.</p>
 
@@ -58,5 +58,7 @@ breadcrumbs:
 <p>If you're a founder in New York, London, or Stockholm, the practical takeaway: your next <a href="/remote-executive-assistant-africa/">remote EA</a>, <a href="/virtual-chief-of-staff/">virtual chief of staff</a>, or <a href="/operations-manager-kenya/">operations manager</a> can come from a deeper, better-aligned, better-priced pool than your local market, with the time zone working for you instead of against you. If you want to test the thesis with one conversation, <a href="/booking/">my calendar is here</a>.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

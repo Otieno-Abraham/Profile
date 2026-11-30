@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -56,7 +56,7 @@ breadcrumbs:
 
 <h2>What a fractional CoS deliberately does not do</h2>
 
-<p>Boundaries make the fractional model work. Out of scope at 10–25 hours: managing your calendar and inbox (that's <a href="/virtual-executive-assistant/">EA scope</a>, pair them if you need both), people-managing your executives, attending every meeting as a silent shadow, and being your therapist. The fractional CoS optimises for outcomes per hour, which means saying no to presence-for-presence's-sake.</p>
+<p>Boundaries make the fractional model work. Out of scope at 10–25 hours: managing your calendar and inbox (that's <a href="/virtual-executive-assistant/">EA scope</a>, pair them if you need both), people-managing your executives, attending every meeting as a silent shadow, and being your therapist. The fractional CoS optimizes for outcomes per hour, which means saying no to presence-for-presence's-sake.</p>
 
 <h2>When fractional beats full-time (and when it doesn't)</h2>
 
@@ -66,8 +66,10 @@ breadcrumbs:
 
 <h2>The first 30 days, concretely</h2>
 
-<p>Weeks 1–2: audit the current rhythm, install the four artifacts, agree decision rights. Weeks 3–4: the cadence runs on schedule, the first strategic initiative has visible motion, and the CEO gets the Friday brief that replaces ten status conversations. If that's the operating system your company is missing, <a href="/booking/">book the free 30-minute call</a> and we'll scope it against your actual quarter.</p>
+<p>Weeks 1–2: audit the current rhythm, install the four artifacts, agree decision rights. Weeks 3–4: the cadence runs on schedule, the first strategic initiative has visible motion, and the CEO gets the Friday brief that replaces ten status conversations. If that's the operating system your company is missing, <a href="/booking/">request a free 30-minute call</a> and we'll scope it against your actual quarter.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

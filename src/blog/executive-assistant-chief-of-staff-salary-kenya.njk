@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -68,8 +68,10 @@ breadcrumbs:
 <h2>How to budget it</h2>
 <p>Don't anchor on the lowest number; anchor on the seniority your bottleneck requires, then pick the format (hourly, monthly retainer, or project) that fits. The cheapest hire who can't hold accountability is the most expensive mistake.</p>
 
-<p>Want a specific quote for your situation? <a href="/booking/">Book a free 30-minute call</a>: tell me the scope and I'll give you an honest range and the right engagement format, no pitch. For the broader cost picture across East Africa, see the <a href="/blog/cost-of-hiring-an-executive-assistant-east-africa/">East Africa cost guide</a>.</p>
+<p>Want a specific quote for your situation? <a href="/booking/">Request a free 30-minute call</a>: tell me the scope and I'll give you an honest range and the right engagement format, no pitch. For the broader cost picture across East Africa, see the <a href="/blog/cost-of-hiring-an-executive-assistant-east-africa/">East Africa cost guide</a>.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

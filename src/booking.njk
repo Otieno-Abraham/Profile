@@ -3,24 +3,24 @@ layout: base.njk
 permalink: /booking/
 pageKey: booking
 title: "Hire an Executive Assistant in Kenya | Free Consultation"
-description: "Hire an executive assistant in Kenya. Book a free 30-minute consultation with Abraham Otieno, virtual EA & chief of staff for founders worldwide."
+description: "Hire an executive assistant in Kenya. Request a free 30-minute consultation with Abraham Otieno, virtual EA & chief of staff for founders worldwide."
 keywords: "hire executive assistant Kenya, book EA consultation, executive assistant booking Nairobi, virtual EA consultation"
 ogTitle: "Hire an Executive Assistant in Kenya | Free 30-Minute Consultation"
-ogDescription: "Book a free strategy call. We'll cover your operational pain points and the leverage moves for the next 30 days."
+ogDescription: "Request a free strategy call. We'll cover your operational pain points and the leverage moves for the next 30 days."
 breadcrumbs:
   - { name: "Home", url: "/" }
-  - { name: "Book a Call", url: "/booking/" }
+  - { name: "Request a Call", url: "/booking/" }
 ---
 
 <section class="section hero pb-7">
   <div class="container">
-    <div class="hero-inner reveal">
-      <span class="eyebrow">Book a Call</span>
-      <h1>Hire an Executive Assistant: <em>Book a Free 30-Minute Consultation</em></h1>
+    <div class="hero-inner">
+      <span class="eyebrow">Request a Call</span>
+      <h1>Hire an Executive Assistant: <em>Request a Free 30-Minute Consultation</em></h1>
       <p class="hero-sub">Let's fix your operations.</p>
       <div class="hero-meta">
         <span><strong>30 minutes</strong> · No pitch</span>
-        <span><strong>Same-week</strong> response</span>
+        <span><strong>Reply within 4 hours</strong>, usually faster</span>
         <span><strong>Free</strong> · No obligation</span>
       </div>
     </div>
@@ -50,30 +50,35 @@ breadcrumbs:
 
       <form action="{{ site.formspreeUrl }}" method="POST" class="card pt-6 pr-6 pb-6 pl-6">
         <h3>Send a message</h3>
-        <p class="text-muted text-sm mb-5">I respond within 24 hours, usually faster.</p>
+        <p class="text-muted text-sm mb-5">I reply within 4 hours, usually faster.</p>
 
         <div class="form-row">
           <label for="name">Your name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
         </div>
         <div class="form-row">
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required>
         </div>
         <div class="form-row">
           <label for="company">Company <span class="form-help">(optional)</span></label>
-          <input id="company" name="company" type="text" autocomplete="organization">
+          <input id="company" name="company" type="text" autocomplete="organization" maxlength="150">
         </div>
         <div class="form-row">
           <label for="message">What do you need help with?</label>
-          <textarea id="message" name="message" rows="4" required placeholder="Briefly describe your role and what's draining your week."></textarea>
+          <textarea id="message" name="message" rows="4" maxlength="5000" required placeholder="Briefly describe your role and what's draining your week."></textarea>
         </div>
 
+        <div class="hp-field" aria-hidden="true">
+          <label for="b_gotcha">Leave this field empty</label>
+          <input id="b_gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
         <input type="hidden" name="_redirect" value="https://abrahamotieno.com/thank-you/">
         <input type="hidden" name="_subject" value="New consultation request from abrahamotieno.com">
 
         <button type="submit" class="btn btn-primary btn-lg u-w-100 mt-5">Send message</button>
         <p class="form-help mt-3 text-center">Or <a href="{{ site.whatsapp }}" rel="noopener">message on WhatsApp</a> for the fastest reply.</p>
+        <p class="form-help mt-3">Your details are used only to reply to you. See the <a href="/privacy/">privacy notice</a>.</p>
       </form>
     </div>
   </div>

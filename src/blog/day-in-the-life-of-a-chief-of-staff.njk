@@ -18,8 +18,8 @@ breadcrumbs:
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ title }}</h1>
     <div class="article-meta">
-      <span>By Abraham Otieno</span><span>·</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date.toDateString() }}</time><span>·</span>
+      <span>By <a href="/about/">Abraham Otieno</a></span><span>·</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time><span>·</span>
       <span>{{ readTime }} min read</span>
     </div>
   </div>
@@ -47,8 +47,10 @@ breadcrumbs:
 <h2>The thread running through all of it</h2>
 <p>A Chief of Staff converts a founder's scattered priorities into a tracked, accountable operating system. The output isn't activity. It's strategic projects that actually ship and a leadership team that moves without the founder in the middle of everything.</p>
 
-<p>This is the fractional version of the role for most companies: see <a href="/blog/what-does-fractional-chief-of-staff-do/">what a fractional Chief of Staff does</a> and the <a href="/fractional-chief-of-staff/">fractional CoS page</a>. Not sure it's the role you need? Compare it in <a href="/blog/chief-of-staff-vs-executive-assistant/">Chief of Staff vs Executive Assistant</a>, or <a href="/booking/">book a free call</a>.</p>
+<p>This is the fractional version of the role for most companies: see <a href="/blog/what-does-fractional-chief-of-staff-do/">what a fractional Chief of Staff does</a> and the <a href="/fractional-chief-of-staff/">fractional CoS page</a>. Not sure it's the role you need? Compare it in <a href="/blog/chief-of-staff-vs-executive-assistant/">Chief of Staff vs Executive Assistant</a>, or <a href="/booking/">request a free call</a>.</p>
 
 </article>
+
+{% include "partials/related-posts.njk" %}
 
 {% include "partials/landing-cta.njk" %}

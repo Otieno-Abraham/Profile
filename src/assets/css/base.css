@@ -51,7 +51,7 @@ h1, h2, h3, h4, h5, h6 {
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); line-height: var(--lh-snug); }
 h3 { font-size: var(--fs-h3); line-height: var(--lh-snug); letter-spacing: var(--tracking-snug); }
-h4 { font-size: var(--fs-body-lg); font-family: var(--font-body); font-weight: var(--fw-semibold); }
+h4, h3.h4, .card h3.h4 { font-size: var(--fs-body-lg); font-family: var(--font-body); font-weight: var(--fw-semibold); }
 
 p { max-width: 68ch; text-wrap: pretty; }
 p + p { margin-top: var(--space-4); }
