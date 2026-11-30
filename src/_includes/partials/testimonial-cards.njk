@@ -1,6 +1,6 @@
 {% for r in site.testimonials %}
   <article class="testimonial reveal">
-    <div class="testimonial-stars" aria-label="{{ r.rating }} out of 5 stars">
+    <div class="testimonial-stars" role="img" aria-label="{{ r.rating }} out of 5 stars">
       {% for i in range(0, r.rating) %}<span aria-hidden="true">★</span>{% endfor %}
     </div>
     {% if r.ratingOnly %}

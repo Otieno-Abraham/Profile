@@ -5,7 +5,7 @@
     {% for r in site.testimonials %}
       {% if r.company == "Gregory Swarn Enterprises" %}
       <figure class="spotlight reveal">
-        <div class="spotlight-stars" aria-label="{{ r.rating }} out of 5 stars">
+        <div class="spotlight-stars" role="img" aria-label="{{ r.rating }} out of 5 stars">
           {% for i in range(0, r.rating) %}<span aria-hidden="true">★</span>{% endfor %}
         </div>
         <blockquote class="spotlight-quote">&ldquo;{{ r.quote }}&rdquo;</blockquote>
