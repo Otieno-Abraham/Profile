@@ -164,15 +164,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  .np,.next{grid-template-columns:1fr}
  section.s{padding:72px 0}
 }
+section[id],header[id]{scroll-margin-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important;animation:none!important}}
 @media print{nav,.top,.tabs{display:none}.panel{display:block!important}.reveal{opacity:1;transform:none}}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}.tabs{display:none}.panel{display:block;margin-bottom:28px}</style></noscript>
 </head>
 <body>
 
 <nav><div class="wrap">
  <a href="#top" class="brand">WOTECH <span>KENYA</span></a>
- <button class="burger" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">&#9776;</button>
- <div class="links">
+ <button class="burger" aria-label="Menu" aria-controls="site-links" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.querySelector('.links').classList.toggle('open'))">&#9776;</button>
+ <div class="links" id="site-links">
   <a href="#how">How it works</a><a href="#lines">Service lines</a><a href="#depts">Departments</a><a href="#report">Reporting</a><a href="#roll">Roll out</a><a href="#product">New product</a><a href="#next">Next steps</a>
  </div>
 </div></nav>
@@ -232,10 +235,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="s alt" id="lines"><div class="wrap">
  <div class="reveal"><div class="eyebrow">Service lines</div><h2>Every service line, enquiry to collection</h2>
- <p class="lead">Each hand off between departments is tracked, so a finished job that has not been invoiced shows up the next day.</p></div>
+ <p class="lead">Each handover between departments is tracked, so a finished job that has not been invoiced shows up the next day.</p></div>
  <div class="tbl reveal"><table>
   <tr><th>Service line</th><th>Enquiry</th><th>Quotation</th><th>Order</th><th>Delivery</th><th>Invoice</th><th>Collection</th></tr>
-  <tbody id="mx"></tbody>
+  <tbody id="mx">
+  <tr><td>Borehole drilling and equipping</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cP">P</td><td class="cF">F</td><td class="cF">F</td></tr>
+  <tr><td>Rehabilitation</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cP">P</td><td class="cF">F</td><td class="cF">F</td></tr>
+  <tr><td>AMC work</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cP">P</td><td class="cF">F</td><td class="cF">F</td></tr>
+  <tr><td>Solar and pumping</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cP">P</td><td class="cF">F</td><td class="cF">F</td></tr>
+  <tr><td>Water treatment</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cP">P</td><td class="cF">F</td><td class="cF">F</td></tr>
+  <tr><td>Other services</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cP">P</td><td class="cF">F</td><td class="cF">F</td></tr>
+  </tbody>
  </table></div>
  <div class="legend"><span><i style="background:var(--blue)"></i>Sales and Marketing</span><span><i style="background:var(--deep)"></i>Projects</span><span><i style="background:var(--amber)"></i>Finance and Admin</span></div>
 </div></section>
@@ -243,8 +253,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="s" id="depts"><div class="wrap">
  <div class="reveal"><div class="eyebrow">Departments</div><h2>Workflow and KPIs per department</h2>
  <span class="note">Sample figures, to be set with department leads and approved by the MD</span></div>
- <div class="tabs" id="tabs"></div>
- <div id="panels"></div>
+ <div class="tabs" id="tabs" role="tablist" aria-label="Departments"><button class="tab on" data-i="0" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true">Projects</button><button class="tab" data-i="1" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false">Sales and Marketing</button><button class="tab" data-i="2" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false">Finance and Admin</button><button class="tab" data-i="3" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false">HR and IT</button></div>
+ <div id="panels">
+ <div class="panel on" role="tabpanel" id="panel-0" aria-labelledby="tab-0"><div class="flow"><div class="chev">Survey</div><div class="chev">Approvals</div><div class="chev">Drill</div><div class="chev">Equip</div><div class="chev">Commission</div><div class="chev">Handover</div></div><div class="kgrid"><div class="kc"><div class="t">90%</div><p>Projects completed on time</p><span class="pill">Weekly</span></div><div class="kc"><div class="t">95%</div><p>Site visits done against plan</p><span class="pill">Weekly</span></div><div class="kc"><div class="t">100%</div><p>AMC visits done against schedule</p><span class="pill">Monthly</span></div><div class="kc"><div class="t">95%</div><p>Handover documents within 3 days</p><span class="pill">Per job</span></div><div class="kc"><div class="t">Within 5%</div><p>Project cost within budget</p><span class="pill">Monthly</span></div></div></div>
+ <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1"><div class="flow"><div class="chev">Enquiry</div><div class="chev">Site check</div><div class="chev">Quotation</div><div class="chev">Follow up</div><div class="chev">Order</div><div class="chev">Hand to Projects</div></div><div class="kgrid"><div class="kc"><div class="t">95%</div><p>Quotation sent within 48 hours</p><span class="pill">Daily</span></div><div class="kc"><div class="t">100%</div><p>Tenders submitted before deadline</p><span class="pill">Per tender</span></div><div class="kc"><div class="t">95%</div><p>Open quotes followed up in 3 days</p><span class="pill">Weekly</span></div><div class="kc"><div class="t">30%</div><p>Quote to order conversion</p><span class="pill">Monthly</span></div><div class="kc"><div class="t">Value</div><p>Pipeline value in KES, tracked</p><span class="pill">Weekly</span></div></div></div>
+ <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2"><div class="flow"><div class="chev">Job done</div><div class="chev">Invoice</div><div class="chev">Follow up</div><div class="chev">Collect</div><div class="chev">Reconcile</div><div class="chev">Report</div></div><div class="kgrid"><div class="kc"><div class="t">95%</div><p>Invoice raised within 2 days of completion</p><span class="pill">Weekly</span></div><div class="kc"><div class="t">45 days or less</div><p>Debtor days</p><span class="pill">Monthly</span></div><div class="kc"><div class="t">90%</div><p>Collections against target</p><span class="pill">Monthly</span></div><div class="kc"><div class="t">Day 10</div><p>Monthly accounts from outside accountants</p><span class="pill">Monthly</span></div><div class="kc"><div class="t">100%</div><p>Filing deadlines met</p><span class="pill">Monthly</span></div></div></div>
+ <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3"><div class="flow"><div class="chev">Onboard</div><div class="chev">Set KPIs</div><div class="chev">Train</div><div class="chev">Update</div><div class="chev">Review</div><div class="chev">Improve</div></div><div class="kgrid"><div class="kc"><div class="t">95%</div><p>Staff KPI updates on time</p><span class="pill">Weekly</span></div><div class="kc"><div class="t">100%</div><p>Staff trained on the tracker</p><span class="pill">Once, then new staff</span></div><div class="kc"><div class="t">100%</div><p>Reviews completed on schedule</p><span class="pill">Quarterly</span></div><div class="kc"><div class="t">90%</div><p>IT issues closed in agreed time</p><span class="pill">Weekly</span></div><div class="kc"><div class="t">100%</div><p>New staff set up in week one</p><span class="pill">Per hire</span></div></div></div>
+ </div>
 </div></section>
 
 <section class="s dark" id="report"><div class="wrap">
@@ -268,7 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <div class="cal reveal">
   <div class="cc"><div class="h" style="background:var(--blue)"><b>Daily</b><span>4:30 PM</span></div><p>One page report: results, delays, decisions, P1 to P3</p></div>
   <div class="cc"><div class="h" style="background:var(--deep)"><b>Weekly</b><span>Friday</span></div><p>Scorecards by staff, department and service line, with gap analysis</p></div>
-  <div class="cc"><div class="h" style="background:var(--ink)"><b>Monthly</b><span>By day 10</span></div><p>KPI report, budget against actual with Finance, variance in KES and %</p></div>
+  <div class="cc"><div class="h" style="background:var(--ink)"><b>Monthly</b><span>By day 12</span></div><p>KPI report, budget against actual with Finance, variance in KES and %</p></div>
   <div class="cc"><div class="h" style="background:var(--amber);color:var(--ink)"><b>Quarterly</b><span>First week</span></div><p>Review of what improved, what kept missing target, recommendations</p></div>
  </div>
 </div></section>
@@ -277,8 +292,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <div class="reveal"><div class="eyebrow">Roll out</div><h2>Who owns what</h2>
  <p class="lead">D = does it &nbsp; C = checks it &nbsp; A = approves it</p></div>
  <div class="tbl reveal"><table class="raci">
-  <tr><th>Activity</th><th>Abraham</th><th>Staff</th><th>Dept leads</th><th>Finance</th><th>MD</th></tr>
-  <tbody id="raci"></tbody>
+  <tr><th>Activity</th><th>Abraham</th><th>Staff</th><th>Department leads</th><th>Finance</th><th>MD</th></tr>
+  <tbody id="raci">
+  <tr><td>Set KPIs and targets</td><td class="cD">D</td><td class=""></td><td class="cC">C</td><td class="cC">C</td><td class="cA">A</td></tr>
+  <tr><td>Update tasks and KPIs</td><td class="cC">C</td><td class="cD">D</td><td class="cC">C</td><td class=""></td><td class=""></td></tr>
+  <tr><td>Follow up and escalate</td><td class="cD">D</td><td class=""></td><td class=""></td><td class=""></td><td class="cC">C</td></tr>
+  <tr><td>Confirm actual figures</td><td class="cC">C</td><td class=""></td><td class=""></td><td class="cD">D</td><td class=""></td></tr>
+  <tr><td>Approve budgets and decisions</td><td class=""></td><td class=""></td><td class=""></td><td class="cC">C</td><td class="cA">A</td></tr>
+  <tr><td>Training and tracker</td><td class="cD">D</td><td class=""></td><td class="cC">C</td><td class=""></td><td class=""></td></tr>
+  </tbody>
  </table></div>
 
  <div class="reveal" style="margin-top:80px"><h2>Roll out plan</h2><span class="note">Proposed sequence, dates confirmed in the implementation plan</span></div>
@@ -292,8 +314,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section class="s dark" id="product"><div class="wrap">
- <div class="reveal"><div class="eyebrow">New product, January</div><h2>Tracked from day one as its own service line</h2>
- <span class="note">Product details to be added once shared. Sample launch KPIs below.</span></div>
+ <div class="reveal"><div class="eyebrow">New product, January</div><h2>Tracked from day one on its own scorecard</h2>
+ <span class="note">Sample launch KPIs, to be adjusted once the product details are confirmed.</span></div>
  <div class="np reveal">
   <div class="npc"><b>Enrolments</b><p>Against the monthly target</p><span class="pill">Weekly</span></div>
   <div class="npc"><b>Enquiries to enrolment</b><p>Conversion rate</p><span class="pill">Weekly</span></div>
@@ -317,26 +339,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <a href="#top" class="top" aria-label="Back to top">&uarr;</a>
 
 <script>
-const lines=['Borehole drilling and equipping','Rehabilitation','AMC and Britam work','Solar and pumping','Water treatment','Other services'],own=['S','S','S','P','F','F'];
-document.getElementById('mx').innerHTML=lines.map(l=>'<tr><td>'+l+'</td>'+own.map(o=>'<td class="c'+o+'">'+o+'</td>').join('')+'</tr>').join('');
-const acts=[['Set KPIs and targets','D','','C','C','A'],['Update tasks and KPIs','C','D','C','',''],['Follow up and escalate','D','','','',''],['Confirm actual figures','C','','','D',''],['Approve budgets and decisions','','','','C','A'],['Training and tracker','D','','C','','']];
-document.getElementById('raci').innerHTML=acts.map(a=>'<tr><td>'+a[0]+'</td>'+a.slice(1).map(v=>'<td class="'+(v?'c'+v:'')+'">'+v+'</td>').join('')+'</tr>').join('');
-const D=[
- ['Projects',['Survey','Approvals','Drill','Equip','Commission','Handover'],[['90%','Projects completed on time','Weekly'],['95%','Site visits done against plan','Weekly'],['100%','AMC visits done against schedule','Monthly'],['95%','Handover documents within 3 days','Per job'],['Within 5%','Project cost within budget','Monthly']]],
- ['Sales and Marketing',['Enquiry','Site check','Quotation','Follow up','Order','Hand to Projects'],[['95%','Quotation sent within 48 hours','Daily'],['100%','Tenders submitted before deadline','Per tender'],['95%','Open quotes followed up in 3 days','Weekly'],['30%','Quote to order conversion','Monthly'],['KES','Pipeline value, tracked','Weekly']]],
- ['Finance and Admin',['Job done','Invoice','Follow up','Collect','Reconcile','Report'],[['95%','Invoice raised within 2 days of completion','Weekly'],['45 days','Debtor days, or less','Monthly'],['90%','Collections against target','Monthly'],['Day 10','Monthly accounts from outside accountants','Monthly'],['100%','Filing deadlines met','Monthly']]],
- ['HR and IT',['Onboard','Set KPIs','Train','Update','Review','Improve'],[['95%','Staff KPI updates on time','Weekly'],['100%','Staff trained on the tracker','Once, then new staff'],['100%','Reviews completed on schedule','Quarterly'],['90%','IT issues closed in agreed time','Weekly'],['100%','New staff set up in week one','Per hire']]]];
-const tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
-D.forEach((d,i)=>{tabs.insertAdjacentHTML('beforeend','<button class="tab'+(i?'':' on')+'" data-i="'+i+'">'+d[0]+'</button>');
- panels.insertAdjacentHTML('beforeend','<div class="panel'+(i?'':' on')+'"><div class="flow">'+d[1].map(s=>'<div class="chev">'+s+'</div>').join('')+'</div><div class="kgrid">'+d[2].map(k=>'<div class="kc"><div class="t">'+k[0]+'</div><p>'+k[1]+'</p><span class="pill">'+k[2]+'</span></div>').join('')+'</div></div>');});
-tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('on',j==b.dataset.i));});
+const tabs=document.getElementById('tabs');
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('on',t===b);t.setAttribute('aria-selected',t===b?'true':'false')});document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('on',j==b.dataset.i));});
 const count=el=>{const n=+el.dataset.n;let c=0;el.textContent=0;const st=Math.max(1,Math.ceil(n/30));const t=setInterval(()=>{c=Math.min(n,c+st);el.textContent=c;if(c>=n)clearInterval(t)},30)};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.15}):null;
+document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
 document.querySelectorAll('.hero [data-n]').forEach(count);
 const toTop=document.querySelector('.top'),navl=[...document.querySelectorAll('.links a')];
 addEventListener('scroll',()=>{toTop.classList.toggle('show',scrollY>600);let cur='';document.querySelectorAll('section[id]').forEach(s=>{if(scrollY>=s.offsetTop-120)cur=s.id});navl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+cur))});
-navl.forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));
+const burger=document.querySelector('.burger');
+navl.forEach(a=>a.addEventListener('click',()=>{document.querySelector('.links').classList.remove('open');burger.setAttribute('aria-expanded','false')}));
 </script>
 </body>
 </html>
