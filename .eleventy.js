@@ -6,6 +6,8 @@ module.exports = function (eleventyConfig) {
   // Pass-through: /assets/* keeps its path; /static/* lands at root
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
+  // Static HTML (e.g. /wotech/) is copied as-is, never rendered as a template.
+  eleventyConfig.ignores.add("src/static/**");
 
   // ISO date filter for sitemap
   eleventyConfig.addFilter("isoDate", (date) => {
