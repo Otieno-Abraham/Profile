@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wotech Kenya | Performance Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B2533;--deep:#0F3A52;--blue:#1A8ABA;--light:#74B4D0;--pale:#E8F3F8;--line:#CFE3EC;--text:#1B1F23;--soft:#4A5A66;--amber:#F2A541;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,37,51,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{color:#fff;font-weight:800;letter-spacing:.14em;font-size:13px}
+.brand span{color:var(--light)}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{color:#B9D6E3;font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;transition:.2s}
+.links a:hover,.links a.on{background:var(--blue);color:#fff}
+.burger{display:none;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+/* hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:110px 0 120px}
+.hero:before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:var(--deep);right:-160px;top:-220px}
+.hero:after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:var(--blue);opacity:.55;right:60px;bottom:-200px}
+.hero .wrap{position:relative;z-index:2}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--light);text-transform:uppercase}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.02;font-weight:800;margin:18px 0 22px;max-width:760px}
+.hero p{font-size:20px;color:#B9D6E3;max-width:620px}
+.btns{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;transition:.25s}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{background:#fff;color:var(--ink)}
+.btn.g{border:1.5px solid rgba(255,255,255,.3);color:#fff}.btn.g:hover{border-color:#fff}
+.meta{margin-top:56px;font-size:14px;color:#8FB3C4}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px;max-width:820px}
+.stat{border-left:2px solid var(--blue);padding-left:16px}
+.stat b{display:block;font-size:40px;font-weight:800;color:#fff;line-height:1}
+.stat small{color:#B9D6E3;font-size:14px}
+/* sections */
+section.s{padding:96px 0}
+section.alt{background:var(--pale)}
+section.dark{background:var(--ink);color:#fff}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--blue);text-transform:uppercase}
+.dark .eyebrow{color:var(--light)}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.1;margin:12px 0 14px;color:var(--ink)}
+.dark h2{color:#fff}
+.lead{font-size:18px;color:var(--soft);max-width:720px}
+.dark .lead{color:#B9D6E3}
+.note{display:inline-block;margin-top:14px;font-size:13px;font-style:italic;color:var(--soft);background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.dark .note,.alt .note{background:rgba(255,255,255,.7)}
+.dark .note{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#B9D6E3}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* levels */
+.levels{margin-top:44px;display:grid;gap:14px}
+.lvl{display:grid;grid-template-columns:200px 1fr 220px;align-items:center;padding:24px 28px;border-radius:18px;color:#fff;transition:.25s}
+.lvl:hover{transform:translateX(8px)}
+.lvl b{font-size:21px}.lvl span{opacity:.9}.lvl em{font-style:normal;text-align:right;font-weight:700;opacity:.8}
+/* kpi card */
+.kpi{margin-top:44px;display:grid;grid-template-columns:380px 1fr;gap:22px}
+.kbig{background:var(--ink);color:#fff;border-radius:22px;padding:36px;position:relative;overflow:hidden}
+.kbig:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--blue);opacity:.25;right:-80px;bottom:-80px}
+.kbig .n{font-size:96px;font-weight:800;color:var(--light);line-height:1;margin:22px 0 12px}
+.krows{display:grid;gap:10px}
+.krow{display:grid;grid-template-columns:150px 1fr;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 22px;transition:.2s}
+.krow:hover{border-color:var(--blue);box-shadow:0 8px 24px rgba(26,138,186,.12)}
+.krow b{color:var(--blue)}
+/* loop */
+.loop{margin-top:44px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;counter-reset:l}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px;position:relative;transition:.25s;cursor:default}
+.step:before{counter-increment:l;content:counter(l);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin-bottom:14px}
+.step:hover{background:var(--ink);color:#fff;transform:translateY(-6px)}
+.step:hover p{color:#B9D6E3}
+.step b{display:block;font-size:17px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--soft)}
+/* matrix */
+.tbl{margin-top:36px;overflow-x:auto;border-radius:18px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:760px;background:#fff}
+th{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:16px 10px}
+th:first-child{text-align:left;padding-left:22px}
+td{padding:14px 10px;text-align:center;font-weight:800;border-top:1px solid var(--line)}
+td:first-child{text-align:left;padding-left:22px;font-weight:700;color:var(--ink)}
+.cS{background:var(--blue);color:#fff}.cP{background:var(--deep);color:#fff}.cF{background:var(--amber);color:var(--ink)}
+tr:hover td:first-child{color:var(--blue)}
+.legend{display:flex;gap:18px;margin-top:16px;font-size:14px;color:var(--soft);flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+/* departments tabs */
+.tabs{display:flex;gap:8px;margin-top:36px;flex-wrap:wrap}
+.tab{border:1.5px solid var(--line);background:#fff;padding:12px 20px;border-radius:999px;font:700 15px Manrope,sans-serif;color:var(--ink);cursor:pointer;transition:.2s}
+.tab:hover{border-color:var(--blue)}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.panel{display:none;margin-top:28px;animation:fade .45s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.flow{display:flex;gap:0;margin-bottom:28px;flex-wrap:wrap}
+.chev{flex:1;min-width:120px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;text-align:center;padding:16px 10px 16px 22px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
+.chev:nth-child(even){background:var(--deep)}
+.chev:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);border-radius:10px 0 0 10px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.kc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;transition:.25s}
+.kc:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,37,51,.08)}
+.kc .t{font-size:30px;font-weight:800;color:var(--blue);line-height:1.1}
+.kc p{margin:10px 0 14px;font-weight:600;color:var(--ink)}
+.pill{display:inline-block;font-size:12px;font-weight:700;background:var(--pale);color:var(--deep);padding:5px 11px;border-radius:999px}
+/* report */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.tile{border-radius:18px;padding:26px}
+.tile b{font-size:54px;font-weight:800;line-height:1;display:block}
+.tile span{font-weight:700}
+.prio{margin-top:16px;background:var(--deep);border-radius:18px;padding:28px}
+.prio h4{font-size:12px;letter-spacing:.22em;color:var(--light);margin-bottom:16px}
+.pr{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
+.pr:first-of-type{border:0}
+.pr i{font-style:normal;font-weight:800;color:var(--ink);padding:6px 14px;border-radius:10px}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.cc{border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:.25s}
+.cc:hover{transform:translateY(-6px)}
+.cc .h{padding:24px;color:#fff}.cc .h b{font-size:26px;display:block}.cc .h span{opacity:.9}
+.cc p{padding:22px 24px;color:var(--soft)}
+/* raci */
+.raci td{font-size:15px}
+.cD{background:var(--blue);color:#fff}.cC{background:var(--light);color:var(--ink)}.cA{background:var(--amber);color:var(--ink)}
+/* timeline */
+.tl{margin-top:48px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.tl:before{content:"";position:absolute;top:13px;left:0;right:0;height:3px;background:var(--line)}
+.ph{position:relative}
+.ph .dot{width:28px;height:28px;border-radius:50%;background:var(--blue);border:5px solid #fff;box-shadow:0 0 0 1px var(--line);position:relative}
+.ph.last .dot{background:var(--amber)}
+.ph small{display:block;margin:16px 0 10px;font-weight:800;color:var(--blue)}
+.ph .c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;min-height:170px}
+.ph.last .c{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ph .c b{display:block;font-size:17px;margin-bottom:8px}
+.ph .c p{font-size:14px;color:var(--soft)}.ph.last .c p{color:#B9D6E3}
+/* new product */
+.np{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.npc{background:var(--deep);border-radius:20px;padding:26px;transition:.25s;border:1px solid transparent}
+.npc:hover{border-color:var(--light);transform:translateY(-4px)}
+.npc b{font-size:20px;display:block}.npc p{color:#B9D6E3;margin:6px 0 16px}
+.npc .pill{background:var(--blue);color:#fff}
+/* next */
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.nx{border-radius:22px;padding:32px;background:var(--deep)}
+.nx.hl{background:var(--blue)}
+.nx b{font-size:58px;font-weight:800;color:var(--light);line-height:1}.nx.hl b{color:#fff}
+.nx h3{font-size:22px;margin:16px 0 8px}.nx p{color:#B9D6E3}.nx.hl p{color:#fff}
+footer{background:#071A24;color:#8FB3C4;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 10px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+.top.show{opacity:1;pointer-events:auto}
+@media(max-width:900px){
+ .links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--ink);flex-direction:column;padding:14px 20px}
+ .links.open{display:flex}.burger{display:block}
+ .stats,.tiles,.cal{grid-template-columns:repeat(2,1fr)}
+ .lvl{grid-template-columns:1fr;gap:4px}.lvl em{text-align:left}
+ .kpi{grid-template-columns:1fr}.krow{grid-template-columns:1fr}
+ .loop{grid-template-columns:repeat(2,1fr)}
+ .tl{grid-template-columns:1fr}.tl:before{display:none}
+ .np,.next{grid-template-columns:1fr}
+ section.s{padding:72px 0}
+}
+@media print{nav,.top,.tabs{display:none}.panel{display:block!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a href="#top" class="brand">WOTECH <span>KENYA</span></a>
+ <button class="burger" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">&#9776;</button>
+ <div class="links">
+  <a href="#how">How it works</a><a href="#lines">Service lines</a><a href="#depts">Departments</a><a href="#report">Reporting</a><a href="#roll">Roll out</a><a href="#product">New product</a><a href="#next">Next steps</a>
+ </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div class="kicker">Wotech Kenya Limited</div>
+ <h1>Performance management system</h1>
+ <p>KPIs, daily follow up and reporting for every department, service line and staff member.</p>
+ <div class="btns"><a class="btn p" href="#depts">See the departments &rarr;</a><a class="btn g" href="#report">Your daily report</a></div>
+ <div class="stats">
+  <div class="stat"><b data-n="4">4</b><small>Departments</small></div>
+  <div class="stat"><b data-n="13">13</b><small>Staff tracked</small></div>
+  <div class="stat"><b data-n="6">6</b><small>Service lines</small></div>
+  <div class="stat"><b>4:30</b><small>PM daily report</small></div>
+ </div>
+ <div class="meta">Prepared for Dhaval Gandhi, Managing Director, by Abraham Otieno &nbsp;|&nbsp; December 2026</div>
+</div></header>
+
+<section class="s" id="how"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">How it works</div><h2>KPIs at four levels</h2>
+ <p class="lead">Each level adds up to the one above it, so a missed staff target shows in the department and company numbers.</p></div>
+ <div class="levels reveal">
+  <div class="lvl" style="background:var(--ink)"><b>Company</b><span>Revenue, margin, collections, client satisfaction</span><em>Owner: MD</em></div>
+  <div class="lvl" style="background:var(--deep)"><b>Department</b><span>Workload, turnaround, quality, cost</span><em>Owner: Department lead</em></div>
+  <div class="lvl" style="background:var(--blue)"><b>Service line</b><span>Enquiry to collection for each line</span><em>Owner: Line owner</em></div>
+  <div class="lvl" style="background:var(--light);color:var(--ink)"><b>Staff member</b><span>Personal outputs with deadlines and evidence</span><em>Owner: Each staff member</em></div>
+ </div>
+</div></section>
+
+<section class="s alt"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">KPI card</div><h2>What every KPI looks like</h2>
+ <span class="note">Sample KPI card, using Sales and Marketing as the example</span></div>
+ <div class="kpi reveal">
+  <div class="kbig"><div class="eyebrow" style="color:var(--light)">KPI</div><h3 style="font-size:28px;margin-top:8px">Quotation turnaround</h3><div class="n">48h</div><p style="color:#B9D6E3">Target: quotation sent within 48 hours of the enquiry</p></div>
+  <div class="krows">
+   <div class="krow"><b>Definition</b><span>Time from enquiry received to quotation sent</span></div>
+   <div class="krow"><b>Baseline</b><span>Measured in week one from the last 30 days</span></div>
+   <div class="krow"><b>Calculation</b><span>Hours between enquiry log time and quotation email</span></div>
+   <div class="krow"><b>Data source</b><span>Outlook sent items and the tracker</span></div>
+   <div class="krow"><b>Frequency</b><span>Daily tracking, weekly scorecard</span></div>
+   <div class="krow"><b>Owner</b><span>Sales lead, followed up by Abraham</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">Every working day</div><h2>The daily follow up loop</h2></div>
+ <div class="loop reveal">
+  <div class="step"><b>Capture</b><p>New tasks and deadlines from WhatsApp and Outlook</p></div>
+  <div class="step"><b>Assign</b><p>Owner, due date and next action in the tracker</p></div>
+  <div class="step"><b>Follow up</b><p>Chase overdue work directly with staff</p></div>
+  <div class="step"><b>Verify</b><p>Done only with evidence: quote, receipt, photo</p></div>
+  <div class="step"><b>Escalate</b><p>Urgent or stuck items go to the MD</p></div>
+  <div class="step"><b>Report</b><p>One page summary by 4:30 PM</p></div>
+ </div>
+</div></section>
+
+<section class="s alt" id="lines"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">Service lines</div><h2>Every service line, enquiry to collection</h2>
+ <p class="lead">Each hand off between departments is tracked, so a finished job that has not been invoiced shows up the next day.</p></div>
+ <div class="tbl reveal"><table>
+  <tr><th>Service line</th><th>Enquiry</th><th>Quotation</th><th>Order</th><th>Delivery</th><th>Invoice</th><th>Collection</th></tr>
+  <tbody id="mx"></tbody>
+ </table></div>
+ <div class="legend"><span><i style="background:var(--blue)"></i>Sales and Marketing</span><span><i style="background:var(--deep)"></i>Projects</span><span><i style="background:var(--amber)"></i>Finance and Admin</span></div>
+</div></section>
+
+<section class="s" id="depts"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">Departments</div><h2>Workflow and KPIs per department</h2>
+ <span class="note">Sample figures, to be set with department leads and approved by the MD</span></div>
+ <div class="tabs" id="tabs"></div>
+ <div id="panels"></div>
+</div></section>
+
+<section class="s dark" id="report"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">Reporting</div><h2>Your 4:30 PM report, on one page</h2>
+ <span class="note">Sample layout with sample numbers</span></div>
+ <div class="tiles reveal">
+  <div class="tile" style="background:var(--blue)"><b data-n="14">14</b><span>Completed today</span></div>
+  <div class="tile" style="background:var(--amber);color:var(--ink)"><b data-n="3">3</b><span>Overdue</span></div>
+  <div class="tile" style="background:var(--deep)"><b data-n="18">18</b><span>Follow ups made</span></div>
+  <div class="tile" style="background:var(--light);color:var(--ink)"><b data-n="2">2</b><span>Decisions needed</span></div>
+ </div>
+ <div class="prio reveal"><h4>TOMORROW'S PRIORITIES</h4>
+  <div class="pr"><i style="background:var(--amber)">P1</i><span>Tender submission due tomorrow, documents still missing from Projects</span></div>
+  <div class="pr"><i style="background:var(--blue)">P2</i><span>Two invoices for finished jobs not yet raised</span></div>
+  <div class="pr"><i style="background:var(--light)">P3</i><span>AMC visit schedule for next week to confirm with the client</span></div>
+ </div>
+</div></section>
+
+<section class="s alt"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">Calendar</div><h2>Reporting calendar</h2><span class="note">Proposed days, to agree at kickoff</span></div>
+ <div class="cal reveal">
+  <div class="cc"><div class="h" style="background:var(--blue)"><b>Daily</b><span>4:30 PM</span></div><p>One page report: results, delays, decisions, P1 to P3</p></div>
+  <div class="cc"><div class="h" style="background:var(--deep)"><b>Weekly</b><span>Friday</span></div><p>Scorecards by staff, department and service line, with gap analysis</p></div>
+  <div class="cc"><div class="h" style="background:var(--ink)"><b>Monthly</b><span>By day 10</span></div><p>KPI report, budget against actual with Finance, variance in KES and %</p></div>
+  <div class="cc"><div class="h" style="background:var(--amber);color:var(--ink)"><b>Quarterly</b><span>First week</span></div><p>Review of what improved, what kept missing target, recommendations</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="roll"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">Roll out</div><h2>Who owns what</h2>
+ <p class="lead">D = does it &nbsp; C = checks it &nbsp; A = approves it</p></div>
+ <div class="tbl reveal"><table class="raci">
+  <tr><th>Activity</th><th>Abraham</th><th>Staff</th><th>Dept leads</th><th>Finance</th><th>MD</th></tr>
+  <tbody id="raci"></tbody>
+ </table></div>
+
+ <div class="reveal" style="margin-top:80px"><h2>Roll out plan</h2><span class="note">Proposed sequence, dates confirmed in the implementation plan</span></div>
+ <div class="tl reveal">
+  <div class="ph"><div class="dot"></div><small>Week 1</small><div class="c"><b>Sales and Marketing</b><p>Tracker set up, KPIs drafted, MD diary, first daily reports</p></div></div>
+  <div class="ph"><div class="dot"></div><small>Weeks 2 to 3</small><div class="c"><b>Projects</b><p>Workflow stages, site and AMC visit tracking</p></div></div>
+  <div class="ph"><div class="dot"></div><small>Weeks 4 to 5</small><div class="c"><b>Finance and Admin</b><p>Invoicing, collections, outside accountants</p></div></div>
+  <div class="ph"><div class="dot"></div><small>Week 6</small><div class="c"><b>HR and IT</b><p>Staff KPI updates, training records, IT issues</p></div></div>
+  <div class="ph last"><div class="dot"></div><small>From week 7</small><div class="c"><b>Full reporting</b><p>Weekly scorecards for all, first monthly budget against actual</p></div></div>
+ </div>
+</div></section>
+
+<section class="s dark" id="product"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">New product, January</div><h2>Tracked from day one as its own service line</h2>
+ <span class="note">Product details to be added once shared. Sample launch KPIs below.</span></div>
+ <div class="np reveal">
+  <div class="npc"><b>Enrolments</b><p>Against the monthly target</p><span class="pill">Weekly</span></div>
+  <div class="npc"><b>Enquiries to enrolment</b><p>Conversion rate</p><span class="pill">Weekly</span></div>
+  <div class="npc"><b>Time to first service</b><p>From sign up to first visit</p><span class="pill">Per client</span></div>
+  <div class="npc"><b>Client feedback</b><p>Score after first service</p><span class="pill">Monthly</span></div>
+  <div class="npc"><b>Revenue and collections</b><p>Against launch budget</p><span class="pill">Monthly</span></div>
+  <div class="npc"><b>Launch tasks</b><p>Done against the launch plan</p><span class="pill">Daily</span></div>
+ </div>
+</div></section>
+
+<section class="s dark" id="next" style="background:#0D2E40"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">Next steps</div><h2>Three steps to start</h2></div>
+ <div class="next reveal">
+  <div class="nx"><b>01</b><h3>Confirm the scope</h3><p>You confirm what each department covers</p></div>
+  <div class="nx"><b>02</b><h3>Agree the fee</h3><p>Based on the confirmed scope</p></div>
+  <div class="nx hl"><b>03</b><h3>Sign and start</h3><p>Revised MoU and implementation plan, then week one begins</p></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><span>Wotech Kenya Limited &nbsp;|&nbsp; Performance management system</span><span>Abraham Otieno &nbsp;|&nbsp; Fractional Chief of Staff &nbsp;|&nbsp; <a href="https://abrahamotieno.com" style="color:var(--light)">abrahamotieno.com</a></span></div></footer>
+<a href="#top" class="top" aria-label="Back to top">&uarr;</a>
+
+<script>
+const lines=['Borehole drilling and equipping','Rehabilitation','AMC and Britam work','Solar and pumping','Water treatment','Other services'],own=['S','S','S','P','F','F'];
+document.getElementById('mx').innerHTML=lines.map(l=>'<tr><td>'+l+'</td>'+own.map(o=>'<td class="c'+o+'">'+o+'</td>').join('')+'</tr>').join('');
+const acts=[['Set KPIs and targets','D','','C','C','A'],['Update tasks and KPIs','C','D','C','',''],['Follow up and escalate','D','','','',''],['Confirm actual figures','C','','','D',''],['Approve budgets and decisions','','','','C','A'],['Training and tracker','D','','C','','']];
+document.getElementById('raci').innerHTML=acts.map(a=>'<tr><td>'+a[0]+'</td>'+a.slice(1).map(v=>'<td class="'+(v?'c'+v:'')+'">'+v+'</td>').join('')+'</tr>').join('');
+const D=[
+ ['Projects',['Survey','Approvals','Drill','Equip','Commission','Handover'],[['90%','Projects completed on time','Weekly'],['95%','Site visits done against plan','Weekly'],['100%','AMC visits done against schedule','Monthly'],['95%','Handover documents within 3 days','Per job'],['Within 5%','Project cost within budget','Monthly']]],
+ ['Sales and Marketing',['Enquiry','Site check','Quotation','Follow up','Order','Hand to Projects'],[['95%','Quotation sent within 48 hours','Daily'],['100%','Tenders submitted before deadline','Per tender'],['95%','Open quotes followed up in 3 days','Weekly'],['30%','Quote to order conversion','Monthly'],['KES','Pipeline value, tracked','Weekly']]],
+ ['Finance and Admin',['Job done','Invoice','Follow up','Collect','Reconcile','Report'],[['95%','Invoice raised within 2 days of completion','Weekly'],['45 days','Debtor days, or less','Monthly'],['90%','Collections against target','Monthly'],['Day 10','Monthly accounts from outside accountants','Monthly'],['100%','Filing deadlines met','Monthly']]],
+ ['HR and IT',['Onboard','Set KPIs','Train','Update','Review','Improve'],[['95%','Staff KPI updates on time','Weekly'],['100%','Staff trained on the tracker','Once, then new staff'],['100%','Reviews completed on schedule','Quarterly'],['90%','IT issues closed in agreed time','Weekly'],['100%','New staff set up in week one','Per hire']]]];
+const tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
+D.forEach((d,i)=>{tabs.insertAdjacentHTML('beforeend','<button class="tab'+(i?'':' on')+'" data-i="'+i+'">'+d[0]+'</button>');
+ panels.insertAdjacentHTML('beforeend','<div class="panel'+(i?'':' on')+'"><div class="flow">'+d[1].map(s=>'<div class="chev">'+s+'</div>').join('')+'</div><div class="kgrid">'+d[2].map(k=>'<div class="kc"><div class="t">'+k[0]+'</div><p>'+k[1]+'</p><span class="pill">'+k[2]+'</span></div>').join('')+'</div></div>');});
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('on',j==b.dataset.i));});
+const count=el=>{const n=+el.dataset.n;let c=0;el.textContent=0;const st=Math.max(1,Math.ceil(n/30));const t=setInterval(()=>{c=Math.min(n,c+st);el.textContent=c;if(c>=n)clearInterval(t)},30)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.hero [data-n]').forEach(count);
+const toTop=document.querySelector('.top'),navl=[...document.querySelectorAll('.links a')];
+addEventListener('scroll',()=>{toTop.classList.toggle('show',scrollY>600);let cur='';document.querySelectorAll('section[id]').forEach(s=>{if(scrollY>=s.offsetTop-120)cur=s.id});navl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+cur))});
+navl.forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));
+</script>
+</body>
+</html>
