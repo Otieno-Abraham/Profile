@@ -67,7 +67,6 @@
 .u-border-1px-solid-var-line { border: 1px solid var(--line); }
 .u-border-l-3px-solid-var-accent { border-left: 3px solid var(--accent); }
 .u-border-radius-var-radius-md { border-radius: var(--radius-md); }
-.u-color-var-mute { color: var(--mute); }
 .u-color-var-success { color: var(--success); }
 .u-column-gap-var-space-6 { column-gap: var(--space-6); }
 .u-columns-2 { columns: 2; }
