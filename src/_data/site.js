@@ -97,7 +97,7 @@ module.exports = {
   ],
 
   // Real testimonials, sourced verbatim from verified Google Business Profile
-  // reviews (business.google.com, checked 2026-07-31). Company attributed only
+  // reviews (business.google.com, checked 2026-07-31; Tanesha added 2026-12-11). Company attributed only
   // where the reviewer stated it themselves in the review text; otherwise
   // source: "google" renders a Google Review badge instead of a fake company
   // name. First-name-only display per Abraham's request (Ruth and Purity are
@@ -178,6 +178,18 @@ module.exports = {
         "Abraham brought both sharp market research and solid operational support to our work together. He came prepared, asked the right questions, and delivered structured insights that actually moved things forward. A reliable partner you can trust to get things done right.",
       rating: 5,
       datePublished: "2026-06-19",
+    },
+    {
+      author: "Tanesha",
+      title: "",
+      company: "",
+      source: "google",
+      initial: "T",
+      quote:
+        "Very prompt & professional. Turn around time was very extraordinary. Definitely highly recommended",
+      rating: 5,
+      // Google shows "2 months ago" (checked 2026-12-11); exact day not shown.
+      datePublished: "2026-10",
     },
     {
       author: "Purity",
