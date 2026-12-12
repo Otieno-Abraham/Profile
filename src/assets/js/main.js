@@ -151,3 +151,13 @@
     }
   });
 })();
+
+// Live Nairobi clock on How I work (EAT, UTC+3, no daylight saving)
+(function () {
+  const el = document.querySelector("[data-eat-clock]");
+  if (!el) return;
+  const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Nairobi" });
+  const tick = () => { el.textContent = fmt.format(new Date()); };
+  tick();
+  setInterval(tick, 30000);
+})();
