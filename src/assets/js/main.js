@@ -49,7 +49,7 @@
     }
 
     // ---- Lazy, silent background video ----
-    // The poster shows first. The file is fetched only when the frame comes
+    // The poster shows first. data-rate slows playback (no bigger file). The file is fetched only when the frame comes
     // near the screen, and never on Save-Data or reduced-motion.
     const vids = document.querySelectorAll("video[data-src]");
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -60,6 +60,7 @@
           const v = entry.target;
           if (entry.isIntersecting) {
             if (!v.src) { v.src = v.dataset.src; }
+            v.defaultPlaybackRate = v.playbackRate = +(v.dataset.rate || 1);
             const p = v.play(); if (p && p.catch) { p.catch(function () {}); }
           } else if (v.src) { v.pause(); }
         });

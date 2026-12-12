@@ -214,6 +214,7 @@ module.exports = {
     { url: "/case-studies/", label: "Case Studies", key: "case-studies" },
     { url: "/blog/", label: "Blog", key: "blog" },
     { url: "/nairobi/", label: "Nairobi", key: "nairobi" },
+    { url: "/founder-check/", label: "Founder Check", key: "founder-check" },
     { url: "/hire-me/", label: "Hire Me", key: "hire-me" },
     { url: "/booking/", label: "Request a call", key: "booking", primary: true },
   ],
