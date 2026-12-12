@@ -529,3 +529,11 @@ p.h2 { font-family: var(--font-heading, Poppins, sans-serif); font-weight: 600; 
   .nbo-hero .container { padding-top: var(--space-6); }
 }
 .collage .c-a figcaption { top: 10px; bottom: auto; }
+/* Hour by hour: every photo visible as a thumbnail */
+.arc-track { gap: 10px; }
+.arc-track::before { display: none; }
+.arc-thumb { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; background: #11131D; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .25s ease, transform .25s ease, opacity .25s ease; opacity: .72; }
+.arc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.arc-stop:hover .arc-thumb { opacity: 1; transform: translateY(-2px); }
+.arc-stop.is-active .arc-thumb { outline-color: #A84F24; opacity: 1; }
+@media (max-width: 599px) { .arc-track { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .arc-stop-label { display: none; } .arc-stop-time { font-size: .75rem; } }
