@@ -804,6 +804,10 @@ p {
 }
 .hero-cinematic-content .hero-meta { color: rgba(233, 221, 210, 0.7); }
 .hero-cinematic-content .hero-meta strong { color: #FFFFFF; }
+.hero-check { margin: var(--space-4) 0 0; font-size: var(--fs-small); }
+.hero-check a { color: var(--terracotta, #A84F24); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hero-cinematic-content .hero-check a { color: #E9DDD2; }
+.hero-check a:hover, .hero-check a:focus-visible { text-decoration-thickness: 2px; }
 
 .btn-secondary-on-dark {
   background: transparent;
