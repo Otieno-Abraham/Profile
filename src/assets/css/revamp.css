@@ -168,7 +168,7 @@ h2 { text-wrap: balance; }
     right: max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
     left: auto; height: auto; width: min(38%, 440px);
     border-radius: var(--radius-photo);
-    background: var(--surface-2) var(--hero-photo) center 25% / cover no-repeat;
+    background: var(--surface-2) var(--hero-photo) var(--hero-pos, center 25%) / cover no-repeat;
     box-shadow: var(--shadow-2);
   }
 }
@@ -177,7 +177,7 @@ h2 { text-wrap: balance; }
     display: block; content: ""; position: static; filter: none; animation: none;
     height: 220px; margin: 0 var(--container-pad) var(--space-6);
     border-radius: var(--radius-photo); inset: auto;
-    background: var(--surface-2) var(--hero-photo) center 30% / cover no-repeat;
+    background: var(--surface-2) var(--hero-photo) var(--hero-pos, center 30%) / cover no-repeat;
   }
   [data-photo] .hero { padding-top: var(--space-5); }
 }
