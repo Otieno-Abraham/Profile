@@ -161,3 +161,47 @@
   tick();
   setInterval(tick, 30000);
 })();
+
+// Nairobi, hour by hour: switch photo and show live times in client cities
+(function () {
+  const root = document.querySelector("[data-day-arc]");
+  if (!root) return;
+  const stops = [...root.querySelectorAll(".arc-stop")];
+  const photos = [...root.querySelectorAll(".arc-photo")];
+  const fmt = (zone, d) => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: zone }).format(d);
+  let current = 0, timer = null;
+  const show = (i) => {
+    current = i;
+    const s = stops[i];
+    const h = +s.dataset.hour;
+    const now = new Date();
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), h - 3, 0));
+    stops.forEach((b, k) => { b.classList.toggle("is-active", k === i); b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+    photos.forEach((p, k) => {
+      p.classList.toggle("is-active", k === i);
+      if (k === i || k === i + 1) { const img = p.querySelector("img"); if (img) img.loading = "eager"; }
+    });
+    root.dataset.tone = s.dataset.tone;
+    root.querySelector("[data-arc-label]").textContent = s.dataset.label;
+    root.querySelector("[data-arc-time]").textContent = fmt("Africa/Nairobi", d);
+    root.querySelectorAll("[data-arc-zone]").forEach((el) => { el.textContent = fmt(el.dataset.arcZone, d); });
+  };
+  stops.forEach((b, i) => b.addEventListener("click", () => { clearInterval(timer); timer = null; show(i); }));
+  root.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const n = (current + (e.key === "ArrowRight" ? 1 : stops.length - 1)) % stops.length;
+    clearInterval(timer); timer = null; show(n); stops[n].focus();
+  });
+  show(0);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting && timer === null && !root.dataset.touched) {
+          timer = setInterval(() => show((current + 1) % stops.length), 4500);
+        } else if (!en.isIntersecting && timer) { clearInterval(timer); timer = null; }
+      });
+    }, { threshold: 0.4 }).observe(root);
+    stops.forEach((b) => b.addEventListener("click", () => { root.dataset.touched = "1"; }));
+  }
+})();

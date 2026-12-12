@@ -45,7 +45,7 @@
   "@type": "ItemList",
   "name": "Clients of Abraham Otieno",
   "itemListElement": [
-    {% for client in site.clients %}
+    {% for client in site.clients | rejectattr("noSchema") %}
     {
       "@type": "ListItem",
       "position": {{ loop.index }},
