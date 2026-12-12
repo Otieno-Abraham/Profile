@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 // Order matters: utilities.css last so single-declaration utility classes win the cascade.
-const FILES = ["fonts", "tokens", "base", "layout", "components", "article", "utilities"];
+const FILES = ["fonts", "tokens", "base", "layout", "components", "article", "revamp", "utilities"];
 const dir = path.join(__dirname, "assets", "css");
 
 // Conservative minify: comments and layout whitespace only. Single spaces stay, so
