@@ -1,2 +1,2 @@
 <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-<path d="M366.6,387.8 A172,172 0 1 1 401.9,164.9" fill="none" stroke="#A84F24" stroke-width="28" stroke-linecap="round"/><path d="M256,150 L334,366 L306,366 L256,300 L206,366 L178,366 Z" fill="#11131D"/><rect x="216" y="238" width="80" height="28" rx="8" fill="#A84F24"/></svg>
+<g transform="translate(-14,0)"><path d="M96 372 L158 150 H202 L264 372 H220 L206 322 H154 L140 372 Z M163 290 L180 229 L197 290 Z" fill="#11131D" fill-rule="evenodd"/><circle cx="336" cy="261" r="92" fill="none" stroke="#A84F24" stroke-width="32"/></g></svg>

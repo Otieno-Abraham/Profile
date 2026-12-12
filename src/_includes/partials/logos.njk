@@ -5,7 +5,7 @@
 
 {% macro logoSet(hidden, textOnly) %}
 <div class="logos-set{% if textOnly %} logos-set-text{% endif %}"{% if hidden %} aria-hidden="true"{% endif %}>
-  {% for client in site.clients %}
+  {% for group in ["active", "past"] %}{% for client in site.clients %}{% if client.status == group %}
     {% if client.url %}
     <a class="logo-item is-{{ client.status }}{% if textOnly %} logo-item-text{% endif %}" href="{{ client.url }}" rel="noopener" target="_blank" title="{{ client.name }} · {{ client.country }}: visit website" aria-label="{{ client.name }} (opens in new tab)"{% if hidden %} tabindex="-1"{% endif %}>
       {% if client.logo and not textOnly %}
@@ -23,13 +23,14 @@
       {% endif %}
     </span>
     {% endif %}
-  {% endfor %}
+  {% endif %}{% endfor %}{% endfor %}
 </div>
 {% endmacro %}
 
 <section class="logos" aria-label="Clients" id="trusted-by">
   <div class="container">
     <p class="logos-label">Trusted by leaders at</p>
+    <p class="logos-key"><span class="key-current">Current clients in color</span><span class="key-past">Past clients in black and white</span></p>
   </div>
   <div class="logos-marquee">
     <div class="logos-track">
