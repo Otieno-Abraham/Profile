@@ -320,3 +320,14 @@ h2 { text-wrap: balance; }
   .logos-set > * { flex: none; scroll-snap-align: start; }
 }
 @media (max-width: 599px) { .tz-axis span:nth-child(2), .tz-axis span:nth-child(4) { display: none; } }
+.story-about, .past-about { color: var(--ink); }
+.past-about { font-size: 0.9375rem; margin-bottom: var(--space-2); }
+.story-text .story-role + .story-about { margin-top: var(--space-3); }
+@media (min-width: 900px) { .mosaic .m-end { grid-column: 1 / -1; aspect-ratio: auto; height: 320px; } }
+.nav-links a { white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .brand-role { display: none; }
+  .nav-links { gap: 0.15rem; }
+  .nav-links a { padding-left: 0.5rem; padding-right: 0.5rem; font-size: 0.875rem; }
+}
+.brand-name { white-space: nowrap; }
