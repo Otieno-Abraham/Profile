@@ -7,7 +7,7 @@
 <div class="logos-set{% if textOnly %} logos-set-text{% endif %}"{% if hidden %} aria-hidden="true"{% endif %}>
   {% for client in site.clients %}
     {% if client.url %}
-    <a class="logo-item{% if textOnly %} logo-item-text{% endif %}" href="{{ client.url }}" rel="noopener" target="_blank" title="{{ client.name }} · {{ client.country }}: visit website" aria-label="{{ client.name }} (opens in new tab)"{% if hidden %} tabindex="-1"{% endif %}>
+    <a class="logo-item is-{{ client.status }}{% if textOnly %} logo-item-text{% endif %}" href="{{ client.url }}" rel="noopener" target="_blank" title="{{ client.name }} · {{ client.country }}: visit website" aria-label="{{ client.name }} (opens in new tab)"{% if hidden %} tabindex="-1"{% endif %}>
       {% if client.logo and not textOnly %}
       <span class="logo-card"><img class="logo-img" src="{{ client.logo }}" alt="{{ client.name }}" loading="lazy" width="170" height="85"></span>
       {% else %}
@@ -15,7 +15,7 @@
       {% endif %}
     </a>
     {% else %}
-    <span class="logo-item{% if textOnly %} logo-item-text{% endif %}" title="{{ client.name }} · {{ client.country }}">
+    <span class="logo-item is-{{ client.status }}{% if textOnly %} logo-item-text{% endif %}" title="{{ client.name }} · {{ client.country }}">
       {% if client.logo and not textOnly %}
       <span class="logo-card"><img class="logo-img" src="{{ client.logo }}" alt="{{ client.name }}" loading="lazy" width="170" height="85"></span>
       {% else %}
