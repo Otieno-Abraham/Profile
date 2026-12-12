@@ -27,18 +27,10 @@ faq:
     a: "Request a free 30-minute consultation at /booking, email hello@abrahamotieno.com, message WhatsApp at +254 757 272 468, or reach me on Upwork. Most engagements start within one week of the discovery call."
 ---
 
-{# ===================== HERO (cinematic, full-bleed) ===================== #}
-<section class="hero-cinematic">
-  <div class="hero-cinematic-media" aria-hidden="true">
-    <picture>
-      <source srcset="/abraham-hero.webp" type="image/webp">
-      <img src="/abraham-hero.jpg" alt="Abraham Otieno, Fractional Chief of Staff and Executive Assistant based in Nairobi, Kenya" width="1000" height="1250" loading="eager" fetchpriority="high">
-    </picture>
-    <div class="hero-cinematic-scrim"></div>
-  </div>
-
-  <div class="container hero-cinematic-inner">
-    <div class="hero-cinematic-content">
+{# ===================== HERO (split, photo collage) ===================== #}
+<section class="hero-split">
+  <div class="container hero-split-grid">
+    <div class="hero-split-content">
       <span class="eyebrow">Fractional Chief of Staff, Chief of Staff, Operations Partner &amp; Executive Assistant · Nairobi → Worldwide</span>
       <h1>Fractional Chief of Staff, <em>Chief of Staff</em> &amp; Operations Partner<span class="hero-h1-tail"> for Kenya, East Africa &amp; Worldwide Remote</span></h1>
       <p class="hero-descriptor">Remote executive operations for founders and CEOs, run from Nairobi.</p>
@@ -46,29 +38,41 @@ faq:
 
       <div class="hero-ctas">
         <a href="/booking/" class="btn btn-primary btn-lg">Request a free 30-minute call</a>
-        <a href="/portfolio/" class="btn btn-lg btn-secondary-on-dark">See portfolio</a>
+        <a href="/portfolio/" class="btn btn-lg btn-secondary">See portfolio</a>
       </div>
       <p class="hero-check"><a href="/founder-check/">Not sure where to start? Take the 5-minute Founder/CEO Check</a></p>
 
       <div class="hero-meta" role="list">
-        <span role="listitem"><strong>Available now</strong> · Remote engagements</span>
         <span role="listitem"><strong>Nairobi</strong> · EAT (UTC+3)</span>
         <span role="listitem">Serving <strong>Kenya · EU · US · Worldwide</strong></span>
       </div>
     </div>
-  </div>
 
-  <a href="#trusted-by" class="hero-scroll-cue" aria-label="Scroll to see clients and results">
-    <span>Scroll</span>
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-  </a>
+    <div class="collage">
+      <figure class="c-main">
+        <picture>
+          <source srcset="/life/dialogue-portrait-smile-800.webp 800w, /life/dialogue-portrait-smile.webp 1067w" sizes="(min-width: 960px) 30vw, 60vw" type="image/webp">
+          <img src="/life/dialogue-portrait-smile.jpg" alt="Abraham Otieno, Fractional Chief of Staff and Executive Assistant based in Nairobi, Kenya" width="1067" height="1600" loading="eager" fetchpriority="high">
+        </picture>
+      </figure>
+      <figure class="c-a">
+        <picture><source srcset="/life/jivan-clinic-800.webp" type="image/webp"><img src="/life/jivan-clinic.jpg" alt="Jivan Wellness clinic in Nairobi" width="1080" height="864" loading="eager"></picture>
+        <figcaption>Jivan Wellness</figcaption>
+      </figure>
+      <figure class="c-b">
+        <picture><source srcset="/life/nairobi-tower-800.webp" type="image/webp"><img src="/life/nairobi-tower.jpg" alt="Glass office tower against a blue sky in Nairobi" width="1200" height="1600" loading="eager"></picture>
+        <figcaption>Nairobi</figcaption>
+      </figure>
+      <div class="collage-badge"><span class="pulse" aria-hidden="true"></span><span><strong>Available now</strong><br>Remote engagements</span></div>
+    </div>
+  </div>
 </section>
 
 {# ===================== LOGO BAR (above the fold on desktop) ===================== #}
 {% include "partials/logos.njk" %}
 
 {# ===================== STATS ===================== #}
-<section class="section section-tight">
+<section class="stats-band">
   {% include "partials/stats.njk" %}
 </section>
 
@@ -137,6 +141,36 @@ faq:
       </article>
     </div>
     <p class="reveal mt-6 text-center">If you're not sure which fits, <a href="/booking/">request a free 30-minute call</a> and we'll work it out together.</p>
+  </div>
+</section>
+
+{# ===================== LIFE WITH CLIENTS (photo strip) ===================== #}
+<section class="section section-tight">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Life with clients</span>
+      <h2>Where the work happens</h2>
+      <p>A look inside a few of the places I work and have worked: a mental-wellness clinic in Nairobi, a Business Women in Africa event I ran for Epena Law, and a group of companies under one roof.</p>
+    </div>
+    <div class="life-strip reveal">
+      <a class="life-card is-wide" href="/clients/#jivan">
+        <picture><source srcset="/media/jivan-walkthrough-poster.webp" type="image/webp"><img src="/media/jivan-walkthrough-poster.jpg" alt="Reception lounge at Jivan Wellness" width="848" height="474" loading="lazy"></picture>
+        <span class="life-text"><span class="life-kicker">Jivan Wellness</span><span class="life-title">Inside the clinic where I run systems and admin</span></span>
+      </a>
+      <a class="life-card" href="/clients/#epena">
+        <picture><source srcset="/life/dialogue-banner-800.webp" type="image/webp"><img src="/life/dialogue-banner.jpg" alt="Abraham Otieno at The Dialogue, a Business Women in Africa event" width="960" height="1280" loading="lazy"></picture>
+        <span class="life-text"><span class="life-kicker">Epena Law</span><span class="life-title">The Dialogue, a Business Women in Africa event</span></span>
+      </a>
+      <a class="life-card" href="/clients/#auto-audit">
+        <picture><source srcset="/life/auto-audit-group-800.webp" type="image/webp"><img src="/life/auto-audit-group.jpg" alt="Auto Audit Group directory sign listing its companies" width="899" height="1599" loading="lazy"></picture>
+        <span class="life-text"><span class="life-kicker">Auto Audit Group</span><span class="life-title">A group of companies under one roof</span></span>
+      </a>
+      <a class="life-card" href="/nairobi/">
+        <picture><source srcset="/life/nairobi-night-junction-800.webp" type="image/webp"><img src="/life/nairobi-night-junction.jpg" alt="Nairobi street junction at night" width="1200" height="1600" loading="lazy"></picture>
+        <span class="life-text"><span class="life-kicker">Nairobi</span><span class="life-title">Why Nairobi works for global teams</span></span>
+      </a>
+    </div>
+    <p class="reveal mt-5"><a href="/clients/">See life with every client</a></p>
   </div>
 </section>
 
@@ -210,6 +244,17 @@ faq:
 
 {# ===================== WAYS TO ENGAGE ===================== #}
 {% include "partials/engage-tiers.njk" %}
+
+{# ===================== NAIROBI BAND ===================== #}
+<section class="photo-band">
+  <picture><source srcset="/life/nairobi-tower-800.webp 800w, /life/nairobi-tower.webp 1200w" sizes="100vw" type="image/webp"><img src="/life/nairobi-tower.jpg" alt="" width="1200" height="1600" loading="lazy"></picture>
+  <div class="container">
+    <span class="eyebrow">Based in Nairobi</span>
+    <h2>One time zone that reaches Europe, the Gulf and the US</h2>
+    <p>Nairobi runs on East Africa Time (UTC+3) all year, with no clock changes. I'm reachable around the clock, so European, Gulf and US teams get live support in their own working day.</p>
+    <a href="/nairobi/" class="btn btn-primary btn-lg">Why Nairobi</a>
+  </div>
+</section>
 
 {# ===================== CTA BANNER ===================== #}
 <section class="section section-bg">

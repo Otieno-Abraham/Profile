@@ -29,11 +29,18 @@ eleventyExcludeFromCollections: false
 <meta name="twitter:description" content="A private, browser-based tool that reads motor valuation reports and builds the monthly Excel schedule automatically, with nothing uploaded or stored.">
 <meta name="twitter:image" content="https://abrahamotieno.com/og-default.jpg">
 <style>
-  :root{--bg:#f7f8fa;--card:#fff;--ink:#17202b;--mute:#5b6675;--line:#e1e5eb;--brand:#1f5fbf;--brand-ink:#fff;--ok:#1d7a46;--okbg:#e6f4ec;--accent:#e8f0fc}
-  @media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e8ecf2;--mute:#9aa6b6;--line:#2b3340;--brand:#6ea3f2;--brand-ink:#0d1420;--ok:#6fd39a;--okbg:#17372a;--accent:#1d2a3f}}
+  :root{--bg:#E9DDD2;--card:#fff;--ink:#11131D;--mute:#5C4742;--line:rgba(17,19,29,.14);--brand:#8A3D1A;--brand-ink:#fff;--accent:#F3E9E0;--ok:#1d7a46;--okbg:#e6f4ec}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  h1,h2,h3{font-family:"Poppins","Inter",system-ui,sans-serif;letter-spacing:-.01em}
+  @font-face{font-family:"Inter";src:url(/assets/fonts/inter-variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:"Poppins";src:url(/assets/fonts/poppins-600.woff2) format("woff2");font-weight:600;font-display:swap}
+  .sitebar{background:#11131D;color:#E9DDD2;font-size:14px}
+  .sitebar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px}
+  .sitebar a{color:#E9DDD2;text-decoration:none;font-weight:600}
+  .sitebar a:hover{color:#E0A987}
+  .sitebar img{width:28px;height:28px;vertical-align:middle;margin-right:8px}
   .wrap{max-width:960px;margin:0 auto;padding:0 20px}
   header.hero{padding:56px 0 36px}
   .eyebrow{color:var(--brand);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
@@ -79,6 +86,7 @@ eleventyExcludeFromCollections: false
 </style>
 </head>
 <body>
+<nav class="sitebar" aria-label="Site"><div class="wrap"><a href="/"><img src="/brand/logo-mark-dark.svg" alt="">Abraham Otieno</a><a href="/case-studies/">← Case Studies</a></div></nav>
 
 <header class="hero"><div class="wrap">
   <div class="eyebrow">Case study · Automation</div>
