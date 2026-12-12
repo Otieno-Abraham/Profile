@@ -169,7 +169,7 @@
   const stops = [...root.querySelectorAll(".arc-stop")];
   const photos = [...root.querySelectorAll(".arc-photo")];
   const fmt = (zone, d) => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: zone }).format(d);
-  let current = 0, timer = null;
+  let current = 0;
   const show = (i) => {
     current = i;
     const s = stops[i];
@@ -186,22 +186,11 @@
     root.querySelector("[data-arc-time]").textContent = fmt("Africa/Nairobi", d);
     root.querySelectorAll("[data-arc-zone]").forEach((el) => { el.textContent = fmt(el.dataset.arcZone, d); });
   };
-  stops.forEach((b, i) => b.addEventListener("click", () => { clearInterval(timer); timer = null; show(i); }));
+  stops.forEach((b, i) => b.addEventListener("click", () => show(i)));
   root.addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     const n = (current + (e.key === "ArrowRight" ? 1 : stops.length - 1)) % stops.length;
-    clearInterval(timer); timer = null; show(n); stops[n].focus();
+    show(n); stops[n].focus();
   });
   show(0);
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduce && "IntersectionObserver" in window) {
-    new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting && timer === null && !root.dataset.touched) {
-          timer = setInterval(() => show((current + 1) % stops.length), 4500);
-        } else if (!en.isIntersecting && timer) { clearInterval(timer); timer = null; }
-      });
-    }, { threshold: 0.4 }).observe(root);
-    stops.forEach((b) => b.addEventListener("click", () => { root.dataset.touched = "1"; }));
-  }
 })();

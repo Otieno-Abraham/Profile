@@ -510,3 +510,22 @@ p.h2 { font-family: var(--font-heading, Poppins, sans-serif); font-weight: 600; 
   .nbo-hero::after { background: linear-gradient(90deg, #11131D 0%, #11131D 38%, rgba(17,19,29,.55) 48%, rgba(17,19,29,0) 65%), linear-gradient(180deg, rgba(17,19,29,0) 55%, rgba(17,19,29,.6) 100%); }
   .nbo-hero h1, .nbo-hero p { max-width: 40%; min-width: 0; }
 }
+/* Hour by hour on phones: heading, photo, stops, readout in one screen */
+@media (max-width: 899px) {
+  .arc-grid { display: flex; flex-direction: column; gap: var(--space-4); align-items: stretch; }
+  .arc-side { display: contents; }
+  .arc-side > .eyebrow, .arc-side > h2, .arc-side > .arc-intro { order: -1; }
+  .arc-side > h2 { margin-top: -8px; }
+  .arc-stage { aspect-ratio: auto; height: 44vh; min-height: 260px; }
+  .arc-track { margin-top: var(--space-2); }
+  .arc-readout { margin-top: var(--space-2); padding-top: var(--space-4); }
+}
+/* How I work hero on phones: photo on top, text below, statue clear */
+@media (max-width: 899px) {
+  .nbo-hero { flex-direction: column; justify-content: flex-end; min-height: auto; }
+  .nbo-hero > picture { position: relative; inset: auto; height: 46vh; min-height: 280px; }
+  .nbo-hero > picture img { position: static; height: 100%; }
+  .nbo-hero::after { display: none; }
+  .nbo-hero .container { padding-top: var(--space-6); }
+}
+.collage .c-a figcaption { top: 10px; bottom: auto; }
