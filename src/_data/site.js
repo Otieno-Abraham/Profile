@@ -91,6 +91,7 @@ module.exports = {
     { name: "Q360",                    country: "Kenya",  status: "past", url: "https://autoauditgroup.com/companies/", logo: "/clients/q360.webp" },
     { name: "Axios",                   country: "Kenya",  status: "past", url: "https://autoauditgroup.com/companies/", logo: "/clients/axios.webp" },
     { name: "Dotify",                  country: "Kenya",  status: "past", url: "https://autoauditgroup.com/companies/", logo: "/clients/dotify.webp" },
+    { name: "OLAB",                    country: "Kenya",  status: "past", url: "https://autoauditgroup.com/companies/", logo: "/clients/olab.webp" },
     { name: "Jivan Wellness",          country: "Kenya", status: "active", url: "https://jivanwellness.life", logo: "/clients/jivan-wellness.webp" },
     { name: "Gregory Swarn Enterprises", country: "USA", status: "active", url: "https://gregoryswarnenterprises.com", logo: "/clients/gregory-swarn.webp" },
     { name: "Epena Law",                 country: "United Kingdom", status: "active", url: "https://epena-law.com/", logo: "/clients/epena-law.webp" },
