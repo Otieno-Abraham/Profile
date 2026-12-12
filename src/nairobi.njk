@@ -61,16 +61,45 @@ breadcrumbs:
         </div>
       </div>
     </div>
-    <div class="night-strip reveal">
-      <figure><picture><source srcset="/life/nairobi-garden-800.webp" type="image/webp"><img src="/life/nairobi-garden.jpg" alt="A hotel garden in Nairobi" width="1200" height="1600" loading="lazy" style="object-position: 50% 15%"></picture></figure>
-      <figure><picture><source srcset="/life/nairobi-planters-800.webp" type="image/webp"><img src="/life/nairobi-planters.jpg" alt="A hotel atrium in Nairobi" width="1200" height="1600" loading="lazy" style="object-position: 50% 90%"></picture></figure>
-      <figure><picture><source srcset="/life/nairobi-night-road-800.webp" type="image/webp"><img src="/life/nairobi-night-road.jpg" alt="Evening traffic on a Nairobi road" width="1200" height="1600" loading="lazy" style="object-position: 50% 50%"></picture></figure>
-      <figure><picture><source srcset="/life/nairobi-night-ride-800.webp" type="image/webp"><img src="/life/nairobi-night-ride.jpg" alt="Nairobi road at night from a motorbike" width="1200" height="1600" loading="lazy" style="object-position: 50% 50%"></picture></figure>
-      <figure><picture><source srcset="/life/nairobi-traffic-800.webp" type="image/webp"><img src="/life/nairobi-traffic.jpg" alt="Evening traffic at a Nairobi junction" width="1200" height="1600" loading="lazy" style="object-position: 50% 50%"></picture></figure>
-      <figure><picture><source srcset="/life/nairobi-night-street-800.webp" type="image/webp"><img src="/life/nairobi-night-street.jpg" alt="A Nairobi street at night" width="1200" height="1600" loading="lazy" style="object-position: 50% 50%"></picture></figure>
+  </div>
+</section>
+
+<section class="section day-arc" id="hour-by-hour" data-day-arc data-tone="day">
+  <div class="container">
+    <div class="arc-grid">
+      <div class="arc-stage">
+        <figure class="arc-photo is-active" data-slot="0"><picture><source srcset="/life/nairobi-garden-800.webp" type="image/webp"><img src="/life/nairobi-garden.jpg" alt="A hotel garden in Nairobi in the morning" width="1200" height="1600" loading="lazy" style="object-position: 50% 15%"></picture></figure>
+        <figure class="arc-photo" data-slot="1"><picture><source srcset="/life/nairobi-planters-800.webp" type="image/webp"><img src="/life/nairobi-planters.jpg" alt="A hotel atrium in Nairobi at midday" width="1200" height="1600" loading="lazy" style="object-position: 50% 85%"></picture></figure>
+        <figure class="arc-photo" data-slot="2"><picture><source srcset="/life/nairobi-night-road-800.webp" type="image/webp"><img src="/life/nairobi-night-road.jpg" alt="Evening traffic on a Nairobi road" width="1200" height="1600" loading="lazy" style="object-position: 50% 55%"></picture></figure>
+        <figure class="arc-photo" data-slot="3"><picture><source srcset="/life/nairobi-night-junction-800.webp" type="image/webp"><img src="/life/nairobi-night-junction.jpg" alt="City lights at a Nairobi junction in the evening" width="1200" height="1600" loading="lazy" style="object-position: 50% 75%"></picture></figure>
+        <figure class="arc-photo" data-slot="4"><picture><source srcset="/life/nairobi-night-ride-800.webp" type="image/webp"><img src="/life/nairobi-night-ride.jpg" alt="A Nairobi road at night" width="1200" height="1600" loading="lazy" style="object-position: 50% 50%"></picture></figure>
+        <figure class="arc-photo" data-slot="5"><picture><source srcset="/life/nairobi-night-street-800.webp" type="image/webp"><img src="/life/nairobi-night-street.jpg" alt="A Nairobi street late at night" width="1200" height="1600" loading="lazy" style="object-position: 50% 55%"></picture></figure>
+      </div>
+      <div class="arc-side reveal">
+        <span class="eyebrow">Nairobi</span>
+        <h2>Nairobi, hour by hour</h2>
+        <p class="arc-intro">Photos I took around the city. Pick an hour to see where your working day is at that moment.</p>
+        <ol class="arc-track" aria-label="Hours of the day in Nairobi">
+          <li><button type="button" class="arc-stop is-active" data-slot="0" data-hour="8" data-label="Morning" data-tone="day" aria-pressed="true"><span class="arc-dot" aria-hidden="true"></span><span class="arc-stop-time">08:00</span><span class="arc-stop-label">Morning</span></button></li>
+          <li><button type="button" class="arc-stop" data-slot="1" data-hour="12" data-label="Midday" data-tone="day" aria-pressed="false"><span class="arc-dot" aria-hidden="true"></span><span class="arc-stop-time">12:00</span><span class="arc-stop-label">Midday</span></button></li>
+          <li><button type="button" class="arc-stop" data-slot="2" data-hour="18" data-label="Evening rush" data-tone="dusk" aria-pressed="false"><span class="arc-dot" aria-hidden="true"></span><span class="arc-stop-time">18:00</span><span class="arc-stop-label">Evening rush</span></button></li>
+          <li><button type="button" class="arc-stop" data-slot="3" data-hour="19" data-label="Evening" data-tone="dusk" aria-pressed="false"><span class="arc-dot" aria-hidden="true"></span><span class="arc-stop-time">19:00</span><span class="arc-stop-label">Evening</span></button></li>
+          <li><button type="button" class="arc-stop" data-slot="4" data-hour="21" data-label="Night" data-tone="night" aria-pressed="false"><span class="arc-dot" aria-hidden="true"></span><span class="arc-stop-time">21:00</span><span class="arc-stop-label">Night</span></button></li>
+          <li><button type="button" class="arc-stop" data-slot="5" data-hour="22" data-label="Late night" data-tone="night" aria-pressed="false"><span class="arc-dot" aria-hidden="true"></span><span class="arc-stop-time">22:00</span><span class="arc-stop-label">Late night</span></button></li>
+        </ol>
+        <div class="arc-readout" aria-live="polite">
+          <p class="arc-now"><span data-arc-label>Morning</span>: <strong data-arc-time>08:00</strong> in Nairobi</p>
+          <ul class="arc-zones">
+            <li><span>London</span><strong data-arc-zone="Europe/London">05:00</strong></li>
+            <li><span>Dubai</span><strong data-arc-zone="Asia/Dubai">09:00</strong></li>
+            <li><span>New York</span><strong data-arc-zone="America/New_York">00:00</strong></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+
 
 <section class="section">
   <div class="container">
@@ -108,17 +137,17 @@ breadcrumbs:
         <p>Kenya launched M-Pesa, the mobile money service, in 2007, and Nairobi's tech scene earned the name Silicon Savannah. Mobile payments and online meetings are part of everyday business here.</p>
       </article>
       <article class="card reveal photo-card">
-        <picture><source srcset="/life/dialogue-venue-800.webp" type="image/webp"><img src="/life/dialogue-venue.jpg" alt="Abraham Otieno at a business forum at JW Marriott Hotel Nairobi" width="719" height="1600" loading="lazy" style="object-position: 50% 22%"></picture>
+        <picture><source srcset="/life/dialogue-venue-800.webp" type="image/webp"><img src="/life/dialogue-venue.jpg" alt="Abraham Otieno at a business forum at JW Marriott Hotel Nairobi" width="719" height="1600" loading="lazy" style="object-position: 50% 10%"></picture>
         <h3>English for business</h3>
         <p>English is an official language alongside Kiswahili. It's the working language of business and the courts.</p>
       </article>
       <article class="card reveal photo-card">
-        <picture><source srcset="/life/nairobi-night-junction-800.webp" type="image/webp"><img src="/life/nairobi-night-junction.jpg" alt="Nairobi city lights at a busy junction at night" width="1200" height="1600" loading="lazy" style="object-position: 50% 70%"></picture>
+        <picture><source srcset="/life/nairobi-traffic-800.webp" type="image/webp"><img src="/life/nairobi-traffic.jpg" alt="Evening traffic at a busy Nairobi junction" width="1200" height="1600" loading="lazy" style="object-position: 50% 55%"></picture>
         <h3>Connected to the world</h3>
         <p>Jomo Kenyatta International Airport is one of Africa's busiest hubs, with direct flights to Europe, the Middle East, Asia and cities across the continent.</p>
       </article>
       <article class="card reveal photo-card">
-        <picture><source srcset="/life/dialogue-portrait-side-800.webp" type="image/webp"><img src="/life/dialogue-portrait-side.jpg" alt="Abraham Otieno at a business event in Nairobi" width="1200" height="1600" loading="lazy" style="object-position: 50% 22%"></picture>
+        <picture><source srcset="/life/portrait-studio-800.webp" type="image/webp"><img src="/life/portrait-studio.jpg" alt="Abraham Otieno, Fractional Chief of Staff in Nairobi" width="904" height="1600" loading="lazy" style="object-position: 50% 8%"></picture>
         <h3>Experienced professionals</h3>
         <p>Nairobi has a deep pool of professionals, many of whom already serve international clients in BPO, fintech and NGO work. That's where I learned the trade.</p>
       </article>
