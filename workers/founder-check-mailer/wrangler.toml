@@ -1,0 +1,30 @@
+name = "founder-check-mailer"
+main = "src/index.js"
+# abrahamsalasstaffing account (the login has two accounts)
+account_id = "459fa59496f6c3261db856ba74cb8d27"
+compatibility_date = "2026-12-01"
+
+[vars]
+FROM_EMAIL = "Abraham Otieno <hello@abrahamotieno.com>"
+OWNER_EMAIL = "hello@abrahamotieno.com"
+ALLOWED_ORIGINS = "https://abrahamotieno.com,https://www.abrahamotieno.com"
+
+# At most 2 sends a minute from one visitor's IP address...
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 2
+  period = 60
+
+# ...and at most 4 a minute across all visitors (per Cloudflare location).
+[[ratelimits]]
+name = "GLOBAL_LIMITER"
+namespace_id = "1002"
+
+  [ratelimits.simple]
+  limit = 4
+  period = 60
+
+# RESEND_API_KEY and TURNSTILE_SECRET are secrets: run `npx wrangler secret put RESEND_API_KEY` and `npx wrangler secret put TURNSTILE_SECRET` (never put them in this file).

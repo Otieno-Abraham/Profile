@@ -1,0 +1,964 @@
+---
+layout: base.njk
+permalink: /founder-check/
+pageKey: founder-check
+title: "The 5-Minute Founder/CEO Check | Abraham Otieno"
+description: "How much of your business is resting on you? 18 quick questions, an instant score and the two areas to fix first. Free, no sign-up."
+ogTitle: "The 5-Minute Founder/CEO Check"
+ogDescription: "How much of your business is resting on you? Tap through 18 quick questions and see where your week is going and what to fix first."
+priority: "0.8"
+breadcrumbs:
+  - { name: "Home", url: "/" }
+  - { name: "Founder/CEO Check", url: "/founder-check/" }
+---
+
+{#
+  The 5-Minute Founder/CEO Check.
+  Self-contained: every CSS rule is scoped under #fcc and the script only touches #fcc.
+  No cookies and no storage: answers live in memory until the page closes. Nothing leaves the browser
+  unless the visitor taps WhatsApp or asks for the report by email (sent to the mailer Worker).
+#}
+
+<section class="section fcc-section">
+  <div class="container">
+<div id="fcc">
+<style>
+#fcc {
+  /* ---- Adjust colours here. Each one reads the site theme first, then falls back. ---- */
+  --fcc-page: var(--bg, #E9DDD2);
+  --fcc-card: var(--surface, #FFFFFF);
+  --fcc-ink: var(--ink, #11131D);
+  --fcc-muted: var(--ink-muted, #5C4742);
+  --fcc-line: var(--line, rgba(17, 19, 29, 0.14));
+  --fcc-primary: var(--primary, #A84F24);
+  --fcc-primary-hover: var(--primary-hover, #8A3D1A);
+  --fcc-on-primary: var(--on-primary, #FFFFFF);
+  --fcc-accent: var(--accent, #8A3D1A);
+  --fcc-soft: var(--primary-soft, rgba(168, 79, 36, 0.12));
+  --fcc-bar: var(--beige, #CFB8A7);
+  --fcc-bar-high: var(--primary, #A84F24);
+  --fcc-track: rgba(17, 19, 29, 0.07);
+  --fcc-wa: #25D366;
+  --fcc-wa-hover: #1EBE5A;
+  --fcc-wa-ink: #11131D;
+  --fcc-focus: var(--shadow-focus, 0 0 0 3px rgba(168, 79, 36, 0.35));
+  --fcc-radius: var(--radius-md, 14px);
+  --fcc-radius-lg: var(--radius-lg, 22px);
+  --fcc-pill: var(--radius-pill, 999px);
+  --fcc-font-head: var(--font-heading, "Poppins", system-ui, sans-serif);
+  --fcc-font-body: var(--font-body, "Inter", system-ui, sans-serif);
+  --fcc-fade: 180ms;
+
+  max-width: 640px;
+  margin: 0 auto;
+  font-family: var(--fcc-font-body);
+  color: var(--fcc-ink);
+}
+#fcc *, #fcc *::before, #fcc *::after { box-sizing: border-box; }
+#fcc .fcc-card {
+  background: var(--fcc-card);
+  border: 1px solid var(--fcc-line);
+  border-radius: var(--fcc-radius-lg);
+  box-shadow: var(--shadow-1, 0 2px 10px rgba(17, 19, 29, 0.06));
+  padding: 1.5rem 1.25rem 1.75rem;
+  min-height: 420px;
+}
+@media (min-width: 640px) { #fcc .fcc-card { padding: 2rem 2.25rem 2.25rem; } }
+
+#fcc .fcc-stage { transition: opacity var(--fcc-fade) ease; }
+#fcc .fcc-stage.is-out { opacity: 0; }
+
+#fcc .fcc-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Top bar: back link, counter, progress */
+#fcc .fcc-top { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin-bottom: 0.5rem; }
+#fcc .fcc-back {
+  background: none; border: 0; padding: 0.375rem 0.5rem 0.375rem 0; margin: 0;
+  font: inherit; font-size: 0.9375rem; color: var(--fcc-accent); cursor: pointer; min-height: 32px;
+  border-radius: 6px;
+}
+#fcc .fcc-back:hover { text-decoration: underline; }
+#fcc .fcc-count { font-size: 0.875rem; color: var(--fcc-muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+#fcc .fcc-progress { height: 4px; background: var(--fcc-track); border-radius: var(--fcc-pill); overflow: hidden; margin-bottom: 1.5rem; }
+#fcc .fcc-progress span { display: block; height: 100%; background: var(--fcc-primary); border-radius: inherit; transition: width 240ms ease; }
+
+/* Labels and headings */
+#fcc .fcc-label {
+  display: inline-block; margin: 0 0 0.625rem;
+  font-family: var(--font-label, var(--fcc-font-body));
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--fcc-accent);
+}
+#fcc .fcc-title { font-family: var(--fcc-font-head); font-size: clamp(1.75rem, 6vw, 2.25rem); line-height: 1.15; margin: 0 0 1rem; color: var(--fcc-ink); }
+#fcc .fcc-q { font-family: var(--fcc-font-head); font-size: clamp(1.25rem, 4.6vw, 1.5rem); line-height: 1.3; font-weight: 600; margin: 0 0 1.25rem; color: var(--fcc-ink); }
+#fcc .fcc-q:focus, #fcc .fcc-title:focus, #fcc h2:focus { outline: none; }
+#fcc .fcc-lead { font-size: 1.0625rem; line-height: 1.6; color: var(--fcc-muted); margin: 0 0 1.25rem; }
+
+#fcc .fcc-ticks { list-style: none; padding: 0; margin: 0 0 1.75rem; display: grid; gap: 0.5rem; }
+#fcc .fcc-ticks li { display: flex; align-items: center; gap: 0.625rem; font-size: 1rem; }
+#fcc .fcc-ticks svg { flex: none; width: 20px; height: 20px; color: var(--success, #2F6B34); }
+
+/* Buttons */
+#fcc .fcc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 52px; padding: 0.5rem 1.25rem; border-radius: var(--fcc-pill); text-align: center; line-height: 1.25;
+  font-family: var(--fcc-font-body); font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em;
+  text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+#fcc .fcc-btn:hover { transform: translateY(-1px); }
+#fcc .fcc-btn-primary { background: var(--fcc-primary); color: var(--fcc-on-primary); border-color: var(--fcc-primary); }
+#fcc .fcc-btn-primary:hover { background: var(--fcc-primary-hover); border-color: var(--fcc-primary-hover); color: var(--fcc-on-primary); }
+#fcc .fcc-btn-outline { background: transparent; color: var(--fcc-ink); border-color: var(--fcc-line); }
+#fcc .fcc-btn-outline:hover { border-color: var(--fcc-ink); color: var(--fcc-ink); }
+#fcc .fcc-btn-wa { background: var(--fcc-wa); color: var(--fcc-wa-ink); border-color: var(--fcc-wa); }
+#fcc .fcc-btn-wa:hover { background: var(--fcc-wa-hover); border-color: var(--fcc-wa-hover); color: var(--fcc-wa-ink); }
+#fcc .fcc-btn-wa svg { width: 22px; height: 22px; }
+#fcc .fcc-btn-block { width: 100%; }
+@media (max-width: 400px) { #fcc .fcc-btn { font-size: 1rem; } }
+@media (min-width: 640px) { #fcc .fcc-start .fcc-btn { width: auto; } }
+
+#fcc .fcc-link {
+  background: none; border: 0; padding: 0.5rem 0.25rem; font: inherit; font-size: 0.9375rem;
+  color: var(--fcc-accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; border-radius: 6px;
+}
+#fcc .fcc-link:hover { color: var(--fcc-ink); }
+
+/* Answer options */
+#fcc .fcc-opts { display: grid; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
+#fcc .fcc-opt {
+  width: 100%; min-height: 56px; display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.75rem 1rem; text-align: left; cursor: pointer;
+  font: inherit; font-size: 1.0625rem; line-height: 1.35; color: var(--fcc-ink);
+  background: var(--fcc-card); border: 1px solid var(--fcc-line); border-radius: var(--fcc-radius);
+  transition: border-color 150ms ease, background 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#fcc .fcc-opt:hover { border-color: var(--fcc-primary); }
+#fcc .fcc-opt[aria-pressed="true"] { border-color: var(--fcc-primary); background: var(--fcc-soft); font-weight: 600; }
+#fcc .fcc-key {
+  display: none; flex: none; width: 26px; height: 26px; border-radius: 6px;
+  align-items: center; justify-content: center;
+  font-size: 0.8125rem; font-weight: 600; color: var(--fcc-muted); border: 1px solid var(--fcc-line);
+}
+#fcc .fcc-opt[aria-pressed="true"] .fcc-key { color: var(--fcc-on-primary); background: var(--fcc-primary); border-color: var(--fcc-primary); }
+@media (hover: hover) and (pointer: fine) { #fcc .fcc-key { display: inline-flex; } }
+
+/* Text box */
+#fcc .fcc-field { display: grid; gap: 0.375rem; }
+#fcc .fcc-field label { font-size: 0.9375rem; font-weight: 600; color: var(--fcc-ink); }
+#fcc textarea, #fcc input[type="text"] {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--fcc-ink);
+  background: var(--fcc-card); border: 1px solid var(--fcc-line); border-radius: var(--fcc-radius);
+  padding: 0.75rem 0.875rem; min-height: 48px;
+}
+#fcc textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
+#fcc textarea:hover, #fcc input[type="text"]:hover { border-color: var(--fcc-muted); }
+#fcc .fcc-hint { font-size: 0.8125rem; color: var(--fcc-muted); text-align: right; font-variant-numeric: tabular-nums; margin: 0; }
+#fcc .fcc-actions { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin-top: 1.25rem; }
+
+/* Focus, everywhere inside the check */
+#fcc button:focus-visible, #fcc a:focus-visible, #fcc textarea:focus-visible, #fcc input:focus-visible {
+  outline: none; box-shadow: var(--fcc-focus); border-color: var(--fcc-primary);
+}
+#fcc textarea:focus, #fcc input[type="text"]:focus { outline: none; box-shadow: var(--fcc-focus); border-color: var(--fcc-primary); }
+
+/* Results */
+#fcc .fcc-score { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; margin: 0 0 0.75rem; }
+#fcc .fcc-score-num { font-family: var(--fcc-font-head); font-size: clamp(3.5rem, 16vw, 4.5rem); font-weight: 700; line-height: 1; color: var(--fcc-ink); font-variant-numeric: tabular-nums; }
+#fcc .fcc-score-of { font-size: 1rem; color: var(--fcc-muted); }
+#fcc .fcc-band { font-family: var(--fcc-font-head); font-size: 1.5rem; font-weight: 600; line-height: 1.25; margin: 0 0 0.5rem; color: var(--fcc-ink); }
+#fcc .fcc-hours {
+  margin: 1.5rem 0; padding: 1rem 1.125rem; border-radius: var(--fcc-radius);
+  background: var(--fcc-soft); border-left: 4px solid var(--fcc-primary);
+}
+#fcc .fcc-hours p { margin: 0; }
+#fcc .fcc-hours .fcc-hours-main { font-size: 1.0625rem; line-height: 1.5; color: var(--fcc-ink); }
+#fcc .fcc-hours .fcc-hours-note { font-size: 0.8125rem; color: var(--fcc-muted); margin-top: 0.375rem; }
+
+#fcc .fcc-bars { list-style: none; padding: 0; margin: 0 0 0.75rem; display: grid; gap: 0.875rem; }
+#fcc .fcc-bar-head { display: flex; justify-content: space-between; font-size: 0.9375rem; margin-bottom: 0.3rem; }
+#fcc .fcc-bar-head b { font-weight: 600; font-variant-numeric: tabular-nums; }
+#fcc .fcc-bar-track { height: 10px; background: var(--fcc-track); border-radius: var(--fcc-pill); overflow: hidden; }
+#fcc .fcc-bar-fill { display: block; height: 100%; width: 0; background: var(--fcc-bar); border-radius: inherit; transition: width 700ms cubic-bezier(0.2, 0, 0, 1); }
+#fcc .fcc-bar-fill.is-high { background: var(--fcc-bar-high); }
+#fcc .fcc-small { font-size: 0.8125rem; color: var(--fcc-muted); margin: 0; }
+
+#fcc .fcc-h3 { font-family: var(--fcc-font-head); font-size: 1.125rem; font-weight: 600; margin: 2rem 0 0.75rem; color: var(--fcc-ink); }
+#fcc .fcc-fixes { display: grid; gap: 0.75rem; }
+#fcc .fcc-fix { border: 1px solid var(--fcc-line); border-radius: var(--fcc-radius); padding: 1rem 1.125rem; }
+#fcc .fcc-fix h4 { margin: 0 0 0.375rem; font-family: var(--fcc-font-head); font-size: 1rem; font-weight: 600; color: var(--fcc-accent); }
+#fcc .fcc-fix p { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--fcc-ink); }
+
+#fcc .fcc-next { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--fcc-line); }
+#fcc .fcc-next .fcc-h3 { margin-top: 0; font-size: 1.375rem; }
+#fcc .fcc-next > p { margin: 0 0 1.25rem; color: var(--fcc-muted); line-height: 1.55; }
+#fcc .fcc-two { display: grid; gap: 0.875rem; margin-bottom: 1.25rem; }
+@media (min-width: 560px) { #fcc .fcc-two { grid-template-columns: 1fr 1fr; } }
+#fcc .fcc-ctas { display: grid; gap: 0.75rem; }
+#fcc .fcc-retake { text-align: center; margin-top: 1rem; }
+
+
+/* Dial, week strip, radar */
+#fcc .fcc-center { text-align: center; }
+#fcc .fcc-dial { display: block; width: 100%; max-width: 340px; margin: 0.25rem auto 0.5rem; overflow: visible; }
+#fcc .fcc-dial-num { font-family: var(--fcc-font-head); font-size: 56px; font-weight: 700; fill: var(--fcc-ink); }
+#fcc .fcc-dial-of { font-size: 13px; fill: var(--fcc-muted); }
+#fcc .fcc-dial-end { font-size: 12px; fill: var(--fcc-muted); }
+#fcc .fcc-week { display: block; width: 100%; margin: 0.75rem 0 0.25rem; }
+#fcc .fcc-week-key { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.8125rem; color: var(--fcc-muted); margin: 0; }
+#fcc .fcc-week-key .is-back { color: var(--fcc-accent); font-weight: 600; }
+#fcc .fcc-radar { display: block; width: calc(100% + 1.5rem); max-width: none; margin: 0 -0.75rem 0.5rem; overflow: visible; }
+@media (min-width: 640px) { #fcc .fcc-radar { width: 100%; max-width: 460px; margin: 0 auto 0.5rem; } }
+#fcc .fcc-ts { margin: 0 0 0.75rem; }
+#fcc .fcc-ts:empty { display: none; }
+#fcc .fcc-radar-label { font-size: 18px; fill: var(--fcc-ink); }
+#fcc .fcc-radar-pct { font-size: 18px; font-weight: 700; fill: var(--fcc-muted); }
+#fcc .fcc-radar-pct.is-high { fill: var(--fcc-accent); }
+#fcc .fcc-radar-shape { transform-origin: 160px 140px; transform: scale(0); transition: transform 700ms cubic-bezier(0.2, 0, 0, 1); }
+#fcc .fcc-radar-shape.is-on { transform: scale(1); }
+#fcc .fcc-fix h4 { display: flex; align-items: center; gap: 0.5rem; }
+#fcc .fcc-fix-n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--fcc-primary); color: var(--fcc-on-primary); font-size: 0.75rem; }
+
+/* Two ways to get the results */
+#fcc .fcc-choice { display: grid; gap: 0.875rem; margin-bottom: 0.75rem; }
+#fcc .fcc-way { border: 1px solid var(--fcc-line); border-radius: var(--fcc-radius); padding: 1rem 1rem 1.125rem; margin: 0; }
+#fcc .fcc-way h4 { margin: 0 0 0.25rem; font-family: var(--fcc-font-head); font-size: 1rem; font-weight: 600; color: var(--fcc-ink); }
+#fcc .fcc-way > p { margin: 0 0 0.875rem; font-size: 0.875rem; color: var(--fcc-muted); line-height: 1.5; }
+#fcc .fcc-way .fcc-field { margin-bottom: 0.75rem; }
+#fcc input[type="email"] {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--fcc-ink);
+  background: var(--fcc-card); border: 1px solid var(--fcc-line); border-radius: var(--fcc-radius);
+  padding: 0.75rem 0.875rem; min-height: 48px;
+}
+#fcc input[type="email"]:focus { outline: none; box-shadow: var(--fcc-focus); border-color: var(--fcc-primary); }
+#fcc .fcc-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#fcc .fcc-consent { font-size: 0.75rem; color: var(--fcc-muted); margin: 0.625rem 0 0; line-height: 1.5; }
+#fcc .fcc-consent a { color: var(--fcc-accent); }
+#fcc .fcc-status { font-size: 0.875rem; margin: 0.5rem 0 0; min-height: 1.25rem; }
+#fcc .fcc-status.is-ok { color: var(--success, #2F6B34); }
+#fcc .fcc-status.is-error { color: #A12C1B; }
+#fcc .fcc-btn:disabled { opacity: 0.6; cursor: progress; transform: none; }
+#fcc .fcc-dl { margin: 0.25rem 0 0.75rem; }
+@media (min-width: 640px) { #fcc .fcc-choice { grid-template-columns: 1fr 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #fcc .fcc-stage, #fcc .fcc-progress span, #fcc .fcc-bar-fill, #fcc .fcc-btn, #fcc .fcc-opt, #fcc .fcc-radar-shape { transition: none; }
+  #fcc .fcc-btn:hover { transform: none; }
+}
+</style>
+
+  <div class="fcc-card">
+    <div class="fcc-stage" id="fcc-stage">
+      <noscript><p class="fcc-lead">This check needs JavaScript switched on in your browser.</p></noscript>
+    </div>
+    <p class="fcc-sr" id="fcc-live" aria-live="polite" aria-atomic="true"></p>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("fcc");
+  if (!root) return;
+  var stage = document.getElementById("fcc-stage");
+
+  var WA_NUMBER = "254757272468";
+  var BOOKING_URL = "https://abrahamotieno.com/booking/";
+  var PDF_LIB_URL = "/assets/js/vendor/jspdf.umd.min.js";
+  /* Address of the email worker (see workers/founder-check-mailer). Leave empty to hide the email option. */
+  var MAILER_URL = "https://founder-check-mailer.abrahamsalasstaffing.workers.dev";
+  /* Cloudflare Turnstile site key (bot check for the email form). The email option needs both values. */
+  var TURNSTILE_SITEKEY = "0x4AAAAAAGsYmdaFlwOMKs1x";
+  var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  function liveMail() { return !!(MAILER_URL && TURNSTILE_SITEKEY); }
+  function mailerOn() { return liveMail() || LOCAL; }
+  var tsToken = "", tsWidget = null;
+  function mountTurnstile() {
+    var box = document.getElementById("fcc-ts");
+    if (!box || !liveMail()) return;
+    function draw() {
+      tsToken = "";
+      tsWidget = window.turnstile.render(box, { sitekey: TURNSTILE_SITEKEY, theme: "light",
+        callback: function (t) { tsToken = t; }, "expired-callback": function () { tsToken = ""; } });
+    }
+    if (window.turnstile) return draw();
+    var sc = document.createElement("script");
+    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    sc.async = true; sc.onload = draw;
+    document.head.appendChild(sc);
+  }
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Content ---------- */
+  var AREAS = [
+    { key: "time", name: "Time", qs: ["q1", "q2"],
+      fix: "Your calendar and inbox are running your week. Clear rules for what reaches you, and what someone else handles, usually free up the first 5 to 10 hours." },
+    { key: "decisions", name: "Decisions", qs: ["q3", "q4"],
+      fix: "Too many decisions wait on you. A one-page decision-rights guide (who decides what, up to what amount) moves most of them off your desk." },
+    { key: "followup", name: "Follow-up", qs: ["q5", "q6"],
+      fix: "You are the reminder system for staff and suppliers alike. A shared tracker with fixed update days gets work done without you chasing." },
+    { key: "visibility", name: "Visibility", qs: ["q7", "q8"],
+      fix: "You can't see the business without asking. A live dashboard and a one-page weekly brief show what's done, late and blocked." },
+    { key: "team", name: "Team & partners", qs: ["q9", "q10"],
+      fix: "People, in-house or outsourced, depend on you to explain how things work. Written processes and standards let them deliver without you." },
+    { key: "stakeholders", name: "Stakeholders", qs: ["q11", "q12"],
+      fix: "Updates to investors, partners or big clients depend on you finding the time. A fixed update calendar and a template make them routine." }
+  ];
+  function areaName(key) { for (var i = 0; i < AREAS.length; i++) if (AREAS[i].key === key) return AREAS[i].name; return ""; }
+
+  var SCREENS = [
+    { id: "p1", label: "About you", q: "What's your role?",
+      opts: ["Founder", "CEO", "Co-founder", "Owner or Managing Director"] },
+    { id: "p2", label: "About you", q: "How many people work in the business, including you?",
+      opts: ["Just me", "2 to 9", "10 to 25", "26 to 50", "51 to 100", "More than 100"] },
+    { id: "p3", label: "About you", q: "How does most of the work get done?",
+      opts: ["Mostly by my own staff", "A mix of staff and outsourced partners", "Mostly outsourced (contractors, agencies, freelancers)"] },
+    { id: "p4", label: "About you", q: "How many hours do you work in a typical week?",
+      opts: ["Under 45", "45 to 54", "55 to 65", "More than 65"] },
+
+    { id: "q1", area: "time", q: "Last week, how many hours went on work someone else could have done?",
+      opts: ["Under 2", "2 to 5", "6 to 10", "More than 10"] },
+    { id: "q2", area: "time", q: "How often do you get two uninterrupted hours to think or plan?",
+      opts: ["Most days", "A few times a week", "Rarely", "Almost never"] },
+    { id: "q3", area: "decisions", q: "Last week, how many things waited for you to decide or approve?",
+      opts: ["0 to 2", "3 to 5", "6 to 10", "More than 10"] },
+    { id: "q4", area: "decisions", q: "If you were offline for a week, what would happen to decisions?",
+      opts: ["They'd get made without me", "Small ones would get made", "Most would wait for me", "Everything would stop"] },
+    { id: "q5", area: "followup", q: "How often do you chase the same task, person or supplier more than once?",
+      opts: ["Rarely", "A few times a month", "Every week", "Every day"] },
+    { id: "q6", area: "followup", q: function (w) { return "When you agree on a deadline with " + w.people + ", how often is it met without a reminder?"; },
+      opts: ["Almost always", "Usually", "Sometimes", "Rarely"] },
+    { id: "q7", area: "visibility", q: "Could you list every open job or project, who owns it and its status right now, without asking anyone?",
+      opts: ["Yes, it's all in one place", "Mostly", "Only by asking around", "No"] },
+    { id: "q8", area: "visibility", q: "How do you usually find out something has gone wrong?",
+      opts: ["Our reports flag it early", "Someone tells me", "A client tells me", "When it's already a crisis"] },
+    { id: "q9", area: "team", q: function (w) { return "How long before " + w.newcomer + " can deliver without asking you how things work?"; },
+      opts: ["Under two weeks", "About a month", "A few months", "They keep asking me"] },
+    { id: "q10", area: "team", q: function (w) { return "Are your main processes and standards written down where " + w.people + " can find them?"; },
+      opts: ["Yes, and they're used", "Some of them", "A few, and they're out of date", "No, they're in my head"] },
+    { id: "q11", area: "stakeholders", q: "When did your key stakeholders (investors, board, partners or major clients) last get a planned update from you?",
+      opts: ["This month", "Last quarter", "Only when they ask", "Never on a schedule"] },
+    { id: "q12", area: "stakeholders", q: "Who prepares those updates?",
+      opts: ["Someone else, I review", "I do them, with help", "I do them myself", "Nobody, they happen last minute"] },
+
+    { id: "q13", label: "One last tap", q: "If nothing changes, how long could you keep up your current pace?",
+      opts: ["A year or more", "About six months", "A few months", "I'm already stretched to the limit"] },
+    { id: "q14", label: "Optional", type: "text", q: "What's taking most of your time right now?" }
+  ];
+
+  var HOURS = [1, 3.5, 7.5, 12];
+  var BANDS = [
+    { max: 25, name: "Light load", text: "Most of your business runs without you. A light weekly rhythm will keep it that way as you grow." },
+    { max: 50, name: "Stretched", text: "The business works, but too much still passes through you. A few changes in the areas below will give you real time back." },
+    { max: 75, name: "Overloaded", text: "A large share of your week goes on work that shouldn't need you. This is where growth slows and founders wear out." },
+    { max: 100, name: "You are the bottleneck", text: "Most of the business is resting on you. Getting your time back is now the best thing you can do for the company." }
+  ];
+
+  /* ---------- State (memory only) ---------- */
+  var state;
+  function reset() { state = { at: -1, answers: {}, drain: "", name: "", company: "", email: "" }; }
+  reset();
+
+  /* ---------- Helpers ---------- */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function ans(id) { return state.answers[id]; }
+  function ansText(id) {
+    for (var i = 0; i < SCREENS.length; i++) if (SCREENS[i].id === id) return SCREENS[i].opts[ans(id)];
+    return "";
+  }
+  function isSolo() { return ans("p2") === 0; }
+  function skipped(i) { return SCREENS[i] && SCREENS[i].id === "p3" && isSolo(); }
+  function nextAt(at) { var n = at + 1; while (n < SCREENS.length && skipped(n)) n++; return n; }
+  function prevAt(at) { var n = at - 1; while (n >= 0 && skipped(n)) n--; return n; }
+  function position() {
+    var pos = 0, total = 0;
+    for (var i = 0; i < SCREENS.length; i++) { if (skipped(i)) continue; total++; if (i <= state.at) pos++; }
+    return { n: pos, total: total };
+  }
+  function wording() {
+    var team = ans("p2"), how = ans("p3");
+    if (team === 0 || how === 2) return { people: "the people and partners you work with", newcomer: "a new contractor or partner" };
+    if (how === 1) return { people: "your team or partners", newcomer: "a new hire or partner" };
+    return { people: "your team", newcomer: "a new hire" };
+  }
+  function results() {
+    var sum = 0, areas = [];
+    AREAS.forEach(function (a, idx) {
+      var s = (ans(a.qs[0]) || 0) + (ans(a.qs[1]) || 0);
+      sum += s;
+      areas.push({ key: a.key, name: a.name, fix: a.fix, pct: Math.round(s / 6 * 100), order: idx });
+    });
+    areas.sort(function (x, y) { return y.pct - x.pct || x.order - y.order; });
+    var score = Math.round(sum / 36 * 100);
+    var band = BANDS[0];
+    for (var i = 0; i < BANDS.length; i++) { if (score <= BANDS[i].max) { band = BANDS[i]; break; } }
+    return { score: score, band: band, areas: areas, hours: HOURS[ans("q1") || 0] };
+  }
+  function hoursText(h) { return h === 1 ? "1 hour" : h + " hours"; }
+  function cleanLine(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+
+  function buildMessage() {
+    var r = results();
+    var lines = ["Hi Abraham, I went through your 5-Minute Founder/CEO Check. These are my results:"];
+    var name = cleanLine(state.name), company = cleanLine(state.company);
+    if (name && company) lines.push("Name: " + name + " | Company: " + company);
+    else if (name) lines.push("Name: " + name);
+    else if (company) lines.push("Company: " + company);
+    lines.push("Role: " + ansText("p1") + " | Team: " + ansText("p2") + " | Hours/week: " + ansText("p4"));
+    if (!isSolo()) lines.push("How work gets done: " + ansText("p3"));
+    lines.push("Score: " + r.score + "/100 (" + r.band.name + ")");
+    lines.push("Hours I could get back: about " + hoursText(r.hours) + " a week");
+    lines.push(r.areas.map(function (a) { return a.name + " " + a.pct + "%"; }).join(" · "));
+    lines.push("Pace: " + ansText("q13"));
+    var drain = cleanLine(state.drain);
+    if (drain) lines.push("Biggest time drain: " + drain);
+    lines.push("What would you fix first?");
+    return lines.join("\n");
+  }
+  function waUrl() { return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(buildMessage()); }
+
+  /* ---------- Rendering ---------- */
+  var TICK = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41z"/></svg>';
+
+  function topBar() {
+    var ps = position(), n = ps.n, TOTAL = ps.total;
+    var back = state.at >= 1 ? '<button type="button" class="fcc-back" data-act="back">&larr; Back</button>' : "";
+    return '<div class="fcc-top">' + back + '<span class="fcc-count">' + n + " of " + TOTAL + "</span></div>" +
+      '<div class="fcc-progress" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="' + TOTAL + '" aria-valuenow="' + n + '"><span style="width:' + (n / TOTAL * 100) + '%"></span></div>' +
+      '<h1 class="fcc-sr">The 5-Minute Founder/CEO Check</h1>';
+  }
+
+  function startHTML() {
+    return '<div class="fcc-start">' +
+      '<span class="fcc-label">Free · about 4 minutes</span>' +
+      '<h1 class="fcc-title" tabindex="-1">The 5-Minute Founder/CEO Check</h1>' +
+      '<p class="fcc-lead">How much of your business is resting on you? Tap through 18 quick questions and see where your week is going and what to fix first. It works whether your team is in-house, outsourced or a mix of both.</p>' +
+      '<ul class="fcc-ticks"><li>' + TICK + "One tap per question</li><li>" + TICK + "Instant result</li><li>" + TICK + "No sign-up</li></ul>" +
+      '<button type="button" class="fcc-btn fcc-btn-primary fcc-btn-block" data-act="begin">Start the check</button>' +
+      "</div>";
+  }
+
+  function questionHTML(sc) {
+    var qText = typeof sc.q === "function" ? sc.q(wording()) : sc.q;
+    var label = sc.label || areaName(sc.area);
+    var html = topBar() + '<span class="fcc-label">' + esc(label) + "</span>" +
+      '<h2 class="fcc-q" id="fcc-q" tabindex="-1">' + esc(qText) + "</h2>";
+    if (sc.type === "text") {
+      html += '<div class="fcc-field"><label class="fcc-sr" for="fcc-drain">' + esc(qText) + "</label>" +
+        '<textarea id="fcc-drain" maxlength="240" rows="3" placeholder="One line is enough, e.g. chasing suppliers for updates" aria-describedby="fcc-drain-count">' + esc(state.drain) + "</textarea>" +
+        '<p class="fcc-hint" id="fcc-drain-count">' + state.drain.length + " / 240</p></div>" +
+        '<div class="fcc-actions"><button type="button" class="fcc-btn fcc-btn-primary fcc-btn-block" data-act="finish">See my results</button>' +
+        '<button type="button" class="fcc-link" data-act="skip">Skip</button></div>';
+      return html;
+    }
+    html += '<div class="fcc-opts" role="group" aria-labelledby="fcc-q">';
+    sc.opts.forEach(function (o, i) {
+      var on = ans(sc.id) === i;
+      html += '<button type="button" class="fcc-opt" data-act="pick" data-i="' + i + '" aria-pressed="' + on + '">' +
+        '<span class="fcc-key" aria-hidden="true">' + (i + 1) + "</span><span>" + esc(o) + "</span></button>";
+    });
+    return html + "</div>";
+  }
+
+  /* ---------- Results: dial, week strip, radar, bars, fixes ---------- */
+  var WEEK = [40, 50, 60, 70];
+  var BAND_COLORS = ["#CFB8A7", "#B58E78", "#A84F24", "#6E2E12"];
+  var BAND_RANGES = [[0, 25], [26, 50], [51, 75], [76, 100]];
+  var QR = [
+    "1111111011110000101111111",
+    "1000001011111101001000001",
+    "1011101011100110001011101",
+    "1011101001100001001011101",
+    "1011101010101000101011101",
+    "1000001000101001101000001",
+    "1111111010101010101111111",
+    "0000000000110100000000000",
+    "1001111111000101010010111",
+    "1000100010111011100111110",
+    "1011011001011101011101001",
+    "1000010101100010101101111",
+    "1111001101111101011000001",
+    "1001010111100100000010010",
+    "1110111001111101010011111",
+    "1011010001110011000101101",
+    "1000111101000010111110110",
+    "0000000011111100100010110",
+    "1111111010110000101010001",
+    "1000001010001010100010000",
+    "1011101010001111111110010",
+    "1011101010000011111000001",
+    "1011101001001010010011111",
+    "1000001001000010000110111",
+    "1111111010100110101001001"
+  ];
+
+  function polar(cx, cy, r, deg) { var t = deg * Math.PI / 180; return [cx + r * Math.cos(t), cy - r * Math.sin(t)]; }
+  function arcPath(cx, cy, r, a0, a1) { var p0 = polar(cx, cy, r, a0), p1 = polar(cx, cy, r, a1); return "M" + p0[0].toFixed(1) + "," + p0[1].toFixed(1) + " A" + r + "," + r + " 0 0 1 " + p1[0].toFixed(1) + "," + p1[1].toFixed(1); }
+  function scoreAngle(s) { return 180 - s * 1.8; }
+
+  function dialSVG(r) {
+    var cx = 150, cy = 150, R = 118, h = "";
+    BAND_RANGES.forEach(function (b, i) {
+      h += '<path d="' + arcPath(cx, cy, R, scoreAngle(b[0]) - (i ? 0.9 : 0), scoreAngle(b[1]) + (i < 3 ? 0.9 : 0)) + '" fill="none" stroke="' + BAND_COLORS[i] + '" stroke-width="22"/>';
+    });
+    var m = polar(cx, cy, R, 180), m2 = polar(cx, cy, R - 24, 180);
+    h += '<g id="fcc-marker"><line x1="' + m2[0] + '" y1="' + m2[1] + '" x2="' + m[0] + '" y2="' + m[1] + '" stroke="#11131D" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="' + m[0] + '" cy="' + m[1] + '" r="13" fill="#fff" stroke="#11131D" stroke-width="4"/></g>';
+    h += '<text x="150" y="138" text-anchor="middle" class="fcc-dial-num" id="fcc-num">0</text>' +
+      '<text x="150" y="160" text-anchor="middle" class="fcc-dial-of">/ 100 founder load</text>' +
+      '<text x="30" y="172" class="fcc-dial-end">Light</text><text x="270" y="172" text-anchor="end" class="fcc-dial-end">Bottleneck</text>';
+    return '<svg class="fcc-dial" viewBox="0 0 300 180" aria-hidden="true" focusable="false">' + h + "</svg>";
+  }
+  function setMarker(score) {
+    var g = document.getElementById("fcc-marker");
+    if (g) g.setAttribute("transform", "rotate(" + (score * 1.8) + " 150 150)");
+  }
+
+  function weekSVG(hoursBack) {
+    var total = WEEK[ans("p4") || 0], x0 = 2, w = 316, cw = w / total, h = "";
+    var start = total - hoursBack;
+    for (var i = 0; i < total; i++) {
+      var x = x0 + i * cw + 0.6, cwi = cw - 1.2;
+      h += '<rect x="' + x.toFixed(2) + '" y="4" width="' + cwi.toFixed(2) + '" height="20" rx="1.5" fill="#CFB8A7"/>';
+      var over = Math.min(Math.max(i + 1 - start, 0), 1);
+      if (over > 0) h += '<rect x="' + (x + cwi * (1 - over)).toFixed(2) + '" y="4" width="' + (cwi * over).toFixed(2) + '" height="20" rx="1.5" fill="#A84F24"/>';
+    }
+    return '<svg class="fcc-week" viewBox="0 0 320 28" aria-hidden="true" focusable="false">' + h + "</svg>";
+  }
+
+  function radarPoints(areas, cx, cy, R, f) {
+    return AREAS.map(function (a, i) {
+      var v = f == null ? pctOf(areas, a.key) / 100 : f;
+      var t = (90 - i * 60) * Math.PI / 180;
+      return [cx + R * v * Math.cos(t), cy - R * v * Math.sin(t)];
+    });
+  }
+  function pctOf(areas, key) { for (var i = 0; i < areas.length; i++) if (areas[i].key === key) return areas[i].pct; return 0; }
+  function radarSVG(areas) {
+    var cx = 160, cy = 140, R = 100, h = "";
+    [1 / 3, 2 / 3, 1].forEach(function (f) {
+      h += '<polygon points="' + radarPoints(areas, cx, cy, R, f).map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '" fill="none" stroke="rgba(17,19,29,.12)"/>';
+    });
+    radarPoints(areas, cx, cy, R, 1).forEach(function (p, i) {
+      h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="rgba(17,19,29,.10)"/>';
+    });
+    var pts = radarPoints(areas, cx, cy, R);
+    h += '<g class="fcc-radar-shape"><polygon points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '" fill="rgba(168,79,36,.18)" stroke="#A84F24" stroke-width="2.5" stroke-linejoin="round"/>';
+    pts.forEach(function (p, i) {
+      var hi = pctOf(areas, AREAS[i].key) >= 67;
+      h += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="' + (hi ? "#A84F24" : "#fff") + '" stroke="#A84F24" stroke-width="2"/>';
+    });
+    h += "</g>";
+    radarPoints(areas, cx, cy, R, 1.18).forEach(function (p, i) {
+      var a = AREAS[i], pct = pctOf(areas, a.key);
+      var anc = Math.abs(p[0] - cx) < 5 ? "middle" : (p[0] > cx ? "start" : "end");
+      var dy = p[1] < cy - 20 ? -8 : (p[1] > cy + 20 ? 6 : -4);
+      h += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + dy).toFixed(1) + '" text-anchor="' + anc + '" class="fcc-radar-label">' + esc(a.name) + "</text>" +
+        '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + dy + 19).toFixed(1) + '" text-anchor="' + anc + '" class="fcc-radar-pct' + (pct >= 67 ? " is-high" : "") + '">' + pct + "%</text>";
+    });
+    return '<svg class="fcc-radar" viewBox="-62 4 444 276" aria-hidden="true" focusable="false">' + h + "</svg>";
+  }
+
+  function resultsHTML(r) {
+    var high = r.areas.filter(function (a) { return a.pct > 0; }).slice(0, 2);
+    var week = WEEK[ans("p4") || 0];
+    var html = '<div class="fcc-top"><button type="button" class="fcc-back" data-act="back">&larr; Back</button></div>' +
+      '<h1 class="fcc-sr">The 5-Minute Founder/CEO Check</h1>' +
+      '<span class="fcc-label">Your result</span>' +
+      dialSVG(r) +
+      '<h2 class="fcc-band fcc-center" id="fcc-band" tabindex="-1">' + esc(r.band.name) + "</h2>" +
+      '<p class="fcc-lead fcc-center">' + esc(r.band.text) + "</p>" +
+      '<div class="fcc-hours"><p class="fcc-hours-main">Based on your answers, you could get back about <strong>' + hoursText(r.hours) + " a week</strong>.</p>" +
+      weekSVG(r.hours) +
+      '<p class="fcc-week-key"><span>Your ~' + week + '-hour week</span><span class="is-back">' + hoursText(r.hours) + " back</span></p>" +
+      '<p class="fcc-hours-note">An estimate from your answers. A full audit measures it properly.</p></div>' +
+      '<h3 class="fcc-h3">Where your load sits</h3>' + radarSVG(r.areas) +
+      '<ul class="fcc-bars" aria-label="Score by area, highest first">';
+    r.areas.forEach(function (a) {
+      html += '<li><div class="fcc-bar-head"><span>' + esc(a.name) + "</span><b>" + a.pct + '%</b></div>' +
+        '<div class="fcc-bar-track"><span class="fcc-bar-fill' + (a.pct >= 67 ? " is-high" : "") + '" data-w="' + a.pct + '"></span></div></li>';
+    });
+    html += '</ul><p class="fcc-small">Higher means more of that area depends on you.</p>';
+    if (high.length) {
+      html += '<h3 class="fcc-h3">Where to start</h3><div class="fcc-fixes">';
+      high.forEach(function (a, i) { html += '<div class="fcc-fix"><h4><span class="fcc-fix-n">' + (i + 1) + "</span>" + esc(a.name) + "</h4><p>" + esc(a.fix) + "</p></div>"; });
+      html += "</div>";
+    }
+    html += '<div class="fcc-next"><h3 class="fcc-h3">Get your next steps</h3>' +
+      "<p>Send me your results and I'll reply with what I'd fix first in your business.</p>" +
+      '<div class="fcc-two">' +
+      '<div class="fcc-field"><label for="fcc-name">Your name (optional)</label><input type="text" id="fcc-name" autocomplete="name" maxlength="80" value="' + esc(state.name) + '"></div>' +
+      '<div class="fcc-field"><label for="fcc-company">Company (optional)</label><input type="text" id="fcc-company" autocomplete="organization" maxlength="100" value="' + esc(state.company) + '"></div>' +
+      "</div>" +
+      '<div class="fcc-choice">' +
+      '<div class="fcc-way"><h4>Start a conversation on WhatsApp</h4><p>Your results are typed in for you. Press Send and we can start talking.</p>' +
+      '<a class="fcc-btn fcc-btn-wa fcc-btn-block" id="fcc-wa" href="' + esc(waUrl()) + '" target="_blank" rel="noopener">' + WA_ICON + "Send me my results</a></div>";
+    if (mailerOn()) {
+      html += '<form class="fcc-way" id="fcc-mail" novalidate><h4>Get your PDF report by email</h4><p>A one-page report with your dial, chart and next steps.</p>' +
+        '<div class="fcc-field"><label for="fcc-email">Your email</label><input type="email" id="fcc-email" autocomplete="email" inputmode="email" maxlength="160" required aria-describedby="fcc-mail-status" value="' + esc(state.email) + '"></div>' +
+        '<div id="fcc-ts" class="fcc-ts"></div>' +
+        '<div class="fcc-hp" aria-hidden="true"><label for="fcc-website">Leave this empty</label><input type="text" id="fcc-website" tabindex="-1" autocomplete="off"></div>' +
+        '<button type="submit" class="fcc-btn fcc-btn-primary fcc-btn-block" id="fcc-mail-btn">Email me my report</button>' +
+        '<p class="fcc-consent">I\'ll email you the report and keep a copy of your results so I can follow up. <a href="/privacy/">Privacy notice</a></p>' +
+        '<p class="fcc-status" id="fcc-mail-status" role="status"></p></form>';
+    }
+    html += "</div>" +
+      '<p class="fcc-center fcc-dl"><button type="button" class="fcc-link" data-act="download">Download the PDF report</button></p>' +
+      '<a class="fcc-btn fcc-btn-outline fcc-btn-block" href="' + BOOKING_URL + '">Request a free 30-minute call</a>' +
+      '<p class="fcc-retake"><button type="button" class="fcc-link" data-act="retake">Retake the check</button></p></div>';
+    return html;
+  }
+
+  function animateResults(r) {
+    var num = document.getElementById("fcc-num");
+    var fills = root.querySelectorAll(".fcc-bar-fill");
+    var shape = root.querySelector(".fcc-radar-shape");
+    function finish() {
+      num.textContent = r.score; setMarker(r.score);
+      fills.forEach(function (f) { f.style.width = f.getAttribute("data-w") + "%"; });
+      if (shape) shape.classList.add("is-on");
+    }
+    if (reduceMotion) { finish(); return; }
+    var t0 = null, dur = 800;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      num.textContent = Math.round(r.score * e); setMarker(r.score * e);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    setTimeout(finish, dur + 150);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        fills.forEach(function (f) { f.style.width = f.getAttribute("data-w") + "%"; });
+        if (shape) shape.classList.add("is-on");
+      });
+    });
+  }
+
+  /* ---------- PDF report (jsPDF, self-hosted, loaded on demand) ---------- */
+  var pdfLib = null;
+  function loadPdfLib() {
+    if (window.jspdf) return Promise.resolve(window.jspdf);
+    if (pdfLib) return pdfLib;
+    pdfLib = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = PDF_LIB_URL; s.async = true;
+      s.onload = function () { window.jspdf ? resolve(window.jspdf) : reject(new Error("PDF library missing")); };
+      s.onerror = function () { pdfLib = null; reject(new Error("PDF library failed to load")); };
+      document.head.appendChild(s);
+    });
+    return pdfLib;
+  }
+  /* The PDF uses a built-in font that covers Western European letters; anything else is simplified. */
+  function latin(s) {
+    return Array.from(String(s || "").replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-")).map(function (ch) {
+      if (/[\x20-\x7e\xa0-\xff]/.test(ch)) return ch;
+      return ch.normalize("NFKD").replace(/[^\x20-\x7e]/g, "");
+    }).join("");
+  }
+  function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+
+  function buildPdf(J) {
+    var r = results();
+    var doc = new J.jsPDF({ unit: "mm", format: "a4" });
+    var INK = hex("#11131D"), MUTED = hex("#5C4742"), TERRA = hex("#A84F24"), TERRA_D = hex("#8A3D1A"), BEIGE = hex("#CFB8A7"), SOFT = hex("#F3E6DE"), CREAM = hex("#E9DDD2"), LINE = hex("#DDD3CB");
+    function fill(c) { doc.setFillColor(c[0], c[1], c[2]); }
+    function stroke(c) { doc.setDrawColor(c[0], c[1], c[2]); }
+    function ink(c) { doc.setTextColor(c[0], c[1], c[2]); }
+    function font(style, size) { doc.setFont("helvetica", style); doc.setFontSize(size); }
+    function poly(pts, style) {
+      var d = []; for (var i = 1; i < pts.length; i++) d.push([pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]]);
+      doc.lines(d, pts[0][0], pts[0][1], [1, 1], style, true);
+    }
+    function ring(cx, cy, r1, r2, a0, a1) {
+      var pts = [], n = 24, i, a;
+      for (i = 0; i <= n; i++) { a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; pts.push([cx + r2 * Math.cos(a), cy - r2 * Math.sin(a)]); }
+      for (i = n; i >= 0; i--) { a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; pts.push([cx + r1 * Math.cos(a), cy - r1 * Math.sin(a)]); }
+      return pts;
+    }
+    var W = 210, M = 16, y;
+
+    /* Header */
+    var who = [latin(cleanLine(state.name)), latin(cleanLine(state.company))].filter(Boolean);
+    var date = new Date().toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
+    font("bold", 18); ink(INK); doc.text("Founder load report", M, 22);
+    font("normal", 9.5); ink(MUTED);
+    var sub = doc.splitTextToSize(who.concat([date]).join("  \u00b7  "), W - 2 * M - 58);
+    doc.text(sub.length > 1 ? sub[0].replace(/\s*\S*$/, "") + "..." : sub[0], M, 28);
+    font("normal", 8.5); doc.text("abrahamotieno.com", W - M, 21, { align: "right" });
+    doc.text("The 5-Minute Founder/CEO Check", W - M, 25.5, { align: "right" });
+    fill(TERRA); doc.rect(M, 32, W - 2 * M, 0.9, "F");
+
+    /* Dial (left) */
+    var dcx = 58, dcy = 76, R1 = 30, R2 = 38;
+    BAND_RANGES.forEach(function (b, i) {
+      fill(hex(BAND_COLORS[i]));
+      poly(ring(dcx, dcy, R1, R2, scoreAngle(b[1]) + (i < 3 ? 0.8 : 0), scoreAngle(b[0]) - (i ? 0.8 : 0)), "F");
+    });
+    var ma = scoreAngle(r.score) * Math.PI / 180, mx = dcx + 34 * Math.cos(ma), my = dcy - 34 * Math.sin(ma);
+    doc.setLineWidth(1.1); stroke(INK); doc.setFillColor(255, 255, 255); doc.circle(mx, my, 3.6, "FD");
+    font("bold", 30); ink(INK); doc.text(String(r.score), dcx, dcy - 6, { align: "center" });
+    font("normal", 8); ink(MUTED); doc.text("/ 100 founder load", dcx, dcy + 1, { align: "center" });
+    doc.text("Light", dcx - 38, dcy + 9); doc.text("Bottleneck", dcx + 38, dcy + 9, { align: "right" });
+
+    /* Radar (right) */
+    var rcx = 150, rcy = 68, RR = 23;
+    function rp(i, v) { var t = (90 - i * 60) * Math.PI / 180; return [rcx + RR * v * Math.cos(t), rcy - RR * v * Math.sin(t)]; }
+    doc.setLineWidth(0.25); stroke(LINE);
+    [1 / 3, 2 / 3, 1].forEach(function (f) { poly(AREAS.map(function (_, i) { return rp(i, f); }), "S"); });
+    AREAS.forEach(function (_, i) { var e = rp(i, 1); doc.line(rcx, rcy, e[0], e[1]); });
+    fill(SOFT); stroke(TERRA); doc.setLineWidth(0.7);
+    var shape = AREAS.map(function (a, i) { return rp(i, Math.max(pctOf(r.areas, a.key), 1) / 100); });
+    poly(shape, "FD");
+    shape.forEach(function (p, i) { var hi = pctOf(r.areas, AREAS[i].key) >= 67; hi ? fill(TERRA) : doc.setFillColor(255, 255, 255); doc.circle(p[0], p[1], 0.9, "FD"); });
+    AREAS.forEach(function (a, i) {
+      var p = rp(i, 1.22), anc = Math.abs(p[0] - rcx) < 2 ? "center" : (p[0] > rcx ? "left" : "right");
+      var dy = p[1] < rcy - 8 ? -2.5 : (p[1] > rcy + 8 ? 2.5 : 0), pct = pctOf(r.areas, a.key);
+      font("normal", 7.5); ink(INK); doc.text(a.name, p[0], p[1] + dy, { align: anc });
+      font("bold", 7.5); ink(pct >= 67 ? TERRA_D : MUTED); doc.text(pct + "%", p[0], p[1] + dy + 3.3, { align: anc });
+    });
+
+    /* Band + sentence */
+    y = 107;
+    font("bold", 16); ink(INK); doc.text(r.band.name, M, y);
+    font("normal", 10); ink(MUTED);
+    var bl = doc.splitTextToSize(r.band.text, W - 2 * M); doc.text(bl, M, y + 6); y += 6 + bl.length * 4.6;
+
+    /* Hours box with week strip */
+    y += 2;
+    fill(SOFT); doc.roundedRect(M, y, W - 2 * M, 25, 2.5, 2.5, "F"); fill(TERRA); doc.rect(M, y, 1.4, 25, "F");
+    font("normal", 10.5); ink(INK);
+    doc.text("Based on your answers, you could get back about ", M + 5, y + 7);
+    var tw = doc.getTextWidth("Based on your answers, you could get back about ");
+    font("bold", 10.5); doc.text(hoursText(r.hours) + " a week.", M + 5 + tw, y + 7);
+    var total = WEEK[ans("p4") || 0], sx = M + 5, sw = W - 2 * M - 10, cw = sw / total, start = total - r.hours;
+    for (var i = 0; i < total; i++) {
+      var x = sx + i * cw + 0.15, cwi = cw - 0.3;
+      fill(BEIGE); doc.rect(x, y + 10, cwi, 5, "F");
+      var over = Math.min(Math.max(i + 1 - start, 0), 1);
+      if (over > 0) { fill(TERRA); doc.rect(x + cwi * (1 - over), y + 10, cwi * over, 5, "F"); }
+    }
+    font("normal", 7.5); ink(MUTED); doc.text("Your ~" + total + "-hour week", sx, y + 19.5);
+    ink(TERRA_D); font("bold", 7.5); doc.text(hoursText(r.hours) + " back", sx + sw, y + 19.5, { align: "right" });
+    font("normal", 7); ink(MUTED); doc.text("An estimate from your answers. A full audit measures it properly.", sx, y + 23.3);
+    y += 31;
+
+    /* Bars, two columns */
+    font("bold", 11); ink(INK); doc.text("Score by area", M, y); y += 5;
+    var colW = (W - 2 * M - 8) / 2;
+    r.areas.forEach(function (a, i) {
+      var cx0 = M + (i % 2) * (colW + 8), cy0 = y + Math.floor(i / 2) * 9;
+      font("normal", 9); ink(INK); doc.text(a.name, cx0, cy0 + 3);
+      font("bold", 9); doc.text(a.pct + "%", cx0 + colW, cy0 + 3, { align: "right" });
+      fill(hex("#EFE8E2")); doc.roundedRect(cx0, cy0 + 4.8, colW, 2.4, 1.2, 1.2, "F");
+      if (a.pct > 0) { fill(a.pct >= 67 ? TERRA : BEIGE); doc.roundedRect(cx0, cy0 + 4.8, Math.max(colW * a.pct / 100, 2.4), 2.4, 1.2, 1.2, "F"); }
+    });
+    y += 28.5;
+    font("normal", 7.5); ink(MUTED); doc.text("Higher means more of that area depends on you.", M, y); y += 6;
+
+    /* Where to start */
+    var high = r.areas.filter(function (a) { return a.pct > 0; }).slice(0, 2);
+    if (high.length) {
+      font("bold", 11); ink(INK); doc.text("Where to start", M, y); y += 3;
+      high.forEach(function (a, i) {
+        font("normal", 9.5); var lines = doc.splitTextToSize(a.fix, W - 2 * M - 16), h = 9 + lines.length * 4.3;
+        stroke(LINE); doc.setLineWidth(0.3); doc.roundedRect(M, y, W - 2 * M, h, 2.5, 2.5, "S");
+        fill(TERRA); doc.circle(M + 6, y + 6, 2.8, "F");
+        font("bold", 8.5); doc.setTextColor(255, 255, 255); doc.text(String(i + 1), M + 6, y + 7.1, { align: "center" });
+        font("bold", 10); ink(TERRA_D); doc.text(a.name, M + 11, y + 7.2);
+        font("normal", 9.5); ink(INK); doc.text(lines, M + 11, y + 12.3);
+        y += h + 2.5;
+      });
+    }
+
+    /* Your answers: two columns, never running into the footer */
+    var footTop = 297 - 9 - 27;
+    y += 1; font("bold", 11); ink(INK); doc.text("Your answers", M, y); y += 5;
+    var facts = [["Role", ansText("p1")], ["Team", ansText("p2")], ["Hours a week", ansText("p4")], ["Pace", ansText("q13")]];
+    if (!isSolo()) facts.push(["How work gets done", ansText("p3")]);
+    var half = (W - 2 * M - 8) / 2;
+    facts.forEach(function (f, i) {
+      var fx = M + (i % 2) * (half + 8), fy0 = y + Math.floor(i / 2) * 4.6;
+      if (fy0 > footTop - 3) return;
+      font("bold", 8); ink(MUTED); doc.text(f[0], fx, fy0);
+      font("normal", 8); ink(INK); doc.text(doc.splitTextToSize(f[1], half - 31)[0], fx + 31, fy0);
+    });
+    y += Math.ceil(facts.length / 2) * 4.6;
+    var drain = latin(cleanLine(state.drain));
+    if (drain && y < footTop - 3) {
+      font("bold", 8); ink(MUTED); doc.text("Biggest time drain", M, y);
+      font("normal", 8); ink(INK);
+      var dl = doc.splitTextToSize(drain, W - 2 * M - 31), room = Math.max(1, Math.floor((footTop - 2 - y) / 3.6));
+      if (dl.length > room) { dl = dl.slice(0, room); dl[room - 1] = dl[room - 1].replace(/\s*\S*$/, "") + "..."; }
+      doc.text(dl, M + 31, y, { lineHeightFactor: 1.15 });
+    }
+
+    /* Footer with QR */
+    var fy = footTop;
+    fill(INK); doc.roundedRect(M, fy, W - 2 * M, 27, 3, 3, "F");
+    var q = 21, qx = M + 3, qy = fy + 3, n = QR.length, mod = (q - 2) / n;
+    doc.setFillColor(255, 255, 255); doc.rect(qx, qy, q, q, "F");
+    fill(INK);
+    for (var ry = 0; ry < n; ry++) for (var rx = 0; rx < n; rx++) if (QR[ry].charAt(rx) === "1") doc.rect(qx + 1 + rx * mod, qy + 1 + ry * mod, mod + 0.02, mod + 0.02, "F");
+    doc.link(qx, qy, q, q, { url: "https://wa.me/" + WA_NUMBER });
+    font("bold", 12); ink(CREAM); doc.text("Want my take on your result?", qx + q + 6, fy + 9);
+    font("normal", 9); doc.setTextColor(233, 221, 210);
+    doc.text("Scan to message me on WhatsApp, or request a free 30-minute call:", qx + q + 6, fy + 14.5);
+    ink(hex("#E0A987")); font("bold", 9); doc.textWithLink("abrahamotieno.com/booking", qx + q + 6, fy + 19.5, { url: BOOKING_URL });
+    font("normal", 7.5); doc.setTextColor(200, 190, 182); doc.text("Abraham Otieno  \u00b7  Executive Assistant  \u00b7  Nairobi, Kenya", qx + q + 6, fy + 24);
+    return doc;
+  }
+  function makePdf() { return loadPdfLib().then(buildPdf); }
+
+  var busy = false;
+  function show(build, after) {
+    function swap() {
+      stage.innerHTML = build();
+      var top = root.getBoundingClientRect().top;
+      if (top < 0) root.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+      var f = stage.querySelector("[tabindex='-1']");
+      if (f) f.focus({ preventScroll: true });
+      if (after) after();
+      stage.classList.remove("is-out");
+      if (!reduceMotion) busy = false;
+    }
+    busy = true;
+    if (reduceMotion) { swap(); setTimeout(function () { busy = false; }, 250); return; }
+    stage.classList.add("is-out");
+    setTimeout(swap, 180);
+  }
+  function go(at) {
+    state.at = at;
+    document.getElementById("fcc-live").textContent = "";
+    if (at < 0) return show(startHTML);
+    if (at >= SCREENS.length) {
+      var r = results();
+      return show(function () { return resultsHTML(r); }, function () {
+        animateResults(r);
+        mountTurnstile();
+        document.getElementById("fcc-live").textContent = "Your result: " + r.score + " out of 100 founder load. " + r.band.name + ". You could get back about " + hoursText(r.hours) + " a week.";
+      });
+    }
+    show(function () { return questionHTML(SCREENS[at]); });
+  }
+
+  /* ---------- Events ---------- */
+  function pick(i) {
+    var sc = SCREENS[state.at];
+    if (!sc || sc.type === "text" || i < 0 || i >= sc.opts.length || busy) return;
+    state.answers[sc.id] = i;
+    stage.querySelectorAll(".fcc-opt").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-i") === i)); });
+    go(nextAt(state.at));
+  }
+
+  root.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el || !root.contains(el)) return;
+    var act = el.getAttribute("data-act");
+    if (act === "begin") go(0);
+    else if (act === "pick") pick(+el.getAttribute("data-i"));
+    else if (act === "back" && !busy) go(prevAt(state.at));
+    else if (act === "skip") { state.drain = ""; go(SCREENS.length); }
+    else if (act === "finish") go(SCREENS.length);
+    else if (act === "retake") { reset(); go(-1); }
+    else if (act === "download") downloadPdf(el);
+  });
+
+  root.addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.id === "fcc-drain") {
+      state.drain = t.value.slice(0, 240);
+      var c = document.getElementById("fcc-drain-count");
+      if (c) c.textContent = state.drain.length + " / 240";
+    } else if (t.id === "fcc-email") {
+      state.email = t.value;
+    } else if (t.id === "fcc-name" || t.id === "fcc-company") {
+      state[t.id === "fcc-name" ? "name" : "company"] = t.value;
+      var wa = document.getElementById("fcc-wa");
+      if (wa) wa.href = waUrl();
+    }
+  });
+
+  /* Rebuild the message at the moment of the tap so it always has the latest name and company. */
+  root.addEventListener("click", function (e) {
+    var wa = e.target.closest("#fcc-wa");
+    if (!wa) return;
+    var n = document.getElementById("fcc-name"), c = document.getElementById("fcc-company");
+    if (n) state.name = n.value;
+    if (c) state.company = c.value;
+    wa.href = waUrl();
+  }, true);
+
+  function syncContact() {
+    ["name", "company", "email"].forEach(function (k) { var f = document.getElementById("fcc-" + k); if (f) state[k] = f.value; });
+  }
+  function pdfName() { return "founder-check-results.pdf"; }
+  function downloadPdf(btn) {
+    syncContact();
+    var label = btn.textContent; btn.disabled = true; btn.textContent = "Preparing your PDF...";
+    makePdf().then(function (doc) { doc.save(pdfName()); })
+      .catch(function () { alert("Sorry, the PDF couldn't be created. Please try again."); })
+      .then(function () { btn.disabled = false; btn.textContent = label; });
+  }
+  function setStatus(msg, kind) {
+    var el = document.getElementById("fcc-mail-status");
+    if (el) { el.textContent = msg; el.className = "fcc-status" + (kind ? " is-" + kind : ""); }
+  }
+  root.addEventListener("submit", function (e) {
+    if (e.target.id !== "fcc-mail") return;
+    e.preventDefault();
+    syncContact();
+    var email = cleanLine(state.email), btn = document.getElementById("fcc-mail-btn");
+    var hp = document.getElementById("fcc-website"), emailEl = document.getElementById("fcc-email");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { emailEl.setAttribute("aria-invalid", "true"); setStatus("Please enter a valid email address.", "error"); emailEl.focus(); return; }
+    emailEl.removeAttribute("aria-invalid");
+    if (liveMail() && !tsToken) { setStatus("Please wait a moment while we check you're not a bot, then try again.", "error"); return; }
+    btn.disabled = true; setStatus("Sending your report...", "");
+    makePdf().then(function (doc) {
+      var r = results(), pdf = doc.output("datauristring").split(",")[1];
+      var payload = { email: email, name: cleanLine(state.name), company: cleanLine(state.company),
+        score: r.score, band: r.band.name, hours: r.hours, summary: buildMessage(), pdf: pdf,
+        token: tsToken, website: hp ? hp.value : "" };
+      if (!MAILER_URL) { /* local preview only: nothing is sent */
+        return new Promise(function (res) { setTimeout(res, 600); }).then(function () {
+          window.__fccLastPayload = payload;
+          setStatus("Test mode on this computer: nothing was sent. PDF built (" + Math.round(pdf.length * 0.75 / 1024) + " KB).", "ok");
+        });
+      }
+      return fetch(MAILER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok || !j.ok) throw new Error(j.error || "send failed"); }); })
+        .then(function () { setStatus("Sent. Check your inbox for your report (and your spam folder, just in case).", "ok"); });
+    }).catch(function () {
+      setStatus("Sorry, that didn't go through. Please try again, or use WhatsApp above.", "error");
+    }).then(function () {
+      btn.disabled = false;
+      if (tsWidget !== null && window.turnstile) { tsToken = ""; window.turnstile.reset(tsWidget); }
+    });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    var a = document.activeElement;
+    if (a && a !== document.body && !root.contains(a)) return;
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
+    if (state.at < 0 || state.at >= SCREENS.length) return;
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= 6) { e.preventDefault(); pick(n - 1); }
+  });
+
+  stage.innerHTML = startHTML();
+})();
+</script>
+</div>
+  </div>
+</section>
