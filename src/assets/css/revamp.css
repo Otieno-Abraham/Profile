@@ -467,8 +467,11 @@ p.h2 { font-family: var(--font-heading, Poppins, sans-serif); font-weight: 600; 
 }
 .story-place { font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); margin: var(--space-2) 0 0; }
 .story-tagline { font-family: var(--font-heading); font-weight: 600; font-size: 1.25rem; color: var(--ink); margin: var(--space-2) 0 0; }
-.night-strip { display: grid; gap: var(--space-3); grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: var(--space-8); }
+.night-strip { display: grid; gap: var(--space-3); grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: var(--space-8); }
 .night-strip figure { margin: 0; border-radius: var(--radius-photo); overflow: hidden; aspect-ratio: 3 / 4; background: var(--charcoal); }
 .night-strip picture { display: block; height: 100%; }
 .night-strip img { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.15) saturate(1.05); }
-@media (max-width: 899px) { .night-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .night-strip figure:last-child { grid-column: span 2; aspect-ratio: 16 / 10; } }
+@media (max-width: 899px) { .night-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Logo-only brand in header and footer */
+@media (min-width: 768px) { .site-header .brand-avatar, .site-header .brand-avatar img { width: 52px; height: 52px; } }
+.footer-brand img { width: 56px; height: 56px; }
