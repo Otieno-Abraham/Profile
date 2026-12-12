@@ -209,11 +209,11 @@ module.exports = {
   nav: [
     { url: "/", label: "Home", key: "home" },
     { url: "/about/", label: "About", key: "about" },
-    { url: "/clients/", label: "Clients", key: "clients" },
+    { url: "/clients/", label: "Experience", key: "clients" },
     { url: "/portfolio/", label: "Portfolio", key: "portfolio" },
     { url: "/case-studies/", label: "Case Studies", key: "case-studies" },
     { url: "/blog/", label: "Blog", key: "blog" },
-    { url: "/nairobi/", label: "Nairobi", key: "nairobi" },
+    { url: "/nairobi/", label: "How I work", key: "nairobi" },
     { url: "/founder-check/", label: "Founder Check", key: "founder-check" },
     { url: "/hire-me/", label: "Hire Me", key: "hire-me" },
     { url: "/booking/", label: "Request a call", key: "booking", primary: true },

@@ -3,9 +3,9 @@ layout: base.njk
 permalink: /clients/
 pageKey: clients
 heroPhoto: /life/dialogue-venue-800.webp
-title: "Client engagements | Abraham Otieno"
-description: "The companies Abraham Otieno works with and has worked with, what each one does and, where he can share it, his role: Jivan Wellness, Epena Law, Pioneer Outsourcing BPO, Gregory Swarn Enterprises, Auto Audit Group and more."
-ogTitle: "Client engagements | Abraham Otieno"
+title: "Experience: Companies and Roles | Abraham Otieno"
+description: "The companies Abraham Otieno works with and has worked with, what each one does and his role: Jivan Wellness, Epena Law, Pioneer Outsourcing BPO, Gregory Swarn Enterprises, Auto Audit Group and more."
+ogTitle: "Experience | Abraham Otieno"
 ogDescription: "What each company does and Abraham Otieno's role there."
 ogImage: /life/dialogue-banner.jpg
 ogImageWidth: 960
@@ -13,15 +13,14 @@ ogImageHeight: 1280
 ogImageAlt: "Abraham Otieno at The Dialogue, a Business Women in Africa event"
 breadcrumbs:
   - { name: "Home", url: "/" }
-  - { name: "Clients", url: "/clients/" }
+  - { name: "Experience", url: "/clients/" }
 ---
-
 <section class="section hero">
   <div class="container">
     <div class="hero-inner">
-      <span class="eyebrow">Clients</span>
-      <h1>Client <em>engagements</em></h1>
-      <p class="hero-sub">The companies I work with now and the ones I've worked with before: what each one does and, where I can share it, my role.</p>
+      <span class="eyebrow">Experience</span>
+      <h1>Companies and <em>roles</em></h1>
+      <p class="hero-sub">The companies I work with now and the ones I've worked with before: what each one does, and my role there.</p>
       <div class="hero-ctas">
         <a href="/booking/" class="btn btn-primary btn-lg">Request a call</a>
         <a href="/case-studies/" class="btn btn-secondary btn-lg">Read the case studies</a>
@@ -30,7 +29,46 @@ breadcrumbs:
   </div>
 </section>
 
-<section class="section pt-0">
+{# ---------- At a glance: timeline + sectors ---------- #}
+<section class="section section-tight pt-0">
+  <div class="container">
+    <div class="glance">
+      <div class="glance-timeline reveal">
+        <h2 class="h4">Timeline</h2>
+        <ol class="xp-timeline">
+          <li><a href="#past"><span class="xp-when">2019-2020</span><span class="xp-what">OKash Kenya</span></a></li>
+          <li><a href="#past"><span class="xp-when">2020-2022</span><span class="xp-what">M-KOPA</span></a></li>
+          <li><a href="#past"><span class="xp-when">2025-2026</span><span class="xp-what">MSTRpay</span></a></li>
+          <li><a href="#pioneer"><span class="xp-when">2026-now</span><span class="xp-what">Pioneer Outsourcing BPO, Chief of Staff</span></a></li>
+          <li class="is-now"><a href="#current"><span class="xp-when">Now</span><span class="xp-what">Jivan Wellness, Epena Law, Gregory Swarn Enterprises</span></a></li>
+        </ol>
+      </div>
+      <div class="glance-sectors reveal">
+        <h2 class="h4">Sectors, by company</h2>
+        <div class="donut-wrap" data-donut>
+          <div class="donut-box">
+            <svg class="donut" viewBox="0 0 42 42" role="img" aria-labelledby="donut-title">
+              <title id="donut-title">Companies by sector: fintech 3, workforce and careers 2, outsourcing 1, software 1, legal 1, health 1, coaching 1, automotive 1</title>
+            </svg>
+            <div class="donut-center" aria-hidden="true"><strong data-donut-num>11</strong><span data-donut-label>companies</span></div>
+          </div>
+          <ul class="donut-legend">
+            <li data-v="3" data-c="#A84F24"><button type="button">Fintech <b>3</b></button></li>
+            <li data-v="2" data-c="#D08A62"><button type="button">Workforce and careers <b>2</b></button></li>
+            <li data-v="1" data-c="#11131D"><button type="button">Outsourcing <b>1</b></button></li>
+            <li data-v="1" data-c="#6B5A54"><button type="button">Software <b>1</b></button></li>
+            <li data-v="1" data-c="#7A3418"><button type="button">Legal <b>1</b></button></li>
+            <li data-v="1" data-c="#E9B896"><button type="button">Health <b>1</b></button></li>
+            <li data-v="1" data-c="#A89A90"><button type="button">Coaching <b>1</b></button></li>
+            <li data-v="1" data-c="#3A3D4A"><button type="button">Automotive <b>1</b></button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0" id="current">
   <div class="container">
 
     <article class="story" id="jivan">
@@ -39,95 +77,110 @@ breadcrumbs:
           <video muted loop playsinline preload="none" poster="/media/jivan-walkthrough-poster.jpg" data-src="/media/jivan-walkthrough.mp4" data-rate="0.6" aria-label="Silent walkthrough of the Jivan Wellness clinic: entrance, reception, corridors and treatment rooms" width="848" height="474"></video>
           <span class="video-label">Clinic walkthrough</span>
         </figure>
-        <figure class="tall"><picture><source srcset="/life/jivan-clinic-800.webp" type="image/webp"><img src="/life/jivan-clinic.jpg" alt="Jivan Wellness clinic building in Nairobi" width="1080" height="864" loading="lazy" style="object-position: 30% 50%"></picture></figure>
-        <figure class="tall"><picture><source srcset="/life/jivan-rtms-800.webp" type="image/webp"><img src="/life/jivan-rtms.jpg" alt="Abraham Otieno seated in the rTMS treatment chair at Jivan Wellness" width="1205" height="1600" loading="lazy"></picture><figcaption>In the clinic's rTMS chair.</figcaption></figure>
+        <figure class="span-2 tall-one"><picture><source srcset="/life/jivan-rtms-800.webp" type="image/webp"><img src="/life/jivan-rtms.jpg" alt="Abraham Otieno seated in the rTMS treatment chair at Jivan Wellness" width="1205" height="1600" loading="lazy" style="object-position: 50% 30%"></picture><figcaption>In the clinic's rTMS chair.</figcaption></figure>
       </div>
       <div class="story-text">
-        <img class="story-logo" src="/clients/jivan-wellness.webp" alt="Jivan Wellness" width="170" height="85" loading="lazy">
-        <span class="eyebrow">Active engagement</span>
+        <a class="story-logo-link" href="https://jivanwellness.life" target="_blank" rel="noopener noreferrer"><img class="story-logo" src="/clients/jivan-wellness.webp" alt="Jivan Wellness" width="170" height="85" loading="lazy"></a>
+        <span class="eyebrow">Current</span>
         <h2>Jivan Wellness</h2>
-        <p class="story-role">Systems and Administrative Coordinator, wellness, Kenya</p>
-        <p class="story-about">Jivan Wellness is a private neuro-wellness clinic in Nairobi. It has two divisions: Naya, which offers rTMS (repetitive transcranial magnetic stimulation) and neurofeedback, and Precision Wellness, which covers blood diagnostics, IV therapy and personalized supplements.</p>
-        <p><strong>My role:</strong> I run the clinic's systems, admin and patient-flow coordination.</p>
+        <p class="story-about">A private neuro-wellness clinic in Nairobi. It has two divisions: Naya, which offers rTMS (repetitive transcranial magnetic stimulation) and neurofeedback, and Precision Wellness, which covers blood diagnostics, IV therapy and personalized supplements.</p>
+        <p class="story-role">Systems and Administrative Coordinator</p>
+        <p>I run the clinic's systems, admin and patient-flow coordination.</p>
+        <p><a class="card-link" href="https://jivanwellness.life" target="_blank" rel="noopener noreferrer">jivanwellness.life <span aria-hidden="true">↗</span></a></p>
       </div>
     </article>
 
     <article class="story flip" id="epena">
       <div class="story-media">
         <figure class="tall"><picture><source srcset="/life/dialogue-banner-800.webp" type="image/webp"><img src="/life/dialogue-banner.jpg" alt="Abraham Otieno beside The Dialogue banner" width="960" height="1280" loading="lazy"></picture></figure>
-        <figure class="tall"><picture><source srcset="/life/dialogue-portrait-side-800.webp" type="image/webp"><img src="/life/dialogue-portrait-side.jpg" alt="Abraham Otieno at The Dialogue, a Business Women in Africa event" width="1067" height="1600" loading="lazy" style="object-position: 50% 20%"></picture></figure>
-        <figure class="span-2 wide"><picture><source srcset="/life/epena-event-800.webp" type="image/webp"><img src="/life/epena-event.jpg" alt="The Dialogue in session" width="1200" height="1600" loading="lazy" style="object-position: 50% 40%"></picture><figcaption>The Dialogue, a Business Women in Africa event.</figcaption></figure>
+        <figure class="tall"><picture><source srcset="/life/dialogue-portrait-side-800.webp" type="image/webp"><img src="/life/dialogue-portrait-side.jpg" alt="Abraham Otieno at The Dialogue" width="1067" height="1600" loading="lazy" style="object-position: 50% 20%"></picture></figure>
+        <p class="span-2 media-caption">The Dialogue, a Business Women in Africa event. JW Marriott Hotel Nairobi, November 25, 2026.</p>
       </div>
       <div class="story-text">
-        <img class="story-logo" src="/clients/epena-law.webp" alt="Epena Law" width="170" height="85" loading="lazy">
-        <span class="eyebrow">Active engagement</span>
+        <a class="story-logo-link" href="https://epena-law.com/" target="_blank" rel="noopener noreferrer"><img class="story-logo" src="/clients/epena-law.webp" alt="Epena Law" width="170" height="85" loading="lazy"></a>
+        <span class="eyebrow">Current</span>
         <h2>Epena Law</h2>
-        <p class="story-role">Fractional Chief of Staff, legal, UK &amp; Cameroon</p>
-        <p class="story-about">Epena Law is a law firm with offices in London and Douala, Cameroon. It advises investment funds and fund managers, growth companies, financial institutions and corporates on work across Africa. Its practice areas include banking and finance, M&amp;A, private equity and venture capital, and fund structuring.</p>
-        <p><strong>My role:</strong> I'm the firm's Fractional Chief of Staff. I ran The Dialogue, a Business Women in Africa event, for the firm.</p>
+        <p class="story-about">A law firm with offices in London and Douala, Cameroon. It advises investment funds and fund managers, growth companies, financial institutions and corporates on work across Africa. Its practice areas include banking and finance, M&amp;A, private equity and venture capital, and fund structuring.</p>
+        <p class="story-role">Fractional Chief of Staff</p>
+        <p>I was part of the firm's team at The Dialogue.</p>
         <p>Built a secure dashboard on the firm's own Microsoft 365 that shows every matter, its next action and who owns it, with twice-weekly updates, automatic reminders and partner oversight. Brief to live in under two weeks.</p>
-        <p><a class="card-link" href="/case-studies/epena-law-operations-dashboard/">Read the case study <span aria-hidden="true">→</span></a></p>
+        <p class="link-row"><a class="card-link" href="/case-studies/epena-law-operations-dashboard/">Read the case study <span aria-hidden="true">→</span></a> <a class="card-link" href="https://epena-law.com/" target="_blank" rel="noopener noreferrer">epena-law.com <span aria-hidden="true">↗</span></a></p>
       </div>
     </article>
 
-    <article class="story" id="pioneer">
+    <article class="story" id="gregory-swarn">
       <div class="story-media">
-        <figure class="span-2 wide photo-frame" style="display:grid;place-items:center;background:#fff"><img src="/clients/pioneer-outsourcing-bpo.webp" alt="Pioneer Outsourcing BPO" width="170" height="85" loading="lazy" style="width:auto;height:auto;max-width:60%;object-fit:contain"></figure>
+        <figure class="span-2 wide photo-frame logo-frame"><img src="/clients/gregory-swarn.webp" alt="Gregory Swarn Enterprises" width="170" height="85" loading="lazy"></figure>
+      </div>
+      <div class="story-text">
+        <span class="eyebrow">Current</span>
+        <h2>Gregory Swarn Enterprises</h2>
+        <p class="story-about">Executive performance coaching for CEOs and founders. Based in Florida, with a regional office in Nairobi. Its programs include private 1:1 coaching, The 90-Day Reset, keynotes and masterminds.</p>
+        <p class="story-role">Operations Partner</p>
+        <blockquote>I can't recommend Abraham highly enough! He is an exceptional Administrative Assistant with executive-level professionalism, incredible organizational skills, and a genuine commitment to excellence. He goes above and beyond, anticipates needs before they arise, and keeps everything running seamlessly.<cite>Greg, Gregory Swarn Enterprises</cite></blockquote>
+        <p><a class="card-link" href="https://gregoryswarnenterprises.com" target="_blank" rel="noopener noreferrer">gregoryswarnenterprises.com <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </article>
+
+    <article class="story flip" id="pioneer">
+      <div class="story-media">
+        <figure class="span-2 wide photo-frame logo-frame"><img src="/clients/pioneer-outsourcing-bpo.webp" alt="Pioneer Outsourcing BPO" width="170" height="85" loading="lazy"></figure>
       </div>
       <div class="story-text">
         <span class="eyebrow">Pioneer Outsourcing BPO · Nairobi, Kenya (Remote) · Since inception</span>
         <h2>Pioneer Outsourcing BPO</h2>
-        <p class="story-about">Pioneer Outsourcing BPO is a Nairobi company that runs call-center and back-office teams for clients in the USA, the UK and Europe. Its services include customer support, virtual assistants, technical support, back-office work, and sales and lead generation.</p>
+        <p class="story-about">A Nairobi company that runs call-center and back-office teams for clients in the US, the UK and Europe. Its services include customer support, virtual assistants, technical support, back-office work, and sales and lead generation.</p>
         <p class="story-role">Chief of Staff <span class="fw-regular">(Apr 2026-Present)</span></p>
-        <p><strong>My role:</strong> Brought in on the idea itself and helped ground the company from the floor up, working alongside the CEO as Executive Partner before there was an org chart to speak of. Elevated to Chief of Staff after building the company's operational infrastructure from the ground up: now accountable for senior administration, C-suite alignment, and organization-wide strategic execution.</p>
+        <p>Brought in on the idea itself and helped ground the company from the floor up, working alongside the CEO as Executive Partner before there was an org chart to speak of. Elevated to Chief of Staff after building the company's operational infrastructure from the ground up: now accountable for senior administration, C-suite alignment, and organization-wide strategic execution.</p>
         <blockquote>What stands out most about Abraham is his commitment to people. He doesn't just build businesses, he builds confidence, develops talent, and creates an environment where others can succeed. Working with him at Pioneer Outsourcing was a truly rewarding experience.<cite>Atinda, Pioneer Outsourcing BPO</cite></blockquote>
+        <p><a class="card-link" href="https://pioneeroutsourcingbpo.com/" target="_blank" rel="noopener noreferrer">pioneeroutsourcingbpo.com <span aria-hidden="true">↗</span></a></p>
       </div>
     </article>
-
-    <article class="story flip" id="gregory-swarn">
-      <div class="story-media">
-        <figure class="span-2 wide photo-frame" style="display:grid;place-items:center;background:#fff"><img src="/clients/gregory-swarn.webp" alt="Gregory Swarn Enterprises" width="170" height="85" loading="lazy" style="width:auto;height:auto;max-width:60%;object-fit:contain"></figure>
+    <div class="subclients reveal" aria-labelledby="pioneer-projects">
+      <h3 id="pioneer-projects" class="h4">Client projects at Pioneer</h3>
+      <p class="text-muted">As Pioneer's Chief of Staff I worked on projects for these clients.</p>
+      <div class="subclient-grid">
+        <a class="subclient" href="https://kenya.generation.org" target="_blank" rel="noopener noreferrer"><img src="/clients/generation-kenya.webp" alt="" width="170" height="85" loading="lazy"><span><strong>Generation Kenya</strong>Prepares people for jobs and places them in work. The Kenya program of Generation, which launched in 2015.</span></a>
+        <a class="subclient" href="https://useresolv.com/" target="_blank" rel="noopener noreferrer"><img src="/clients/resolv.webp" alt="" width="170" height="85" loading="lazy"><span><strong>Resolv</strong>Formerly Dial Afrika. A customer interaction platform that brings calls, chat, email and tickets into one workspace.</span></a>
+        <a class="subclient" href="https://fundis.co.ke/" target="_blank" rel="noopener noreferrer"><img src="/clients/fundis.webp" alt="" width="170" height="85" loading="lazy"><span><strong>Fundis</strong>A career platform for technical and vocational workers in construction, repairs, manufacturing, transport and hospitality.</span></a>
       </div>
-      <div class="story-text">
-        <span class="eyebrow">Active engagement</span>
-        <h2>Gregory Swarn Enterprises</h2>
-        <p class="story-role">Operations Partner, executive &amp; performance coaching, USA</p>
-        <p class="story-about">Gregory Swarn Enterprises offers executive performance coaching for CEOs and founders. It's based in Florida and has a regional office in Nairobi. Its programs include private 1:1 coaching, The 90-Day Reset, keynotes and masterminds.</p>
-        <p><strong>My role:</strong> I'm the Operations Partner.</p>
-        <blockquote>I can't recommend Abraham highly enough! He is an exceptional Administrative Assistant with executive-level professionalism, incredible organizational skills, and a genuine commitment to excellence. He goes above and beyond, anticipates needs before they arise, and keeps everything running seamlessly.<cite>Greg, Gregory Swarn Enterprises</cite></blockquote>
-      </div>
-    </article>
+    </div>
 
     <article class="story" id="auto-audit">
       <div class="story-media">
-        <figure class="span-2 wide"><picture><source srcset="/life/auto-audit-group-800.webp" type="image/webp"><img src="/life/auto-audit-group.jpg" alt="Auto Audit Group directory sign listing its companies" width="899" height="1599" loading="lazy" style="object-position: 50% 30%"></picture></figure>
+        <figure class="span-2 sign-frame"><picture><source srcset="/life/auto-audit-group-800.webp" type="image/webp"><img src="/life/auto-audit-group.jpg" alt="Auto Audit Group directory sign listing Quanta360, Axios and Dotify" width="899" height="1599" loading="lazy"></picture></figure>
       </div>
       <div class="story-text">
-        <img class="story-logo" src="/clients/auto-audit-group.webp" alt="Auto Audit Group" width="170" height="85" loading="lazy">
-        <span class="eyebrow">Past engagement</span>
-        <h2>Auto Audit Group</h2>
-        <p class="story-role">Automotive services group: Kenya</p>
-        <p class="story-about">Auto Audit Group was founded in 2015. It's a group of four businesses in Kenya's automotive sector: Quanta360 (vehicle valuation and assessment), Dotify (microdot vehicle identification), Axios (extended warranties and service plans) and OLAB, the group's technology company.</p>
+        <span class="eyebrow">Past</span>
+        <h2>Hundred Acre Wood and Auto Audit Group</h2>
+        <p class="story-about">Hundred Acre Wood is the trust that holds Auto Audit Group. Auto Audit Group was founded in 2015 and holds four companies in Kenya's automotive sector.</p>
+        <div class="org-tree" aria-label="Ownership structure">
+          <div class="org-node org-root">Hundred Acre Wood <small>Trust</small></div>
+          <div class="org-node org-mid"><a href="https://autoauditgroup.com" target="_blank" rel="noopener noreferrer">Auto Audit Group</a> <small>Founded 2015</small></div>
+          <ul class="org-leaves">
+            <li class="org-node"><img src="/clients/q360.webp" alt="" width="170" height="85" loading="lazy"><strong>Quanta360</strong><small>Vehicle valuation and assessment</small></li>
+            <li class="org-node"><img src="/clients/dotify.webp" alt="" width="170" height="85" loading="lazy"><strong>Dotify</strong><small>Microdot vehicle identification</small></li>
+            <li class="org-node"><img src="/clients/axios.webp" alt="" width="170" height="85" loading="lazy"><strong>Axios</strong><small>Extended warranties and service plans</small></li>
+            <li class="org-node"><strong>OLAB</strong><small>The group's technology company</small></li>
+          </ul>
+        </div>
+        <p class="story-role">Documentation and Records</p>
+        <p><a class="card-link" href="https://autoauditgroup.com/companies/" target="_blank" rel="noopener noreferrer">autoauditgroup.com <span aria-hidden="true">↗</span></a></p>
       </div>
     </article>
-
   </div>
 </section>
 
-<section class="section section-bg">
+<section class="section section-bg" id="past">
   <div class="container">
     <div class="section-heading reveal">
       <span class="eyebrow">Past engagements</span>
       <h2>Where I've Operated</h2>
     </div>
     <div class="past-list reveal">
-      <div class="past-item"><img src="/clients/mstrpay.webp" alt="MSTRpay" width="170" height="85" loading="lazy"><div><span class="when">Mar 2025-Mar 2026</span><h3>MSTRpay</h3><p class="past-about">A Stockholm fintech building financial infrastructure for emerging markets: a digital wallet, payments, cards and transfers.</p><p>Country Lead &amp; Executive Partner to Global CPO</p><p>Country-level Chief of Staff to the Global CPO for MSTRpay's Kenya market entry, coordinating directly with the Founder and CEO.</p></div></div>
-      <div class="past-item"><img src="/clients/m-kopa.webp" alt="M-KOPA" width="170" height="85" loading="lazy"><div><span class="when">Jan 2020-Sep 2022</span><h3>M-KOPA</h3><p class="past-about">Founded in 2010, an African fintech that sells smartphones and other products on daily or weekly installments, with headquarters in London and offices in Nairobi, Accra, Johannesburg, Kampala and Lagos.</p><p>Customer Operations Executive</p><p>Supported customer operations within one of East Africa's most recognized asset-finance platforms, serving low-income households across Kenya with digital financial services.</p></div></div>
-      <div class="past-item"><img src="/clients/okash.webp" alt="OKash Kenya" width="170" height="85" loading="lazy"><div><span class="when">Nov 2019-Dec 2020</span><h3>OKash Kenya</h3><p>Remote Operations &amp; Campaigns Support</p><p>Supported remote operations and digital campaign execution for a fast-growing fintech lender, managing social media scheduling, performance reporting, and virtual team coordination.</p></div></div>
-      <div class="past-item"><img src="/clients/generation-kenya.webp" alt="Generation Kenya" width="170" height="85" loading="lazy"><div><h3>Generation Kenya</h3><p>Generation Kenya: international NGO</p><p class="past-about">Generation Kenya prepares young people for jobs and places them in work. It's the Kenya program of Generation, which launched in 2015.</p></div></div>
-      <div class="past-item"><img src="/clients/fundis.webp" alt="Fundis" width="170" height="85" loading="lazy"><div><h3>Fundis</h3><p>Fundis: skilled-trades marketplace, Kenya</p><p class="past-about">A career platform for technical and vocational workers in construction, repairs, manufacturing, transport and hospitality. Workers use it to find jobs, learn skills and earn certifications.</p></div></div>
-      <div class="past-item"><img src="/clients/resolv.webp" alt="Resolv" width="170" height="85" loading="lazy"><div><h3>Resolv</h3><p>Resolv (formerly Dial Africa): Kenya</p><p class="past-about">A customer interaction platform that brings calls, chat, email and tickets into one workspace.</p></div></div>
-      <div class="past-item"><img src="/clients/hundred-acre-wood-holdings.webp" alt="Hundred Acre Wood Holdings" width="170" height="85" loading="lazy"><div><h3>Hundred Acre Wood Holdings</h3><p>Kenya</p></div></div>
+      <div class="past-item"><a href="https://mstrpay.com" target="_blank" rel="noopener noreferrer"><img src="/clients/mstrpay.webp" alt="MSTRpay" width="170" height="85" loading="lazy"></a><div><span class="when">Mar 2025-Mar 2026</span><h3>MSTRpay</h3><p class="past-about">A Stockholm fintech building financial infrastructure for emerging markets: a digital wallet and payments, with cards and transfers to follow.</p><p class="story-role">Country Lead &amp; Executive Partner to Global CPO</p><p>Country-level Chief of Staff to the Global CPO for MSTRpay's Kenya market entry, coordinating directly with the Founder and CEO.</p></div></div>
+      <div class="past-item"><a href="https://www.m-kopa.com" target="_blank" rel="noopener noreferrer"><img src="/clients/m-kopa.webp" alt="M-KOPA" width="170" height="85" loading="lazy"></a><div><span class="when">Jan 2020-Sep 2022</span><h3>M-KOPA</h3><p class="past-about">Founded in 2010. An African fintech that sells smartphones and other products on daily or weekly installments, with headquarters in London and offices in Nairobi, Accra, Johannesburg, Kampala and Lagos.</p><p class="story-role">Customer Operations Executive</p><p>Supported customer operations within one of East Africa's most recognized asset-finance platforms, serving low-income households across Kenya with digital financial services.</p></div></div>
+      <div class="past-item"><img src="/clients/okash.webp" alt="OKash Kenya" width="170" height="85" loading="lazy"><div><span class="when">Nov 2019-Dec 2020</span><h3>OKash Kenya</h3><p class="past-about">A mobile lender in Kenya.</p><p class="story-role">Remote Operations &amp; Campaigns Support</p><p>Supported remote operations and digital campaign execution for a fast-growing fintech lender, managing social media scheduling, performance reporting, and virtual team coordination.</p></div></div>
     </div>
   </div>
 </section>

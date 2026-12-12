@@ -73,6 +73,47 @@
       });
     }
 
+    // ---- Donut chart (Experience page): drawn from the legend's data ----
+    document.querySelectorAll("[data-donut]").forEach(function (wrap) {
+      const svg = wrap.querySelector("svg");
+      const items = Array.prototype.slice.call(wrap.querySelectorAll("li[data-v]"));
+      const total = items.reduce(function (a, li) { return a + +li.dataset.v; }, 0);
+      const num = wrap.querySelector("[data-donut-num]");
+      const lab = wrap.querySelector("[data-donut-label]");
+      const ns = "http://www.w3.org/2000/svg";
+      let offset = 0;
+      const segs = items.map(function (li) {
+        const pct = (+li.dataset.v / total) * 100;
+        const c = document.createElementNS(ns, "circle");
+        c.setAttribute("class", "seg"); c.setAttribute("cx", "21"); c.setAttribute("cy", "21"); c.setAttribute("r", "15.915");
+        c.setAttribute("stroke", li.dataset.c);
+        c.setAttribute("stroke-dasharray", Math.max(pct - 0.8, 0.1) + " " + (100 - Math.max(pct - 0.8, 0.1)));
+        c.setAttribute("stroke-dashoffset", String(-offset));
+        offset += pct;
+        svg.appendChild(c);
+        li.querySelector("button").style.setProperty("--c", li.dataset.c);
+        return c;
+      });
+      const reset = function () {
+        svg.classList.remove("has-focus"); segs.forEach(function (c) { c.classList.remove("is-on"); });
+        items.forEach(function (li) { li.classList.remove("is-on"); });
+        num.textContent = total; lab.textContent = "companies";
+      };
+      const show = function (i) {
+        reset(); svg.classList.add("has-focus"); segs[i].classList.add("is-on"); items[i].classList.add("is-on");
+        num.textContent = items[i].dataset.v;
+        lab.textContent = items[i].querySelector("button").firstChild.textContent.trim();
+      };
+      items.forEach(function (li, i) {
+        const b = li.querySelector("button");
+        b.addEventListener("mouseenter", function () { show(i); });
+        b.addEventListener("focus", function () { show(i); });
+        b.addEventListener("click", function () { show(i); });
+        segs[i].addEventListener("mouseenter", function () { show(i); });
+      });
+      wrap.addEventListener("mouseleave", reset);
+    });
+
     // ---- Time-zone board (Nairobi page) ----
     const board = document.querySelector("[data-tz-board]");
     if (board && window.Intl) {
