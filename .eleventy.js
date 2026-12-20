@@ -1,4 +1,5 @@
 const crypto = require("crypto");
+const fs = require("fs");
 const eleventyNavigationPlugin = require("@11ty/eleventy-navigation");
 
 module.exports = function (eleventyConfig) {
@@ -34,6 +35,20 @@ module.exports = function (eleventyConfig) {
       "base-uri 'self'",
     ].join("; ");
     return content.replace(/<meta charset="utf-8">/i, (tag) => `${tag}\n  <meta http-equiv="Content-Security-Policy" content="${policy}">`);
+  });
+
+  // Version the stylesheet and script links by content, so a browser never pairs a new page with old files.
+  const assetHash = (url) => {
+    const files = url.endsWith(".css")
+      ? fs.readdirSync("src/assets/css").sort().map((f) => `src/assets/css/${f}`)
+      : ["src" + url];
+    const h = crypto.createHash("sha256");
+    files.forEach((f) => h.update(fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n")));
+    return h.digest("hex").slice(0, 8);
+  };
+  eleventyConfig.addTransform("assetVersion", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(/(href|src)="(\/assets\/(?:css\/site\.css|js\/main\.js))"/g, (m, attr, url) => `${attr}="${url}?v=${assetHash(url)}"`);
   });
 
   // ISO date filter for sitemap
