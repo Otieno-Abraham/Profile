@@ -39,7 +39,6 @@ module.exports = {
   whatsappShort: "https://wa.link/tnusf3",
   linkedin: "https://linkedin.com/in/abraham-otieno-665678317",
   upwork: "https://www.upwork.com/freelancers/~016468049604acd788",
-  facebook: "https://www.facebook.com/abrahamotieno",
 
   // Headline metrics (do not invent, these stay accurate). `detail` is an
   // optional one-line caption rendered under the stat by partials/stats.njk.
