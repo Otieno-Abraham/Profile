@@ -1,0 +1,70 @@
+---
+layout: base.njk
+permalink: /card/
+pageKey: card
+title: "Business Card | Abraham Otieno, Nairobi"
+description: "Business card for Abraham Otieno in Nairobi. Save my phone number and email to your contacts, message me on WhatsApp, or share the card."
+ogTitle: "Abraham Otieno's Business Card"
+ogDescription: "Executive Assistant, Chief of Staff and Operations Partner in Nairobi, Kenya. Save the contact or share the card."
+breadcrumbs:
+  - { name: "Home", url: "/" }
+  - { name: "Contact", url: "/contact/" }
+  - { name: "Business Card", url: "/card/" }
+---
+
+<section class="section card-page">
+  <div class="container card-page-grid">
+    <div class="card-page-visual">
+      {% include "partials/business-card.njk" %}
+      <button type="button" class="btn btn-ghost" data-card-flip hidden>Turn the card over</button>
+    </div>
+
+    <div class="card-page-text">
+      <h1>My business card</h1>
+      <p class="hero-sub">Save my details to your phone, or pass them on to someone who needs them.</p>
+      <div class="card-page-actions">
+        <a href="/abraham-otieno.vcf" class="btn btn-primary btn-lg">Save my contact</a>
+        <a href="{{ site.whatsapp }}" rel="noopener" class="btn btn-secondary btn-lg">WhatsApp me</a>
+      </div>
+      <ul class="card-page-links">
+        <li><a href="tel:{{ site.phone }}">Call {{ site.phoneDisplay }}</a></li>
+        <li><a href="mailto:{{ site.email }}">Email {{ site.email }}</a></li>
+        <li><a href="{{ site.linkedin }}" rel="noopener">Connect on LinkedIn</a></li>
+        <li><a href="/booking/">Request a free 30-minute call</a></li>
+      </ul>
+      <button type="button" class="btn btn-secondary" data-card-share hidden>Share this card</button>
+      <p class="text-sm mt-3" role="status" data-card-status></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var card = document.querySelector("[data-bizcard]");
+    var flip = document.querySelector("[data-card-flip]");
+    var share = document.querySelector("[data-card-share]");
+    var status = document.querySelector("[data-card-status]");
+    flip.hidden = false;
+    flip.addEventListener("click", function () {
+      var back = card.classList.toggle("is-flipped");
+      flip.textContent = back ? "Show the details" : "Turn the card over";
+    });
+    var url = "{{ site.baseUrl }}/card/";
+    var canCopy = navigator.clipboard && navigator.clipboard.writeText;
+    if (!navigator.share && !canCopy) return;
+    share.hidden = false;
+    if (!navigator.share) share.textContent = "Copy the card link";
+    share.addEventListener("click", function () {
+      if (navigator.share) {
+        navigator.share({ title: "{{ site.name }}'s business card", url: url }).catch(function (e) {
+          if (e.name !== "AbortError") status.textContent = "The link is " + url;
+        });
+        return;
+      }
+      navigator.clipboard.writeText(url).then(
+        function () { status.textContent = "Link copied. You can paste it into a message."; },
+        function () { status.textContent = "The link is " + url; }
+      );
+    });
+  })();
+</script>

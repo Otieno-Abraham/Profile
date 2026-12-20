@@ -697,3 +697,31 @@ p.h2 { font-family: var(--font-heading, Poppins, sans-serif); font-weight: 600; 
 /* Ten menu links need 1024px: narrower screens get the menu button */
 @media (min-width: 900px) and (max-width: 1023px) { .nav-links { display: none; } .nav-toggle { display: inline-flex; } }
 .section-dark .testimonial-meta, .section-dark .testimonial-meta * { color: rgba(244, 236, 228, .78); }
+
+/* ---------- Business card (/card/ and Contact). Sizes follow the 85 x 55 mm print card. ---------- */
+.bizcard { width: 100%; max-width: 520px; container-type: inline-size; perspective: 1400px; }
+.bizcard-inner { position: relative; aspect-ratio: 85 / 55; transform-style: preserve-3d; transition: transform .6s var(--ease-out); }
+.bizcard.is-flipped .bizcard-inner { transform: rotateY(180deg); }
+.bizcard-face { position: absolute; inset: 0; border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 0 0 1px rgba(17, 19, 29, .1), 0 18px 40px rgba(17, 19, 29, .2); color: #11131D; }
+.bizcard-front { background: #E9DDD2; }
+.bizcard-back { background: #11131D; display: grid; place-items: center; transform: rotateY(180deg); }
+.bizcard-back img { width: 31cqw; height: auto; }
+.bizcard-face p { position: absolute; left: 7.2cqw; margin: 0; max-width: none; color: inherit; font-weight: 500; white-space: nowrap; }
+.bizcard-face .bizcard-name { top: 7.2cqw; font-family: var(--font-heading); font-weight: 600; font-size: 6.4cqw; line-height: 1.2; letter-spacing: -0.01em; }
+.bizcard-face .bizcard-roles { top: 17cqw; font-size: 3.5cqw; line-height: 1.42; }
+.bizcard-face .bizcard-lines { bottom: 6.6cqw; font-size: 3.5cqw; line-height: 1.5; }
+.bizcard-mark { position: absolute; top: 8cqw; right: 7.2cqw; width: 14cqw; height: auto; }
+.bizcard-qr { position: absolute; right: 7.2cqw; bottom: 7.2cqw; width: 19cqw; height: 19cqw; }
+@media (prefers-reduced-motion: reduce) { .bizcard-inner { transition: none; } }
+
+.btn[hidden] { display: none; }
+.card-page .hero-sub { margin-top: var(--space-3); }
+@media (max-width: 899px) { .card-page { padding-top: var(--space-5); } }
+.card-page-grid { display: grid; gap: var(--space-6); align-items: center; }
+.card-page-visual { display: grid; justify-items: center; gap: var(--space-3); min-width: 0; }
+.card-page-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+.card-page-links { list-style: none; margin: var(--space-5) 0; padding: 0; }
+.card-page-links li { margin: 0; border-top: 1px solid var(--line); }
+.card-page-links a { display: block; padding: 12px 0; overflow-wrap: anywhere; }
+@media (max-width: 599px) { .card-page-actions .btn { width: 100%; } }
+@media (min-width: 900px) { .card-page-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-8); } }
