@@ -30,6 +30,7 @@ breadcrumbs:
       {% set posts = collections.post | reverse %}
       {% for post in posts %}
         <a class="post-card" href="{{ post.url }}">
+          <div class="card-photo card-photo-wide" aria-hidden="true">{{ pics[post.data.picture] | safe }}</div>
           {% if post.data.eyebrow %}<span class="eyebrow">{{ post.data.eyebrow }}</span>{% endif %}
           <h3>{{ post.data.title }}</h3>
           <p>{{ post.data.description }}</p>

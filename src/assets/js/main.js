@@ -152,12 +152,13 @@
   });
 })();
 
-// Live Nairobi clock on How I work (EAT, UTC+3, no daylight saving)
+// Live city clocks on How I work
 (function () {
-  const el = document.querySelector("[data-eat-clock]");
-  if (!el) return;
-  const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Nairobi" });
-  const tick = () => { el.textContent = fmt.format(new Date()); };
+  const els = [...document.querySelectorAll("[data-clock-zone]")];
+  if (!els.length || !window.Intl) return;
+  const tick = () => els.forEach((el) => {
+    el.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: el.dataset.clockZone }).format(new Date());
+  });
   tick();
   setInterval(tick, 30000);
 })();
@@ -179,6 +180,7 @@
     stops.forEach((b, k) => { b.classList.toggle("is-active", k === i); b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
     photos.forEach((p, k) => {
       p.classList.toggle("is-active", k === i);
+      p.setAttribute("aria-hidden", k === i ? "false" : "true");
       if (k === i || k === i + 1) { const img = p.querySelector("img"); if (img) img.loading = "eager"; }
     });
     root.dataset.tone = s.dataset.tone;
@@ -186,11 +188,31 @@
     root.querySelector("[data-arc-time]").textContent = fmt("Africa/Nairobi", d);
     root.querySelectorAll("[data-arc-zone]").forEach((el) => { el.textContent = fmt(el.dataset.arcZone, d); });
   };
-  stops.forEach((b, i) => b.addEventListener("click", () => show(i)));
-  root.addEventListener("keydown", (e) => {
+  // Moves on by itself while on screen, until the visitor pauses or picks an hour
+  const play = root.querySelector("[data-arc-play]");
+  const readout = root.querySelector(".arc-readout");
+  let on = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let seen = false, hover = false;
+  const setPlay = (v) => {
+    on = v;
+    play.textContent = on ? "Pause photos" : "Play photos";
+    readout.setAttribute("aria-live", on ? "off" : "polite");
+  };
+  play.hidden = false;
+  setPlay(on);
+  play.addEventListener("click", () => setPlay(!on));
+  new IntersectionObserver((e) => { seen = e[0].isIntersecting; }, { threshold: 0.35 }).observe(root.querySelector(".arc-stage"));
+  const track = root.querySelector(".arc-track");
+  track.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) setPlay(false); });
+  track.addEventListener("pointerenter", () => { hover = true; });
+  track.addEventListener("pointerleave", () => { hover = false; });
+  setInterval(() => { if (on && seen && !hover && !document.hidden) show((current + 1) % stops.length); }, 4000);
+  stops.forEach((b, i) => b.addEventListener("click", () => { setPlay(false); show(i); }));
+  track.addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const n = (current + (e.key === "ArrowRight" ? 1 : stops.length - 1)) % stops.length;
-    show(n); stops[n].focus();
+    const at = Math.max(0, stops.indexOf(document.activeElement));
+    const n = (at + (e.key === "ArrowRight" ? 1 : stops.length - 1)) % stops.length;
+    setPlay(false); show(n); stops[n].focus();
   });
   show(0);
 })();
