@@ -48,6 +48,46 @@
       reveals.forEach(function (el) { el.classList.add("is-visible"); });
     }
 
+    // ---- Business card turns over by itself ----
+    // Details show for 7s, the logo side for 3s. It waits while the pointer is on it or it is off screen.
+    // With reduced motion it stays still and the button turns it by hand.
+    const card = document.querySelector("[data-bizcard]");
+    const cardBtn = document.querySelector("[data-card-flip]");
+    if (card && cardBtn) {
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let turning = !still;
+      let seen = !("IntersectionObserver" in window);
+      let timer = 0;
+      const label = function () {
+        cardBtn.textContent = still
+          ? (card.classList.contains("is-flipped") ? "Show the details" : "Turn the card over")
+          : (turning ? "Stop the card turning" : "Let the card turn");
+      };
+      const plan = function () {
+        clearTimeout(timer);
+        if (!turning || !seen) return;
+        timer = setTimeout(function () {
+          if (!card.matches(":hover")) card.classList.toggle("is-flipped");
+          plan();
+        }, card.classList.contains("is-flipped") ? 3000 : 7000);
+      };
+      cardBtn.hidden = false;
+      label();
+      cardBtn.addEventListener("click", function () {
+        if (still) { card.classList.toggle("is-flipped"); label(); return; }
+        turning = !turning;
+        card.classList.toggle("is-flipped", turning);
+        label();
+        plan();
+      });
+      if (!seen) {
+        new IntersectionObserver(function (entries) {
+          seen = entries[entries.length - 1].isIntersecting;
+          plan();
+        }, { threshold: 0.4 }).observe(card);
+      } else { plan(); }
+    }
+
     // ---- Lazy, silent background video ----
     // The poster shows first. data-rate slows playback (no bigger file). The file is fetched only when the frame comes
     // near the screen, and never on Save-Data or reduced-motion.

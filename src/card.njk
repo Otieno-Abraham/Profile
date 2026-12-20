@@ -16,7 +16,6 @@ breadcrumbs:
   <div class="container card-page-grid">
     <div class="card-page-visual">
       {% include "partials/business-card.njk" %}
-      <button type="button" class="btn btn-ghost" data-card-flip hidden>Turn the card over</button>
     </div>
 
     <div class="card-page-text">
@@ -40,15 +39,8 @@ breadcrumbs:
 
 <script>
   (function () {
-    var card = document.querySelector("[data-bizcard]");
-    var flip = document.querySelector("[data-card-flip]");
     var share = document.querySelector("[data-card-share]");
     var status = document.querySelector("[data-card-status]");
-    flip.hidden = false;
-    flip.addEventListener("click", function () {
-      var back = card.classList.toggle("is-flipped");
-      flip.textContent = back ? "Show the details" : "Turn the card over";
-    });
     var url = "{{ site.baseUrl }}/card/";
     var canCopy = navigator.clipboard && navigator.clipboard.writeText;
     if (!navigator.share && !canCopy) return;
