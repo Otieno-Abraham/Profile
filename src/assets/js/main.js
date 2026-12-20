@@ -41,7 +41,8 @@
             }
           });
         },
-        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+        // Threshold 0: a share of the height would never be reached by very tall blocks (the blog list).
+        { threshold: 0, rootMargin: "0px 0px -40px 0px" }
       );
       reveals.forEach(function (el) { io.observe(el); });
     } else {
