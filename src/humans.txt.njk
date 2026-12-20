@@ -4,7 +4,7 @@ eleventyExcludeFromCollections: true
 ---
 /* TEAM */
 Owner: Abraham Otieno
-Role: Executive Assistant & Virtual Chief of Staff
+Role: {{ site.role | safe }}
 Location: Nairobi, Kenya
 Contact: hello@abrahamotieno.com
 LinkedIn: linkedin.com/in/abraham-otieno-665678317
@@ -16,6 +16,3 @@ Stack: Eleventy (11ty)
 Hosted: GitHub Pages
 Last update: {{ site.buildDate }}
 
-/* PHILOSOPHY */
-Built deliberately. Mobile-first. Accessibility-aware.
-Designed in Nairobi for clients worldwide.

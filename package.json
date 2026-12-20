@@ -1,7 +1,7 @@
 {
   "name": "abrahamotieno-site",
   "version": "2.0.0",
-  "description": "Personal site of Abraham Otieno — Executive Assistant in Kenya, Virtual EA & Chief of Staff to founders worldwide.",
+  "description": "Website of Abraham Otieno, Executive Assistant, Chief of Staff and Operations Partner in Nairobi.",
   "private": true,
   "scripts": {
     "build": "eleventy",

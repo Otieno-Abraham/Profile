@@ -415,7 +415,6 @@ p.h2 { font-family: var(--font-heading, Poppins, sans-serif); font-weight: 600; 
 .brand-role { white-space: nowrap; }
 @media (min-width: 1024px) { .brand-role { display: none; } }
 @media (min-width: 1024px) and (max-width: 1179px) { .nav-links a { padding-left: .4rem; padding-right: .4rem; font-size: .8125rem; } .nav-links { gap: 0; } }
-/* Supervisor fixes */
 .logo-item.is-active { opacity: 1; }
 .logos-label { max-width: none; text-align: center; }
 @media (max-width: 599px) {

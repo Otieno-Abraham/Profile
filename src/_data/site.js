@@ -14,14 +14,13 @@ module.exports = {
   ],
 
   // Location: NAP must match Google Business Profile exactly
-  streetAddress: "Fedha Plaza, Mpaka Road, Westlands",
+  streetAddress: "General Mathenge Gardens",
   city: "Nairobi",
   addressRegion: "Nairobi County",
   postalCode: "00100",
   country: "Kenya",
   countryCode: "KE",
   region: "KE-110",
-  geo: { lat: -1.2582912, lng: 36.8050176 },
   serviceAreas: [
     "Nairobi, Kenya",
     "East Africa",

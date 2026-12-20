@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en-KE" data-page="{{ pageKey or 'page' }}">
 <head>
+  <meta charset="UTF-8">
   <script>document.documentElement.classList.add('js');</script>
 
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fd88fed0a2554c99a068f044a3dc14bc"}'></script>
   <!-- End Cloudflare Web Analytics -->
 
-  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#A84F24">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -140,11 +140,6 @@
           "addressRegion": "{{ site.addressRegion }}",
           "postalCode": "{{ site.postalCode }}",
           "addressCountry": "{{ site.countryCode }}"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": {{ site.geo.lat }},
-          "longitude": {{ site.geo.lng }}
         },
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",

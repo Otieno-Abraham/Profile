@@ -1,13 +1,40 @@
+const crypto = require("crypto");
 const eleventyNavigationPlugin = require("@11ty/eleventy-navigation");
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(eleventyNavigationPlugin);
 
   // Pass-through: /assets/* keeps its path; /static/* lands at root
-  eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  // The CSS sources are not copied: pages use the bundled /assets/css/site.css.
+  eleventyConfig.addPassthroughCopy({ "src/assets/fonts": "assets/fonts", "src/assets/js": "assets/js" });
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
   // Static HTML (e.g. /wotech/) is copied as-is, never rendered as a template.
   eleventyConfig.ignores.add("src/static/**");
+
+  // Content-Security-Policy: only the site's own code and the services it uses may run.
+  // Inline scripts are allowed by hash, worked out per page at build time.
+  eleventyConfig.addTransform("csp", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    const hashes = new Set();
+    for (const m of content.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (/\bsrc=|application\/ld\+json/.test(m[1])) continue;
+      const code = m[2].replace(/\r\n/g, "\n");
+      hashes.add(`'sha256-${crypto.createHash("sha256").update(code).digest("base64")}'`);
+    }
+    const policy = [
+      "default-src 'self'",
+      `script-src 'self' ${[...hashes].join(" ")} https://static.cloudflareinsights.com https://challenges.cloudflare.com`,
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob:",
+      "font-src 'self' data:",
+      "connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://founder-check-mailer.abrahamsalasstaffing.workers.dev https://challenges.cloudflare.com",
+      "frame-src https://challenges.cloudflare.com",
+      "form-action 'self' https://formspree.io",
+      "object-src 'none'",
+      "base-uri 'self'",
+    ].join("; ");
+    return content.replace(/<meta charset="utf-8">/i, (tag) => `${tag}\n  <meta http-equiv="Content-Security-Policy" content="${policy}">`);
+  });
 
   // ISO date filter for sitemap
   eleventyConfig.addFilter("isoDate", (date) => {
