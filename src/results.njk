@@ -2,9 +2,9 @@
 layout: base.njk
 permalink: /results/
 pageKey: results
-title: "Results: Response Time, Hours and Delivery | Abraham Otieno"
-description: "What changed for the companies Abraham Otieno has worked with: response time down 80%, 15+ hours a week back for founders and 200+ agents onboarded."
-ogTitle: "Results | Abraham Otieno"
+title: "Track Record: Companies and Results | Abraham Otieno"
+description: "What Abraham Otieno has handled for each company, and what changed: response time down 80%, 15+ hours a week back for founders, 200+ agents onboarded."
+ogTitle: "Track Record | Abraham Otieno"
 ogDescription: "Response time down 80%, 15+ hours a week back for founders, 200+ agents onboarded."
 ogImage: /life/greg-nairobi.jpg
 ogImageWidth: 1600
@@ -12,21 +12,23 @@ ogImageHeight: 1200
 ogImageAlt: "Abraham Otieno and Gregory Swarn on a rooftop in Nairobi"
 breadcrumbs:
   - { name: "Home", url: "/" }
-  - { name: "Results", url: "/results/" }
+  - { name: "Track record", url: "/results/" }
 ---
 {# Every figure here is already published in site.js metrics, cv.njk, portfolio.njk,
    clients.njk or a case study. Do not add an outcome that isn't stated and sourced
    there first. Exception, on Abraham's instruction of 20 Dec 2026: the Jivan section,
-   and the GSE, Epena Law and Auto Audit rows, also use his own work records (sources in
-   the WEB CoS README log). Never add client names, patient data, prices or revenue. #}
+   and since 20 Dec every company section, also use his own work records and what he
+   stated himself (sources in the WEB CoS README log). Never add the names of Pioneer's
+   prospects, patient data, prices, fees or revenue. #}
+{% macro work(items, h='h5') %}<ul class="rs-work">{% for i in items %}<li><{{ h }}>{{ i[0] }}</{{ h }}><p>{{ i[1] }}</p></li>{% endfor %}</ul>{% endmacro %}
 <section class="rs-hero">
   <div class="container rs-hero-grid">
     <div>
-      <h1>What changed for the companies I've worked with</h1>
-      <p class="hw-lead">Faster replies, hours back each week and work delivered. For samples of the work itself, see the <a href="/portfolio/">portfolio</a>.</p>
+      <h1>What I've handled, and what changed</h1>
+      <p class="hw-lead">The work I do for each company, and the results that came from it. For samples of the work itself, see the <a href="/portfolio/">portfolio</a>.</p>
       <div class="hero-ctas mt-5">
         <a href="/booking/" class="btn btn-primary btn-lg">Request a free 30-minute call</a>
-        <a href="#by-company" class="btn btn-secondary btn-lg">See results by company</a>
+        <a href="#by-company" class="btn btn-secondary btn-lg">See work by company</a>
       </div>
     </div>
     <figure class="rs-photo"><picture><source srcset="/life/greg-nairobi-800.webp 800w, /life/greg-nairobi.webp 1600w" sizes="(max-width: 899px) 100vw, 600px" type="image/webp"><img src="/life/greg-nairobi.jpg" alt="Abraham Otieno and Gregory Swarn on a rooftop in Nairobi" width="1600" height="1200" loading="eager" fetchpriority="high"></picture></figure>
@@ -81,8 +83,8 @@ breadcrumbs:
     <div class="rs-jv-head">
       <div>
         <p class="rs-who">Jivan Wellness, Nairobi</p>
-        <h2>A neuro-wellness clinic, from building works to opening week</h2>
-        <p class="rs-jv-lead">I coordinated the setup from building works through licensing. I also set up what it runs on: the landing page, booking system, documents and team sites. Then I prepared the opening week.</p>
+        <h2>A neuro-wellness clinic, from building works to daily running</h2>
+        <p class="rs-jv-lead">I coordinated the setup from building works through licensing. I also set up what it runs on: the landing page, booking system, documents and team sites. I prepared the opening week, and since then I've kept the systems, admin and patient flow running.</p>
         <a class="card-link" href="/clients/#jivan">See inside the clinic</a>
       </div>
       <figure class="rs-photo"><picture><source srcset="/life/jivan-building-800.webp 800w, /life/jivan-building.webp 1080w" sizes="(max-width: 899px) 100vw, 560px" type="image/webp"><img src="/life/jivan-building.jpg" alt="Jivan Wellness clinic building in Nairobi" width="1080" height="856" loading="lazy"></picture></figure>
@@ -93,7 +95,8 @@ breadcrumbs:
       <li><b>June 2026</b><span>Doctors' Breakfast for invited clinicians</span></li>
       <li><b>July 2026</b><span>Services loaded into the booking system and the team trained on it</span></li>
       <li><b>October 2026</b><span>Opening week</span></li>
-      <li><b>December 2026</b><span>Team sites published and staff guide sent</span></li>
+      <li><b>November to December 2026</b><span>Client forms improved, team sites published and staff guide sent</span></li>
+      <li><b>Now</b><span>Systems, admin and patient flow, day to day</span></li>
     </ol>
 
     <div class="rs-jv-grid">
@@ -147,91 +150,192 @@ breadcrumbs:
         </ul>
         <p class="rs-note">I prepared the logistics and built the RSVP pages for the three invitation events.</p>
       </article>
+
+      <article class="rs-jv-card rs-jv-after">
+        <h3>The work since Open Day</h3>
+        {{ work([
+          ["Client forms", "I updated the clinic's forms so a client's basic details fill in from their record."],
+          ["Directors' reports", "Regular two-page reports for the directors, built from the booking system's records."],
+          ["Packages and billing", "I set up treatment packages and invoices in the booking system."],
+          ["Staff training", "I prepared the program for December sessions with a visiting neurologist."]
+        ], 'h4') | safe }}
+      </article>
     </div>
   </div>
 </section>
 
 <section class="section" id="up-close">
   <div class="container">
-    <h2>Four more results up close</h2>
+    <h2>The other companies, up close</h2>
 
-    <article class="rs-feature">
-      <figure class="rs-photo"><picture><source srcset="/life/pioneer-office-800.webp 600w, /life/pioneer-office.webp 960w" sizes="(max-width: 899px) 100vw, 560px" type="image/webp"><img src="/life/pioneer-office.jpg" alt="Desks and chairs in the Pioneer Outsourcing BPO office" width="960" height="1280" loading="lazy" style="object-position: 50% 60%"></picture></figure>
-      <div>
-        <p class="rs-who">Pioneer Outsourcing BPO</p>
-        <h3>Response time down 80% for a remote team of 200+</h3>
-        <p>I rebuilt the workflows under a growing remote team and wrote the SOP library it runs on. I also built the onboarding and the dashboards leadership uses to see every business unit.</p>
-        <dl class="rs-facts">
-          <div><dt>client projects delivered</dt><dd>15+</dd></div>
-          <div><dt>spreadsheets replaced by one dashboard</dt><dd>4</dd></div>
-          <div><dt>weeks to ship the new website</dt><dd>3</dd></div>
-        </dl>
-        <a class="card-link" href="/clients/#pioneer">See the role at Pioneer</a>
-      </div>
-    </article>
+    <div class="rs-company" id="pioneer">
+      <article class="rs-feature">
+        <figure class="rs-photo"><picture><source srcset="/life/pioneer-office-800.webp 600w, /life/pioneer-office.webp 960w" sizes="(max-width: 899px) 100vw, 560px" type="image/webp"><img src="/life/pioneer-office.jpg" alt="Desks and chairs in the Pioneer Outsourcing BPO office" width="960" height="1280" loading="lazy" style="object-position: 50% 60%"></picture></figure>
+        <div>
+          <p class="rs-who">Pioneer Outsourcing BPO</p>
+          <h3>Response time down 80% for a remote team of 200+</h3>
+          <p>I joined when the company was still an idea and worked at the CEO's side as it grew. I rebuilt the workflows under the remote team and wrote the SOP library it runs on.</p>
+          <dl class="rs-facts">
+            <div><dt>client projects delivered</dt><dd>15+</dd></div>
+            <div><dt>spreadsheets replaced by one dashboard</dt><dd>4</dd></div>
+            <div><dt>weeks to ship the new website</dt><dd>3</dd></div>
+          </dl>
+          <a class="card-link" href="/clients/#pioneer">See the role at Pioneer</a>
+        </div>
+      </article>
+      <h4 class="rs-sub">From executive support to Chief of Staff</h4>
+      <ol class="rs-track rs-track-light">
+        <li><b>January 2022</b><span>Executive Partner to the CEO: diary, inbox, board preparation and briefings</span></li>
+        <li><b>As the team grew</b><span>SOPs, agent onboarding, dashboards, partnerships and new business</span></li>
+        <li><b>April 2026</b><span>Chief of Staff: department managers report to me, and I report to the CEO</span></li>
+      </ol>
+      <h4 class="rs-sub">What I've handled there</h4>
+      {{ work([
+        ["Dashboards", "Response times, agent productivity and weekly KPIs on one live view, so leadership can see every business unit."],
+        ["Board and leadership meetings", "I set the agenda with the CEO, put the pack together, take the minutes and keep the decision log."],
+        ["Onboarding", "200+ agents brought in and trained, on material and SOPs I wrote."],
+        ["Partnerships", "More than ten, from the first contact through NDA and contract to regular follow-up."],
+        ["Leads and proposals", "Proposals and quotations for contact center work, with the seats, hours, service levels and pilot set out."],
+        ["BPO talks", "Talks with other outsourcing companies about working together."],
+        ["Funding", "Communication with potential investors on the CEO's behalf."],
+        ["Finance and outsourced services", "The follow-up goes through me, so the CEO isn't the one chasing it."]
+      ]) | safe }}
+      <a class="card-link" href="/portfolio/">See work samples in the portfolio</a>
+    </div>
 
-    <article class="rs-feature rs-flip">
-      <div class="rs-panel">
-        <p class="rs-panel-title">The week the dashboard runs on</p>
-        <ol class="rs-rhythm">
-          <li><b>Tue</b><span>Lawyers update their matters</span></li>
-          <li><b>Thu</b><span>Second update</span></li>
-          <li><b>Fri</b><span>Reminders go out by themselves</span></li>
-          <li><b>Mon</b><span>Partners get the recap</span></li>
-        </ol>
-      </div>
-      <div>
-        <p class="rs-who">Epena Law</p>
-        <h3>Every matter, its next action and its owner on one screen</h3>
-        <p>The partners had no single view of the firm's work. Now they do, inside the firm's own Microsoft 365. On day one it showed every matter with an overdue next action.</p>
-        <dl class="rs-facts">
-          <div><dt>weeks from brief to live</dt><dd>&lt; 2</dd></div>
-          <div><dt>automated tests before each release</dt><dd>200+</dd></div>
-          <div><dt>status-chasing emails needed</dt><dd>0</dd></div>
-        </dl>
-        <a class="card-link" href="/case-studies/epena-law-operations-dashboard/">Read the Epena Law case study</a>
-      </div>
-    </article>
+    <div class="rs-company" id="epena">
+      <article class="rs-feature rs-flip">
+        <div class="rs-panel">
+          <p class="rs-panel-title">The week the dashboard runs on</p>
+          <ol class="rs-rhythm">
+            <li><b>Tue</b><span>Lawyers update their matters</span></li>
+            <li><b>Thu</b><span>Second update</span></li>
+            <li><b>Fri</b><span>Reminders go out by themselves</span></li>
+            <li><b>Mon</b><span>Partners get the recap</span></li>
+          </ol>
+        </div>
+        <div>
+          <p class="rs-who">Epena Law</p>
+          <h3>Every matter, its next action and its owner on one screen</h3>
+          <p>The partners had no single view of the firm's work. Now they do, inside the firm's own Microsoft 365. On day one it showed every matter with an overdue next action.</p>
+          <dl class="rs-facts">
+            <div><dt>weeks from brief to live</dt><dd>&lt; 2</dd></div>
+            <div><dt>automated tests before each release</dt><dd>200+</dd></div>
+            <div><dt>status-chasing emails needed</dt><dd>0</dd></div>
+          </dl>
+          <a class="card-link" href="/case-studies/epena-law-operations-dashboard/">Read the Epena Law case study</a>
+        </div>
+      </article>
+      <h4 class="rs-sub">Beyond the dashboard</h4>
+      {{ work([
+        ["Hiring", "I source, screen and shortlist, so the Managing Partner sees only the final profiles."],
+        ["Onboarding", "Accounts, device setup, security sign-in and file access for new team members."],
+        ["Team training", "A weekly session timed for colleagues in several countries, including one on online security in English and French."],
+        ["Operating rhythm", "A set weekly rhythm with decision and action logs, which took day-to-day reporting off the Managing Partner."]
+      ]) | safe }}
+      <article class="rs-feature rs-event" id="fabs">
+        <figure class="rs-photo rs-tall"><picture><source srcset="/life/dialogue-banner-800.webp 600w, /life/dialogue-banner.webp 960w" sizes="(max-width: 899px) 100vw, 420px" type="image/webp"><img src="/life/dialogue-banner.jpg" alt="Abraham Otieno beside the banner for The Dialogue by Francophone Africa Business Summit" width="960" height="1280" loading="lazy"></picture></figure>
+        <div>
+          <p class="rs-who">FABS, the Francophone Africa Business Summit</p>
+          <h3>Helping plan The Dialogue by FABS in Nairobi</h3>
+          <p>Epena Law organizes FABS. The Kenya edition was an invitation-only event for business leaders and investors from Kenya and Francophone Africa, held at the JW Marriott Hotel Nairobi on November 25, 2026. I helped plan it.</p>
+          <ul class="rs-docs rs-docs-light">
+            <li><b>Venue</b><span>Seven hotels contacted and compared</span></li>
+            <li><b>Planning timeline</b><span>Worked back from event day</span></li>
+            <li><b>Suppliers</b><span>Quotes for print, photo and video</span></li>
+            <li><b>Branded materials</b><span>Pens and name badges</span></li>
+            <li><b>Hotel</b><span>Event checklist, rooms, menus and payment</span></li>
+          </ul>
+          <a class="card-link" href="https://www.fabs.africa/the-dialogue-by-fabs-kenya-edition" target="_blank" rel="noopener noreferrer">See the event page <span aria-hidden="true">&#8599;</span></a>
+        </div>
+      </article>
+    </div>
 
-    <article class="rs-feature">
-      <div class="rs-panel rs-run reveal">
-        <p class="rs-panel-title">One batch: 100 digital reports</p>
-        <div class="rs-pages" role="img" aria-label="100 blocks, one for each report in the batch">{% for i in range(0, 100) %}<i style="--i:{{ i }}"></i>{% endfor %}</div>
-        <p class="rs-note">Timed in a browser test on a laptop, with reports of about 5 MB each.</p>
-      </div>
-      <div>
-        <p class="rs-who">A vehicle valuation firm</p>
-        <h3>100 digital valuation reports read in about 9 seconds</h3>
-        <p>Someone used to open each PDF and copy five details into a monthly Excel schedule by hand. I built a tool that does it from a drag and drop. It flags anything doubtful, and the reports never leave the computer.</p>
-        <a class="card-link" href="/case-studies/valuation-report-automation/">Read the automation case study</a>
-      </div>
-    </article>
+    <div class="rs-company" id="auto-audit">
+      <article class="rs-feature">
+        <div class="rs-panel rs-run reveal">
+          <p class="rs-panel-title">One batch: 100 digital reports</p>
+          <div class="rs-pages" role="img" aria-label="100 blocks, one for each report in the batch">{% for i in range(0, 100) %}<i style="--i:{{ i }}"></i>{% endfor %}</div>
+          <p class="rs-note">Timed in a browser test on a laptop, with reports of about 5 MB each.</p>
+        </div>
+        <div>
+          <p class="rs-who">Auto Audit Group</p>
+          <h3>100 digital vehicle valuation reports read in about 9 seconds</h3>
+          <p>Someone used to open each PDF and copy five details into a monthly Excel schedule by hand. I built a tool that does it from a drag and drop. It flags anything doubtful, and the reports never leave the computer.</p>
+          <a class="card-link" href="/case-studies/valuation-report-automation/">Read the automation case study</a>
+        </div>
+      </article>
+      <h4 class="rs-sub">The documents behind the group</h4>
+      <p class="rs-sub-lead">I was responsible for documentation and records, and prepared or formatted these for Auto Audit Group and its parent, Hundred Acre Wood.</p>
+      <ul class="rs-docs rs-docs-light">
+        <li><b>Recruitment process</b><span>Branded process document</span></li>
+        <li><b>Employee equipment and access guide</b><span>For joiners, movers and leavers</span></li>
+        <li><b>Roles, assets, stock and vendors</b><span>Working register in Excel</span></li>
+        <li><b>Hundred Acre Wood letterhead</b><span>Print and Word versions</span></li>
+        <li><b>Company records</b><span>Filed by company and type</span></li>
+      </ul>
+    </div>
 
-    <article class="rs-feature rs-flip">
-      <div class="rs-panel">
-        <p class="rs-panel-title">20+ partnership talks, one pipeline</p>
-        <svg class="rs-pipe" viewBox="0 0 400 230" role="img" aria-label="More than 20 partnership talks feeding one live pipeline">
-          {% for i in range(0, 20) %}{% set y = 10 + i * 11 %}<path d="M14 {{ y }} C 130 {{ y }}, 150 115, 250 115"/><circle cx="10" cy="{{ y }}" r="4"/>{% endfor %}
-          <rect x="250" y="91" width="140" height="48" rx="24"/><text x="320" y="120" text-anchor="middle">Live pipeline</text>
-        </svg>
-      </div>
-      <div>
-        <p class="rs-who">MSTRpay</p>
-        <h3>20+ partnership talks in one pipeline leadership could check at any hour</h3>
-        <p>In this Swedish fintech's first year in Kenya I was Country Lead. The talks were with microfinance banks and development finance institutions, on joint ventures and capital partnerships.</p>
-        <a class="card-link" href="/clients/#past">See the role at MSTRpay</a>
-      </div>
-    </article>
+    <div class="rs-company" id="mstrpay">
+      <article class="rs-feature rs-flip">
+        <div class="rs-panel">
+          <p class="rs-panel-title">20+ partnership talks, one pipeline</p>
+          <svg class="rs-pipe" viewBox="0 0 400 230" role="img" aria-label="More than 20 partnership talks feeding one live pipeline">
+            {% for i in range(0, 20) %}{% set y = 10 + i * 11 %}<path d="M14 {{ y }} C 130 {{ y }}, 150 115, 250 115"/><circle cx="10" cy="{{ y }}" r="4"/>{% endfor %}
+            <rect x="250" y="91" width="140" height="48" rx="24"/><text x="320" y="120" text-anchor="middle">Live pipeline</text>
+          </svg>
+        </div>
+        <div>
+          <p class="rs-who">MSTRpay</p>
+          <h3>20+ partnership talks in one pipeline leadership could check at any hour</h3>
+          <p>In this Swedish fintech's first year in Kenya I was Country Lead. The talks were with microfinance banks and development finance institutions, on joint ventures and capital partnerships.</p>
+          <a class="card-link" href="/clients/#past">See the role at MSTRpay</a>
+        </div>
+      </article>
+      <h4 class="rs-sub">What the year involved</h4>
+      {{ work([
+        ["Outreach", "I contacted CEOs and board members at microfinance institutions and got the meetings booked."],
+        ["Meetings", "I built and gave the presentations that explained MSTRpay's model to partners and investors."],
+        ["Calendar and time zones", "Executive calendars across Sweden, Spain, countries across Africa and the US."],
+        ["Working with the founder", "I worked directly with the Founder and CEO on entering the Kenyan market."]
+      ]) | safe }}
+    </div>
+
+    <div class="rs-company" id="gregory-swarn">
+      <article class="rs-feature">
+        <div class="rs-panel">
+          <p class="rs-panel-title">Five video posts, four channels each</p>
+          <table class="rs-posts">
+            <thead><tr><th scope="col">2026</th><th scope="col">LinkedIn</th><th scope="col">YouTube</th><th scope="col">Instagram</th><th scope="col">X</th></tr></thead>
+            <tbody>{% for d in ["Nov 10","Nov 12","Nov 26","Dec 7","Dec 16"] %}<tr><th scope="row">{{ d }}</th>{% for c in range(0, 4) %}<td><svg viewBox="0 0 24 24" role="img" aria-label="Posted"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>{% endfor %}</tr>{% endfor %}</tbody>
+          </table>
+        </div>
+        <div>
+          <p class="rs-who">Gregory Swarn Enterprises</p>
+          <h3>Regular posting for a CEO coach, and the follow-up behind it</h3>
+          <p>Greg coaches CEOs and founders from Florida. As his Operations Partner in Nairobi, I plan his posts, prepare the videos and captions, and publish them.</p>
+          <a class="card-link" href="/clients/#gregory-swarn">See the role at Gregory Swarn Enterprises</a>
+        </div>
+      </article>
+      <h4 class="rs-sub">What else goes through me</h4>
+      {{ work([
+        ["Operations ideas", "I bring Greg ideas for how the business can run, and follow up on them."],
+        ["Finance", "Follow-up on finance, and the business paperwork that goes with it."],
+        ["Outsourced services", "Follow-up on the services he outsources goes through me."],
+        ["Travel", "The full travel pack for his Nairobi visit in March 2025, from entry requirements to a five-day agenda."],
+        ["Business documents", "A 10-page business profile, a one-page overview and the company's launch post."]
+      ]) | safe }}
+    </div>
   </div>
 </section>
 
 {% set engagements = [
-  { name: "Pioneer Outsourcing BPO", logo: "pioneer-outsourcing-bpo", role: "Chief of Staff", what: "Response time cut by 80%, 200+ agents onboarded and 15+ client projects delivered.", url: "/clients/#pioneer", link: "See the role" },
-  { name: "Epena Law", logo: "epena-law", role: "Fractional Chief of Staff", what: "A live dashboard of every matter, built in under two weeks. Weekly team training, and work on the venue and hotel logistics for The Dialogue in Nairobi.", url: "/case-studies/epena-law-operations-dashboard/", link: "Read the case study" },
-  { name: "Jivan Wellness", logo: "jivan-wellness", role: "Systems and Administrative Coordinator", what: "A clinic set up from building works to opening week, with its landing page, booking system, SOPs and policies, team sites and launch events.", url: "#jivan", link: "See the results" },
-  { name: "Gregory Swarn Enterprises", logo: "gregory-swarn", role: "Operations Partner", what: "A 10-page business profile, a one-page overview, updates to Greg's LinkedIn profile and the company's launch post. Also the travel pack for his Nairobi visit.", url: "/clients/#gregory-swarn", link: "See the role" },
-  { name: "MSTRpay", logo: "mstrpay", role: "Country Lead and Executive Partner to the Global CPO", what: "20+ joint-venture and capital-partnership talks kept in one live pipeline during Kenya market entry.", url: "/clients/#past", link: "See the role" },
-  { name: "Hundred Acre Wood and Auto Audit Group", logo: "auto-audit-group", role: "Past engagement", what: "A branded recruitment process document, and a workbook for roles, assets, stock and vendors.", url: "/clients/#auto-audit", link: "See the group" },
+  { name: "Pioneer Outsourcing BPO", logo: "pioneer-outsourcing-bpo", role: "Chief of Staff", what: "Response time cut by 80%, 200+ agents onboarded and 15+ client projects delivered. Dashboards, board preparation, partnerships and new business too.", url: "#pioneer", link: "See the work" },
+  { name: "Epena Law", logo: "epena-law", role: "Fractional Chief of Staff", what: "A live dashboard of every matter, built in under two weeks. Hiring, onboarding, weekly team training, and help planning The Dialogue by FABS in Nairobi.", url: "#epena", link: "See the work" },
+  { name: "Jivan Wellness", logo: "jivan-wellness", role: "Systems and Administrative Coordinator", what: "A clinic set up from building works to opening week and still running on the systems I look after: landing page, booking system, SOPs and policies, team sites.", url: "#jivan", link: "See the work" },
+  { name: "Gregory Swarn Enterprises", logo: "gregory-swarn", role: "Operations Partner", what: "Regular posting on four channels, follow-up on finance and outsourced services, business documents, and the travel pack for Greg's Nairobi visit.", url: "#gregory-swarn", link: "See the work" },
+  { name: "MSTRpay", logo: "mstrpay", role: "Country Lead and Executive Partner to the Global CPO", what: "20+ joint-venture and capital-partnership talks kept in one live pipeline during Kenya market entry, with outreach, meetings and calendars across time zones.", url: "#mstrpay", link: "See the work" },
+  { name: "Hundred Acre Wood and Auto Audit Group", logo: "auto-audit-group", role: "Documentation and Records", what: "A tool that reads vehicle valuation reports into the monthly schedule, plus recruitment, equipment and asset documents.", url: "#auto-audit", link: "See the work" },
   { name: "M-KOPA", logo: "m-kopa", role: "Customer Operations Executive", what: "Ticket tracking and follow-up reworked, which helped improve response times. Weekly performance reports went to senior management.", url: "/clients/#past", link: "See the role" },
   { name: "OKash Kenya", logo: "okash", role: "Remote Operations and Campaigns Support", what: "Task tracking set up for a distributed team, with campaign scheduling and performance reporting.", url: "/clients/#past", link: "See the role" },
   { name: "Generation Kenya", logo: "generation-kenya", role: "Client of Pioneer", what: "A client project I worked on as Pioneer's Chief of Staff.", url: "/clients/#pioneer-projects", link: "See the projects" },
@@ -240,7 +344,7 @@ breadcrumbs:
 ] %}
 <section class="section section-white" id="by-company">
   <div class="container">
-    <h2>Results by company</h2>
+    <h2>Work by company</h2>
     <ul class="rs-list">
       {% for e in engagements %}
       <li>
