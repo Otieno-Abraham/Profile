@@ -1,0 +1,15 @@
+{
+  // Hosts abrahamotieno.com on Cloudflare. Published by .github/workflows/cloudflare.yml. See README.md here.
+  "name": "abrahamotieno-site",
+  "account_id": "459fa59496f6c3261db856ba74cb8d27",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "main": "worker.js",
+  "assets": {
+    "directory": "../../_site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/media/*"],
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
